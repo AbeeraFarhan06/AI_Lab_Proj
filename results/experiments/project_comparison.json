@@ -127,7 +127,7 @@
       "parcel_count": 11,
       "success": true,
       "assignments_tried": 11,
-      "runtime_seconds": 0.008207800332456827,
+      "runtime_seconds": 0.008010299876332283,
       "steps": null,
       "violations": null,
       "initializer": "none"
@@ -138,7 +138,7 @@
       "parcel_count": 11,
       "success": true,
       "assignments_tried": 185,
-      "runtime_seconds": 0.012098600156605244,
+      "runtime_seconds": 0.010259300004690886,
       "steps": 0,
       "violations": 0,
       "initializer": "cold start: randomized constrained-greedy starts plus min-conflicts repair"
@@ -149,7 +149,7 @@
       "parcel_count": 22,
       "success": true,
       "assignments_tried": 55,
-      "runtime_seconds": 0.05655500013381243,
+      "runtime_seconds": 0.05714259995147586,
       "steps": null,
       "violations": null,
       "initializer": "none"
@@ -160,7 +160,7 @@
       "parcel_count": 22,
       "success": true,
       "assignments_tried": 2220,
-      "runtime_seconds": 0.2496798997744918,
+      "runtime_seconds": 0.26349240029230714,
       "steps": 0,
       "violations": 0,
       "initializer": "cold start: randomized constrained-greedy starts plus min-conflicts repair"

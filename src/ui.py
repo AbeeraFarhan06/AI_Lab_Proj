@@ -39,7 +39,8 @@ TERRAIN = (("Blocked", "#332943"), ("Road", "#504771"), ("Grass", "#2d6251"),
 ALGORITHMS_UI = {"bfs": "BFS", "ucs": "UCS", "ids": "IDS", "greedy": "Greedy",
                  "astar": "A*", "dls": "DLS", "weighted_astar": "Weighted A*"}
 HEURISTIC_LABELS = {"custom": "Custom", "manhattan": "Manhattan", "farthest": "Farthest stop",
-                    "mst": "MST", "zero": "Zero"}
+                    "mst": "MST", "zero": "Zero",
+                    "custom_no_protection": "Custom (no fragile protection)"}
 POLICY_LABELS = {"one_turn": "One-turn forecast", "two_turn": "Two-turn forecast",
                  "detour": "One turn + detours", "combined": "Two turns + detours",
                  "escape": "Detour when stalled"}
@@ -295,6 +296,26 @@ class DeliveryUI:
         except (OSError, csv.Error):
             return None
 
+    @staticmethod
+    def read_project_latest_trial(configuration="C2"):
+        """Read the newest detailed daily result for a configuration."""
+        try:
+            with (RESULTS / "tables/project_daily_trials.csv").open(
+                    encoding="utf-8", newline="") as source:
+                rows = [row for row in csv.DictReader(source)
+                        if row.get("configuration") == configuration]
+            if not rows:
+                return None
+            row = rows[-1]
+            for field in ("schedule_assignment", "disruptions"):
+                try:
+                    row[field] = json.loads(row.get(field) or "[]")
+                except ValueError:
+                    row[field] = []
+            return row
+        except (OSError, csv.Error):
+            return None
+
     def section(self, container, title):
         label(container, title, mono=True, color=MUTED, bold=True,
               bg=container.cget("bg")).pack(anchor="w", pady=(5, 4))
@@ -501,80 +522,152 @@ class DeliveryUI:
 
     def open_assistant(self):
         window = tk.Toplevel(self.root, bg=BG)
-        window.title("Delivery Control Tower Assistant")
+        window.title("Ask Delivery AI")
         window.transient(self.root)
-        window.geometry("700x620")
-        window.minsize(520, 420)
+        width = min(1060, self.root.winfo_screenwidth() - 60)
+        height = min(820, self.root.winfo_screenheight() - 100)
+        window.geometry(f"{width}x{height}")
+        window.minsize(650, 560)
 
-        content = panel(window, padx=12, pady=10)
-        content.pack(fill="both", expand=True, padx=10, pady=10)
-        label(content, "Delivery Control Tower Assistant", size=15, bold=True).pack(anchor="w")
-        label(
-            content,
-            "Ask for a route, delivery simulation, schedule, or risk estimate. "
-            "Runs locally with Qwen3; longer requests may take a while.",
-            color=MUTED,
-            wraplength=650,
-            justify="left",
-        ).pack(anchor="w", pady=(3, 8))
+        shell = tk.Frame(window, bg=BG)
+        shell.pack(fill="both", expand=True, padx=10, pady=10)
+        page_canvas = tk.Canvas(shell, bg=BG, highlightthickness=0)
+        page_scroll = ttk.Scrollbar(shell, orient="vertical", command=page_canvas.yview)
+        page_canvas.configure(yscrollcommand=page_scroll.set)
+        page_scroll.pack(side="right", fill="y")
+        page_canvas.pack(side="left", fill="both", expand=True)
+        content = tk.Frame(page_canvas, bg=BG, padx=14, pady=12)
+        content.columnconfigure(0, weight=1)
+        content_window = page_canvas.create_window((0, 0), window=content, anchor="nw")
+        content.bind("<Configure>", lambda _: page_canvas.configure(
+            scrollregion=page_canvas.bbox("all")))
+        page_canvas.bind("<Configure>", lambda event: page_canvas.itemconfigure(
+            content_window, width=event.width))
 
-        transcript_frame = tk.Frame(content, bg=BOARD)
-        transcript_frame.pack(fill="both", expand=True)
-        transcript = tk.Text(
-            transcript_frame,
-            wrap="word",
-            bg=BOARD,
-            fg=INK,
-            insertbackground=INK,
-            relief="flat",
-            padx=10,
-            pady=8,
-            font=(FONT, 10),
-            state="disabled",
+        def scroll_ai_page(event):
+            page_canvas.yview_scroll(-1 if event.delta > 0 else 1, "units")
+            return "break"
+
+        page_canvas.bind_all("<MouseWheel>", scroll_ai_page)
+        window.bind("<Destroy>", lambda event: window.unbind_all("<MouseWheel>")
+                    if event.widget is window else None)
+
+        card = panel(content, bg="#251633", padx=28, pady=22)
+        card.grid(row=0, column=0, sticky="nsew")
+        card.columnconfigure(0, weight=1)
+        label(card, "Ask Delivery AI", size=24, bold=True, bg="#251633").grid(
+            row=0, column=0, sticky="w", pady=(0, 18))
+
+        def report_field(row, heading, initial, color=INK, *, size=13, bold=False):
+            label(card, heading.upper(), size=10, color="#bea9d4", bold=True,
+                  bg="#251633").grid(row=row, column=0, sticky="w", pady=(4, 3))
+            value = label(card, initial, size=size, color=color, bold=bold, bg="#251633",
+                          justify="left", anchor="w", wraplength=880)
+            value.grid(row=row + 1, column=0, sticky="ew", pady=(0, 10))
+            return value
+
+        request_value = report_field(1, "User request", "Your command will appear here.", size=14)
+        tool_value = report_field(3, "Selected tool", "Waiting for a command", color=ROUTE,
+                                  size=15, bold=True)
+        arguments_value = report_field(5, "Validated arguments",
+                                       "Arguments will be shown before execution.", size=11)
+        label(card, "DELIVERY OUTCOME", size=10, color="#bea9d4", bold=True,
+              bg="#251633").grid(row=7, column=0, sticky="w", pady=(4, 3))
+        outcome_frame = tk.Frame(card, bg="#251633")
+        outcome_frame.grid(row=8, column=0, sticky="ew", pady=(0, 10))
+        outcome_frame.columnconfigure(0, weight=1)
+        outcome_value = tk.Text(outcome_frame, height=3, wrap="word", state="disabled",
+                                bg="#251633", fg=TRAIL, relief="flat", padx=0, pady=2,
+                                font=(FONT, 14, "bold"), insertbackground=INK)
+        outcome_scroll = ttk.Scrollbar(outcome_frame, orient="vertical",
+                                       command=outcome_value.yview)
+        outcome_value.configure(yscrollcommand=outcome_scroll.set)
+        outcome_value.grid(row=0, column=0, sticky="ew")
+        outcome_scroll.grid(row=0, column=1, sticky="ns")
+
+        def set_outcome(text, color=TRAIL):
+            outcome_value.configure(state="normal", fg=color)
+            outcome_value.delete("1.0", "end")
+            outcome_value.insert("1.0", text)
+            outcome_value.configure(state="disabled")
+            outcome_value.yview_moveto(0)
+
+        set_outcome("No delivery run has completed yet.")
+        result_value = report_field(9, "Tool result", "The executed result will appear here.",
+                                    color=GREEN, size=13)
+        validation_value = label(card, "Argument validation: waiting for request",
+                                 size=11, color=GREEN, bold=True, bg="#251633", anchor="w")
+        validation_value.grid(row=12, column=0, sticky="ew", pady=(8, 0))
+        dashboard_button = self.button(
+            card, "View Main Dashboard",
+            lambda: (self.root.deiconify(), self.root.lift(), window.destroy()),
+            primary=True,
         )
-        transcript.pack(side="left", fill="both", expand=True)
-        scroll = ttk.Scrollbar(transcript_frame, orient="vertical", command=transcript.yview)
-        scroll.pack(side="right", fill="y")
-        transcript.configure(yscrollcommand=scroll.set)
+        dashboard_button.grid(row=11, column=0, sticky="w", pady=(4, 8))
+        label(card, team_stamp(), size=9, color=MUTED, mono=True,
+              bg="#251633").grid(row=13, column=0, pady=(8, 0))
 
-        status = label(content, "Ready", color=TRAIL, anchor="w")
-        status.pack(fill="x", pady=(7, 3))
-        entry = tk.Text(
-            content,
-            height=4,
-            wrap="word",
-            bg=BOARD,
-            fg=INK,
-            insertbackground=INK,
-            relief="flat",
-            padx=8,
-            pady=6,
-            font=(FONT, 10),
-        )
-        entry.pack(fill="x")
-        send_button = self.button(content, "Send request", lambda: send(), primary=True)
-        send_button.pack(anchor="e", pady=(7, 0))
+        composer = panel(content, bg=PLANNER_PANEL, padx=10, pady=9)
+        composer.grid(row=1, column=0, sticky="ew", pady=(12, 0))
+        composer.columnconfigure(0, weight=1)
+        label(composer, "COMMAND", size=9, color=MUTED, bold=True,
+              bg=PLANNER_PANEL).grid(row=0, column=0, sticky="w", pady=(0, 5))
+        entry = tk.Text(composer, height=3, wrap="word", bg=BOARD, fg=INK,
+                        insertbackground=INK, relief="flat", padx=9, pady=7,
+                        font=(FONT, 11))
+        entry.grid(row=1, column=0, sticky="ew", padx=(0, 10))
+        send_button = self.button(composer, "Run command", lambda: send(), primary=True)
+        send_button.grid(row=1, column=1, sticky="ns")
+        status = label(composer, "Ready ? enter a route, simulation, schedule, or risk request",
+                       color=TRAIL, anchor="w", bg=PLANNER_PANEL)
+        status.grid(row=2, column=0, columnspan=2, sticky="ew", pady=(6, 0))
         responses = queue.Queue()
 
-        def append(text):
-            transcript.configure(state="normal")
-            transcript.insert("end", text + "\n\n")
-            transcript.see("end")
-            transcript.configure(state="disabled")
+        def current_dashboard_settings():
+            slip = float(self.slip.get())
+            seed = int(self.seed.get())
+            rival_period = int(self.period.get())
+            settings = self.planning_settings()
+            return {
+                "algorithm": self.algorithm.get(),
+                "heuristic": self.heuristic.get(),
+                "slip": slip,
+                "seed": seed,
+                "rival_period": rival_period,
+                "stop_change": settings["stop_change"],
+                "planning_max_expansions": settings["planning_max_expansions"],
+                "planning_max_seconds": settings["planning_max_seconds"],
+                "fog": settings["fog"],
+                "tolls": settings["tolls"],
+                "fragile": settings["fragile"],
+                "fragile_stop_id": settings["fragile_stop_id"],
+                "rival": self.flags["rival"].get(),
+                "policy": self.selected_policy(),
+            }
 
         def send(event=None):
             prompt = entry.get("1.0", "end").strip()
             if not prompt or str(send_button.cget("state")) == "disabled":
                 return "break"
+            try:
+                defaults = current_dashboard_settings()
+            except (ValueError, TypeError) as error:
+                status.configure(text=f"Fix the dashboard settings first: {error}", fg=RIVAL)
+                return "break"
             entry.delete("1.0", "end")
-            append(f"You: {prompt}")
-            status.configure(text="Qwen3 is selecting and running a tool…", fg=TRAIL)
+            request_value.configure(text=prompt, fg=INK)
+            tool_value.configure(text="Selecting?", fg=ROUTE)
+            arguments_value.configure(text="Waiting for validated tool arguments.", fg=MUTED)
+            set_outcome("Delivery outcome is being calculated.", TRAIL)
+            result_value.configure(text="The selected project action is running.", fg=TRAIL)
+            validation_value.configure(text="Argument validation: in progress", fg=TRAIL)
+            status.configure(text="Selecting the matching project action, validating, and executing?", fg=TRAIL)
             send_button.configure(state="disabled")
 
             def worker():
                 try:
                     from src.llm.dispatcher import dispatch_request
-                    responses.put(dispatch_request(prompt))
+                    responses.put(dispatch_request(prompt, defaults=defaults))
                 except Exception as error:
                     responses.put({"success": False, "error": f"{type(error).__name__}: {error}"})
 
@@ -591,100 +684,366 @@ class DeliveryUI:
                 return
             send_button.configure(state="normal")
             status.configure(text="Ready", fg=TRAIL)
-            if result.get("success"):
-                append("Assistant: " + (result.get("response") or "Request completed."))
+            entries = result.get("tool_log", [])
+            if not entries:
+                tool_value.configure(text="No tool selected", fg=RIVAL)
+                arguments_value.configure(text="No validated arguments were produced.", fg=MUTED)
+                set_outcome("No delivery outcome is available.", MUTED)
+                result_value.configure(text=result.get("error", "Request failed."), fg=RIVAL)
+                validation_value.configure(text="Argument validation: failed", fg=RIVAL)
+                return
+
+            tool_entry = entries[0]
+            tool_result = tool_entry.get("result", {})
+            tool_name = tool_entry.get("tool", "unknown")
+            tool_value.configure(text=tool_name, fg=ROUTE)
+            arguments_value.configure(text=json.dumps(tool_entry.get("arguments", {}), ensure_ascii=False),
+                                       fg=MUTED)
+            if not tool_entry.get("valid", False):
+                set_outcome("No delivery outcome - arguments were rejected.", RIVAL)
+                response_text = tool_entry.get("validation_error", result.get("error", "Arguments rejected."))
+            elif tool_name == "plan_route" and isinstance(tool_result.get("result"), dict):
+                route = tool_result["result"]
+                self.show_assistant_route(tool_entry.get("arguments", {}), route)
+                set_outcome(f"ROUTE {str(route.get('status', 'unknown')).upper()}",
+                            GREEN if route.get("status") == "success" else RIVAL)
+                response_text = result.get("response") or json.dumps({
+                    "status": route.get("status"), "total_cost": route.get("total_cost"),
+                    "nodes_expanded": route.get("nodes_expanded")}, indent=2)
+            elif tool_name == "simulate":
+                if tool_result.get("tool_execution_success"):
+                    self.show_assistant_episode(tool_entry.get("arguments", {}), tool_result)
+                    episode = tool_result.get("result", {})
+                    outcome = str(episode.get("status", "unknown")).upper()
+                    reason = str(episode.get("reason", "")).replace("_", " ")
+                    delivered = episode.get("delivered_stops", [])
+                    delivered_text = ", ".join(f"P{stop}" for stop in delivered) or "none"
+                    set_outcome(
+                        f"{outcome} - {reason}\n"
+                        f"Parcels delivered: {len(delivered)}/{len(self.problem.delivery_stops)} "
+                        f"({delivered_text})",
+                        GREEN if outcome == "WIN" else RIVAL)
+                    response_text = (
+                        f"{result.get('response', '')}\n"
+                        f"RUN  {episode.get('steps', 0)} steps | {episode.get('slips', 0)} slips | "
+                        f"cost {episode.get('movement_cost', 0):.1f} | "
+                        f"tolls {episode.get('toll_used', 0)} | "
+                        f"replans {episode.get('planning_calls', 0)}\n"
+                        "The main dashboard has been updated and replay is running."
+                    )
+                else:
+                    set_outcome("Simulation did not complete.", RIVAL)
+                    response_text = tool_result.get("error", result.get("response", "Simulation failed."))
             else:
-                append("Assistant error: " + result.get("error", "Request failed."))
-            for entry_result in result.get("tool_log", []):
-                tool_result = entry_result.get("result", {})
-                if entry_result.get("tool") == "plan_route" and isinstance(tool_result.get("result"), dict):
-                    route = tool_result["result"]
-                    tool_result = {
-                        "success": tool_result.get("success"),
-                        "status": route.get("status"),
-                        "algorithm": route.get("algorithm"),
-                        "heuristic": route.get("heuristic"),
-                        "total_cost": route.get("total_cost"),
-                        "nodes_expanded": route.get("nodes_expanded"),
-                    }
-                append(
-                    f"Tool {entry_result.get('tool')}:\n"
-                    + json.dumps(tool_result, indent=2, ensure_ascii=False, default=str)
-                )
+                set_outcome("No delivery outcome for this request.", MUTED)
+                response_text = result.get("response") or json.dumps(
+                    tool_result, indent=2, ensure_ascii=False, default=str)
+            result_value.configure(text=response_text, fg=GREEN if result.get("success") else RIVAL)
+            valid = tool_entry.get("valid", False) and result.get("success", False)
+            validation_value.configure(
+                text=("Argument validation: passed  |  Result returned by selected tool"
+                      if valid else "Argument validation passed; tool reported a failure"
+                      if tool_entry.get("valid", False) else "Argument validation: failed"),
+                fg=GREEN if valid else RIVAL)
 
         entry.bind("<Control-Return>", send)
         entry.focus_set()
 
+    def show_assistant_route(self, arguments, route_result):
+        """Show an AI-selected route in the dashboard map and route metrics."""
+        from src.demo import prepare_demo_plan
+        from src.search import plan_route
+
+        algorithm = arguments.get("algorithm", "astar")
+        heuristic = arguments.get("heuristic", "custom")
+        weight = arguments.get("weight", 1.7)
+        problem, rules, belief, limits = prepare_demo_plan()
+        self.problem = problem
+        self.plan = plan_route(belief, algorithm=algorithm, heuristic=heuristic,
+                               weight=weight, limits=limits, measure_memory=False)
+        self.episode = None
+        self.frame_index.set(0)
+        self.slider.configure(to=0, state="disabled")
+        self.play_button.configure(state="disabled")
+        expanded = route_result.get("nodes_expanded")
+        self.run_status.configure(text=f"ROUTE · {route_result.get('status', 'unknown').upper()}")
+        self.run_details.configure(text=(f"Planned by Ask Delivery AI · {algorithm}\n"
+                                         f"Route cost {route_result.get('total_cost', '—')} · "
+                                         f"{expanded if expanded is not None else '—'} nodes"))
+        self.draw()
+
+    def show_assistant_episode(self, arguments, tool_result):
+        """Load the completed assistant simulation into the dashboard replay."""
+        from src.demo import prepare_demo_plan
+        from src.search import plan_route
+        from src.slip_tactics import POLICIES
+
+        # Prefer the settings returned by the completed run so the dashboard
+        # controls and replay describe the exact simulation that just ran.
+        arguments = {**arguments, **(tool_result.get("settings") or {})}
+        if tool_result.get("first_stop") is not None:
+            arguments["first_stop"] = tool_result["first_stop"]
+
+        algorithm = arguments.get("algorithm", "astar")
+        heuristic = arguments.get("heuristic", "custom")
+        stop_change = arguments.get("stop_change")
+        problem, rules, belief, limits = prepare_demo_plan(
+            stop_change=None if stop_change is None else tuple(stop_change),
+            fog=arguments.get("fog"), tolls=arguments.get("tolls"),
+            fragile=arguments.get("fragile"),
+            fragile_stop_id=arguments.get("fragile_stop_id"),
+            planning_max_expansions=arguments.get("planning_max_expansions"),
+            planning_max_seconds=arguments.get("planning_max_seconds"),
+            first_stop=arguments.get("first_stop"),
+        )
+        rules["slip"]["probability"] = arguments.get("slip", rules["slip"]["probability"])
+        rules["rival"]["enabled"] = arguments.get("rival", rules["rival"]["enabled"])
+        rules["rival"]["move_period"] = arguments.get(
+            "rival_period", rules["rival"]["move_period"])
+        if arguments.get("policy") in POLICIES:
+            horizon, detours = POLICIES[arguments["policy"]]
+            rules["simulation"]["tactical_horizon"] = horizon
+            rules["simulation"]["threat_detours"] = detours
+        self.algorithm.set(algorithm)
+        self.heuristic.set(heuristic)
+        self.slip.set(str(arguments.get("slip", rules["slip"]["probability"])))
+        self.seed.set(str(arguments.get("seed", tool_result.get("seed", self.seed.get()))))
+        self.period.set(str(arguments.get("rival_period", rules["rival"]["move_period"])))
+        self.max_expansions.set(str(arguments.get(
+            "planning_max_expansions", rules["simulation"]["planning_max_expansions"])))
+        self.planning_seconds.set(str(arguments.get(
+            "planning_max_seconds", rules["simulation"]["planning_max_seconds"])))
+        self.flags["fog"].set(rules["fog"]["enabled"])
+        self.flags["tolls"].set(rules["tolls"]["enabled"])
+        self.flags["fragile"].set(rules["fragile"]["enabled"])
+        self.flags["rival"].set(rules["rival"]["enabled"])
+        self.fragile_stop.set(f"P{rules['fragile']['stop_id']}")
+        self.stop.set("" if stop_change is None else ", ".join(map(str, stop_change)))
+        policy = arguments.get("policy")
+        if policy in POLICIES:
+            self.policy.set(POLICY_LABELS[policy])
+        self.refresh_algorithms()
+        self.problem = problem
+        self.plan = plan_route(belief, algorithm=algorithm, heuristic=heuristic,
+                               limits=limits, measure_memory=False)
+        self.episode = dict(tool_result.get("result", {}))
+        self.episode["seed"] = tool_result.get("seed")
+        self.frame_index.set(0)
+        self.slider.configure(to=len(self.episode.get("trace", [])), state="normal")
+        self.slider.set(self.frame_index.get())
+        self.play_button.configure(state="normal" if self.episode.get("trace") else "disabled")
+        self.run_status.configure(text=f"{self.episode.get('status', 'unknown').upper()} · Ask Delivery AI")
+        self.run_details.configure(text=(f"Seed {self.episode.get('seed')} · "
+                                         f"Delivered {len(self.episode.get('delivered_stops', []))}/"
+                                         f"{len(self.problem.delivery_stops)} · {self.episode.get('steps', 0)} turns\n"
+                                         f"{self.episode.get('slips', 0)} slips · "
+                                         f"{self.episode.get('threat_detours', 0)} detours"))
+        self.draw()
+        if self.episode.get("trace"):
+            self.root.after(200, self.toggle_replay)
+
     def open_project_snapshot(self):
         snapshot = self.read_project_snapshot()
         if not snapshot:
-            self.project_status.configure(text="No saved project run yet. Run python -m src.project_control --days 10.")
+            self.project_status.configure(
+                text="No saved project run yet. Run the 10-day project comparison to populate results.")
             return
+
         window = tk.Toplevel(self.root, bg=BG)
         window.title("Project Control Results")
         window.transient(self.root)
-        window.geometry("760x560")
-        content = panel(window, padx=14, pady=12)
-        content.pack(fill="both", expand=True, padx=10, pady=10)
-        label(content, "Seeded C0 / C1 / C2 comparison", size=15, bold=True).pack(anchor="w")
-        label(content, f"Instance {snapshot.get('instance_id')} · {snapshot.get('days')} days · "
-                       f"seed {snapshot.get('base_seed')} · rival "
-                       f"{'enabled' if snapshot.get('rival_enabled', True) else 'disabled'}",
-              color=MUTED).pack(anchor="w", pady=(2, 10))
-        for name, summary in snapshot.get("configurations", {}).items():
-            rate = summary.get("on_time_rate", {})
-            cost = summary.get("total_route_cost", {})
-            intercepted = summary.get("rival_interceptions", {})
-            schedules = summary.get("schedule_success_rate") or {}
-            schedule_text = f"{schedules.get('rate', 0):.0%}" if schedules else "n/a"
-            text = (f"{name}   on-time {rate.get('rate', 0):.0%} "
-                    f"[Wilson {rate.get('low', 0):.0%}, {rate.get('high', 0):.0%}]   "
-                    f"route cost {cost.get('mean', 0):.1f} "
-                    f"[95% {cost.get('low', 0):.1f}, {cost.get('high', 0):.1f}]   "
-                    f"interceptions {intercepted.get('mean', 0):.2f}   "
-                    f"schedule {schedule_text}")
-            label(content, text, mono=True, color=TRAIL if name == "C2" else INK,
-                  wraplength=700, justify="left", anchor="w").pack(fill="x", pady=5)
-        comparison = snapshot.get("risk_route_comparison", {})
-        label(content, f"Risk query P(delay | rain, rush, congestion): "
-                       f"{comparison.get('delay_probability', 0):.1%} · "
-                       f"Route changed: {comparison.get('route_changed', False)}",
-              color=ROUTE, bold=True).pack(anchor="w", pady=(8, 3))
-        label(content, "Configured disruptions: " + ", ".join(
-            event.get("type", "unknown") for event in snapshot.get("assumptions", {}).get("disruptions", [])),
-              color=MUTED, wraplength=700, justify="left").pack(anchor="w", pady=3)
-        schedule = self.read_project_schedule()
-        label(content, "Latest C2 parcel schedule", size=10, bold=True).pack(anchor="w", pady=(10, 4))
-        schedule_valid = self.read_project_schedule_status()
-        if schedule_valid is True:
-            validation_text = "Constraint check: PASS — CSP solver found a complete valid assignment (0 violations)."
-            validation_color = GREEN
-        elif schedule_valid is False:
-            validation_text = "Constraint check: FAIL — the latest C2 schedule was not solved successfully."
-            validation_color = RIVAL
+        width = min(1120, self.root.winfo_screenwidth() - 50)
+        height = min(840, self.root.winfo_screenheight() - 80)
+        window.geometry(f"{width}x{height}")
+        window.minsize(720, 560)
+
+        shell = panel(window, bg=BG, padx=8, pady=8)
+        shell.pack(fill="both", expand=True, padx=10, pady=10)
+        style = ttk.Style(window)
+        style.configure("Report.Vertical.TScrollbar", background="#49366b",
+                        troughcolor=BG, bordercolor=BG, arrowcolor=INK)
+        style.configure("Report.Treeview", background="#ffffff", fieldbackground="#ffffff",
+                        foreground="#281d36", rowheight=32, bordercolor="#d6d0df")
+        style.configure("Report.Treeview.Heading", background="#e5e0eb",
+                        foreground="#251b32", font=(FONT, 10, "bold"), padding=(7, 6))
+        style.map("Report.Treeview", background=[("selected", "#d5c2ef")],
+                  foreground=[("selected", "#251b32")])
+
+        canvas = tk.Canvas(shell, bg=BG, highlightthickness=0)
+        scrollbar = ttk.Scrollbar(shell, orient="vertical", command=canvas.yview,
+                                  style="Report.Vertical.TScrollbar")
+        canvas.configure(yscrollcommand=scrollbar.set)
+        scrollbar.pack(side="right", fill="y")
+        canvas.pack(side="left", fill="both", expand=True)
+        report = tk.Frame(canvas, bg=BG, padx=8, pady=8)
+        report_window = canvas.create_window((0, 0), window=report, anchor="nw")
+        report.bind("<Configure>", lambda _: canvas.configure(scrollregion=canvas.bbox("all")))
+        canvas.bind("<Configure>", lambda event: canvas.itemconfigure(report_window, width=event.width))
+        def scroll_report(event):
+            canvas.yview_scroll(-1 if event.delta > 0 else 1, "units")
+            return "break"
+
+        canvas.bind_all("<MouseWheel>", scroll_report)
+        window.bind("<Destroy>", lambda event: window.unbind_all("<MouseWheel>")
+                    if event.widget is window else None)
+
+        content = panel(report, bg="#251633", padx=30, pady=24)
+        content.pack(fill="x", expand=True)
+        content.columnconfigure(0, weight=1)
+        label(content, "Project Control Results", size=25, bold=True,
+              bg="#251633").grid(row=0, column=0, sticky="w")
+        metadata = (f"Instance {snapshot.get('instance_id', '?')}   |   "
+                    f"{snapshot.get('days', '?')} days   |   seed {snapshot.get('base_seed', '?')}   |   "
+                    f"rival {'enabled' if snapshot.get('rival_enabled', True) else 'disabled'}")
+        label(content, metadata, size=12, color="#c8b5dd", bg="#251633").grid(
+            row=1, column=0, sticky="w", pady=(5, 18))
+
+        def section_title(parent, title, row):
+            label(parent, title, size=15, bold=True, bg="#251633").grid(
+                row=row, column=0, sticky="w", pady=(8, 8))
+
+        def metric_value(data, key, default=0):
+            try:
+                value = data.get(key)
+                return default if value is None else float(value)
+            except (TypeError, ValueError):
+                return default
+
+        section_title(content, "Configuration outcomes", 2)
+        configuration_frame = tk.Frame(content, bg="#251633")
+        configuration_frame.grid(row=3, column=0, sticky="ew", pady=(0, 10))
+        configurations = snapshot.get("configurations", {})
+        for index, (name, summary) in enumerate(configurations.items()):
+            configuration_frame.columnconfigure(index, weight=1, uniform="configuration")
+            box = tk.Frame(configuration_frame, bg="#342447", padx=12, pady=10,
+                           highlightbackground="#50376d", highlightthickness=1)
+            box.grid(row=0, column=index, sticky="nsew", padx=(0 if index == 0 else 6, 0))
+            rate = summary.get("on_time_rate") or {}
+            cost = summary.get("total_route_cost") or {}
+            intercepted = summary.get("rival_interceptions") or {}
+            scheduled = summary.get("schedule_success_rate") or {}
+            rate_text = (f"{metric_value(rate, 'rate'):.0%}  ({rate.get('count', 0)}/{rate.get('n', 0)})"
+                         if rate else "n/a")
+            cost_text = (f"{metric_value(cost, 'mean'):.1f}  [{metric_value(cost, 'low'):.1f} to "
+                         f"{metric_value(cost, 'high'):.1f}]"
+                         if cost else "n/a")
+            schedule_text = (f"{metric_value(scheduled, 'rate'):.0%}"
+                             if scheduled else "not scheduled")
+            label(box, str(name), size=12, color=ROUTE if name == "C2" else INK,
+                  bold=True, bg="#342447").pack(anchor="w", pady=(0, 5))
+            label(box, f"On time  {rate_text}\nRoute cost  {cost_text}\n"
+                       f"Interceptions  {metric_value(intercepted, 'mean'):.2f}\n"
+                       f"Schedule success  {schedule_text}",
+                  size=9, color=INK, bg="#342447", justify="left", anchor="w").pack(fill="x")
+
+        latest = self.read_project_latest_trial("C2")
+        if latest is None:
+            for candidate in reversed(list(configurations)):
+                latest = self.read_project_latest_trial(candidate)
+                if latest is not None:
+                    break
+        latest_name = latest.get("configuration", "C2") if latest else "C2"
+        schedule = latest.get("schedule_assignment", []) if latest else self.read_project_schedule()
+        schedule_state = str(latest.get("schedule_success", "")).strip().lower() if latest else ""
+        schedule_ok = (True if schedule_state == "true" else False if schedule_state == "false" else None)
+        if latest is None:
+            schedule_ok = self.read_project_schedule_status()
+        if latest:
+            trial_status = latest.get("route_status", "not recorded")
+            trial_reason = str(latest.get("route_reason", "")).replace("_", " ")
+            trial_text = (f"Latest {latest_name} trial, day {latest.get('day', '?')}   |   "
+                          f"route {trial_status} ({trial_reason})   |   "
+                          f"cost {metric_value(latest, 'route_cost'):.1f}   |   "
+                          f"interceptions {latest.get('rival_interceptions', '?')}   |   "
+                          f"reschedules {latest.get('reschedules', '?')}")
+            trial_color = GREEN if trial_status == "win" else RIVAL
+            label(content, trial_text, size=10, color=trial_color, bg="#342447",
+                  wraplength=930, justify="left", anchor="w", padx=10, pady=8).grid(
+                      row=4, column=0, sticky="ew", pady=(0, 4))
+        section_title(content, f"Latest {latest_name} parcel schedule", 5)
+        if schedule_ok is True:
+            check_text, check_color = "Constraint check: PASS - complete valid assignment (0 violations).", GREEN
+        elif schedule_ok is False:
+            check_text, check_color = "Constraint check: FAIL - no complete valid assignment for this trial.", RIVAL
         else:
-            validation_text = "Constraint check unavailable — run the project comparison to save a result."
-            validation_color = MUTED
-        label(content, validation_text, color=validation_color, bold=True,
-              wraplength=700, justify="left", anchor="w").pack(fill="x", pady=(0, 5))
-        schedule_groups = {}
-        for row in schedule:
-            key = (row["time_slot"] + 1, row["vehicle_id"])
-            schedule_groups.setdefault(key, []).append(row)
-        if schedule_groups:
-            table = ttk.Treeview(content, columns=("Slot", "Vehicle", "Parcels", "Stops"),
-                                 show="headings", height=min(8, len(schedule_groups)))
-            for column, width in (("Slot", 65), ("Vehicle", 90), ("Parcels", 250), ("Stops", 150)):
+            check_text, check_color = "Constraint check unavailable - no schedule result was saved.", MUTED
+        label(content, check_text, size=12, color=check_color, bold=True,
+              bg="#251633", wraplength=930, justify="left", anchor="w").grid(
+                  row=6, column=0, sticky="ew", pady=(0, 8))
+
+        groups = {}
+        for item in schedule:
+            key = (int(item.get("time_slot", 0)) + 1, item.get("vehicle_id", "?"))
+            groups.setdefault(key, []).append(item)
+        if groups:
+            table_frame = tk.Frame(content, bg="#251633")
+            table_frame.grid(row=7, column=0, sticky="ew")
+            table_frame.columnconfigure(0, weight=1)
+            table = ttk.Treeview(table_frame, columns=("Slot", "Vehicle", "Parcels", "Stops"),
+                                 show="headings", height=min(9, len(groups)), style="Report.Treeview")
+            table_scroll = ttk.Scrollbar(table_frame, orient="vertical", command=table.yview,
+                                        style="Report.Vertical.TScrollbar")
+            table.configure(yscrollcommand=table_scroll.set)
+            table.grid(row=0, column=0, sticky="nsew")
+            table_scroll.grid(row=0, column=1, sticky="ns")
+            for column, width, stretch in (("Slot", 70, False), ("Vehicle", 100, False),
+                                           ("Parcels", 330, True), ("Stops", 220, True)):
                 table.heading(column, text=column)
-                table.column(column, width=width, anchor="w")
-            table.pack(fill="x", expand=False)
-            for (slot, vehicle), items in sorted(schedule_groups.items()):
+                table.column(column, width=width, minwidth=60, stretch=stretch, anchor="w")
+            table.tag_configure("even", background="#ffffff")
+            table.tag_configure("odd", background="#f3f1f6")
+            for index, ((slot, vehicle), items) in enumerate(sorted(groups.items())):
                 table.insert("", "end", values=(slot, vehicle,
-                             ", ".join(item["parcel_id"] for item in items),
-                             ", ".join(sorted({item["destination"] for item in items}))))
+                             ", ".join(item.get("parcel_id", "") for item in items),
+                             ", ".join(sorted({item.get("destination", "") for item in items}))),
+                             tags=("even" if index % 2 == 0 else "odd",))
         else:
-            label(content, "No saved C2 schedule is available yet.", color=MUTED).pack(anchor="w")
-        label(content, team_stamp(), color=MUTED, size=8, mono=True).pack(side="bottom", pady=(10, 0))
+            label(content, "No parcel assignments were produced for this run.", color=MUTED,
+                  bg="#251633", anchor="w").grid(row=7, column=0, sticky="ew", pady=(0, 8))
+
+        risk = snapshot.get("risk_route_comparison", {})
+        if risk:
+            section_title(content, "Risk route consequence", 8)
+            evidence = risk.get("evidence", {})
+            evidence_text = ", ".join(f"{key} {'yes' if value else 'no'}"
+                                       for key, value in evidence.items()) or "No evidence recorded"
+            risk_text = (f"Delay probability {metric_value(risk, 'delay_probability'):.1%} given {evidence_text}.  "
+                         f"Baseline route: {risk.get('baseline_status', 'n/a')} "
+                         f"(cost {metric_value(risk, 'baseline_cost'):.1f}); risk-adjusted route: "
+                         f"{risk.get('risk_status', 'n/a')} (cost {metric_value(risk, 'risk_cost'):.1f}); "
+                         f"route changed: {'yes' if risk.get('route_changed') else 'no'}.")
+            label(content, risk_text, size=10, color=ROUTE, bg="#251633", wraplength=930,
+                  justify="left", anchor="w").grid(row=9, column=0, sticky="ew")
+
+        disruptions = latest.get("disruptions", []) if latest else []
+        if disruptions:
+            section_title(content, f"Disruption outcomes - latest {latest_name} trial", 10)
+            disruption_frame = tk.Frame(content, bg="#251633")
+            disruption_frame.grid(row=11, column=0, sticky="ew")
+            disruption_columns = min(3, len(disruptions))
+            for index, event in enumerate(disruptions):
+                column = index % disruption_columns
+                row = index // disruption_columns
+                disruption_frame.columnconfigure(column, weight=1, uniform="disruption")
+                success = event.get("reschedule_success") is True
+                event_name = str(event.get("event", "Disruption")).replace("_", " ").title()
+                card = tk.Frame(disruption_frame, bg="#342447", padx=10, pady=9,
+                                highlightbackground="#50376d", highlightthickness=1)
+                card.grid(row=row, column=column, sticky="nsew",
+                          padx=(0 if column == 0 else 6, 0), pady=(0, 6))
+                label(card, f"Epoch {event.get('epoch', index + 1)}", size=10, color=MUTED,
+                      bold=True, bg="#342447").pack(anchor="w")
+                label(card, event_name, size=10, color=INK, bg="#342447").pack(anchor="w", pady=3)
+                label(card, "Reschedule: PASS" if success else "Reschedule: FAIL",
+                      size=10, color=GREEN if success else RIVAL, bold=True, bg="#342447").pack(anchor="w")
+                consequence = (f"Pending parcels: {event.get('pending_parcels', '?')}\n"
+                               f"Route: {event.get('trip_status', 'not recorded')} - "
+                               f"{str(event.get('trip_reason', '')).replace('_', ' ')}")
+                label(card, consequence, size=9, color=MUTED, bg="#342447",
+                      justify="left", anchor="w").pack(anchor="w", pady=(4, 0))
+
+        label(content, team_stamp(), color=MUTED, size=9, mono=True,
+              bg="#251633").grid(row=12, column=0, pady=(20, 0))
 
     def run_project_evaluation(self):
         if self.project_running:
@@ -782,14 +1141,23 @@ class DeliveryUI:
         self.set_busy(True)
         self.run_status.configure(text="Planning and simulating…")
         self.run_details.configure(text="")
-        rival = self.flags["rival"].get()
         algorithm, heuristic = self.algorithm.get(), self.heuristic.get()
         horizon, detours = POLICIES[self.selected_policy()]
+        run_config = {
+            "algorithm": algorithm,
+            "slip": slip,
+            "seed": seed,
+            "rival_period": period,
+            "rival": self.flags["rival"].get(),
+            "heuristic": heuristic,
+            "tactical_horizon": horizon,
+            "threat_detours": detours,
+            **settings,
+        }
 
         def worker():
             try:
-                result = run_demo(algorithm, slip, **settings, rival=rival, seed=seed, rival_period=period,
-                                  tactical_horizon=horizon, threat_detours=detours, heuristic=heuristic)
+                result = run_demo(**run_config)
                 self.messages.put(result)
             except Exception as error:
                 self.messages.put(error)

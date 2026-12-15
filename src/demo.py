@@ -14,7 +14,7 @@ from src.slip_tactics import POLICIES
 
 
 def prepare_demo_plan(stop_change=None, *, fog=None, tolls=None, fragile=None, fragile_stop_id=None,
-                      planning_max_expansions=None, planning_max_seconds=None):
+                      planning_max_expansions=None, planning_max_seconds=None, first_stop=None):
     """Build the initial planner's view and budget from the live demo settings."""
     rules = load_rules()
     simulation = rules["simulation"]
@@ -30,6 +30,8 @@ def prepare_demo_plan(stop_change=None, *, fog=None, tolls=None, fragile=None, f
     if fragile_stop_id is not None:
         rules["fragile"]["stop_id"] = fragile_stop_id
     problem = make_problem(rules=rules)
+    if first_stop is not None:
+        problem = replace(problem, first_stop=first_stop)
     if stop_change is not None:
         stop_id, row, col = stop_change
         if stop_id not in range(1, len(problem.delivery_stops) + 1):
@@ -41,7 +43,8 @@ def prepare_demo_plan(stop_change=None, *, fog=None, tolls=None, fragile=None, f
     radius = sight["radius"] if sight["enabled"] else sum(problem.grid.shape)
     view = observe(problem.grid, problem.start, radius=radius, geometry=sight["geometry"])
     belief = planning_problem(view, problem.terrain_costs, problem.start, problem.delivery_stops,
-                              problem.toll_rules, problem.fragile_rules)
+                              problem.toll_rules, problem.fragile_rules, problem.first_stop,
+                              problem.avoid_terrain)
     return problem, rules, belief, limits
 
 
@@ -49,10 +52,11 @@ def run_demo(algorithm="astar", slip=None, stop_change=None, *, fog=None, tolls=
              fragile=None, fragile_stop_id=None, rival=None, rival_period=None, seed=None,
              max_steps=None, weights=None, slip_aware_tactics=None, tactical_horizon=None,
              threat_detours=None, heuristic="custom",
-             planning_max_expansions=None, planning_max_seconds=None):
+             planning_max_expansions=None, planning_max_seconds=None, first_stop=None):
     problem, rules, belief, limits = prepare_demo_plan(
         stop_change, fog=fog, tolls=tolls, fragile=fragile, fragile_stop_id=fragile_stop_id,
-        planning_max_expansions=planning_max_expansions, planning_max_seconds=planning_max_seconds
+        planning_max_expansions=planning_max_expansions, planning_max_seconds=planning_max_seconds,
+        first_stop=first_stop,
     )
     simulation = rules["simulation"]
     if slip_aware_tactics is not None:

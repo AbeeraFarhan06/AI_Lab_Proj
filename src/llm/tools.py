@@ -3,13 +3,14 @@
 
 import json
 import math
+from dataclasses import replace
 from functools import lru_cache
 
-from src.config import load_rules, make_problem, team_seed
-from src.demo import prepare_demo_plan
+from src.config import load_rules, make_problem
+from src.demo import prepare_demo_plan, run_demo
 from src.project_instance import PROJECT_SETTINGS_PATH
 from src.search import ALGORITHMS, plan_route as _plan_route
-from src.simulator import simulate_episode
+from src.slip_tactics import POLICIES
 
 
 @lru_cache(maxsize=1)
@@ -68,9 +69,21 @@ def simulate_tool(
     algorithm="astar",
     heuristic="custom",
     seed=None,
-    max_steps=None
+    max_steps=None,
+    first_stop=None,
+    slip=None,
+    rival_period=None,
+    stop_change=None,
+    planning_max_expansions=None,
+    planning_max_seconds=None,
+    fog=None,
+    tolls=None,
+    fragile=None,
+    fragile_stop_id=None,
+    rival=None,
+    policy=None,
 ):
-    """Run a delivery episode and distinguish execution from delivery success."""
+    """Run the live dashboard simulation with any prompt-selected settings."""
 
     if algorithm not in ALGORITHMS:
         return {
@@ -95,35 +108,44 @@ def simulate_tool(
             "error": "max_steps must be between 1 and 500."
         }
 
+    if first_stop is not None and (type(first_stop) is not int or not 1 <= first_stop <= 5):
+        return {
+            "tool_execution_success": False,
+            "delivery_success": False,
+            "error": "first_stop must be a parcel ID from 1 to 5."
+        }
+
     try:
-        rules = load_rules()
-        problem = make_problem(rules=rules)
-
-        if seed is None:
-            seed = team_seed()
-
-        episode = simulate_episode(
-            problem,
-            rules,
-            seed,
+        if policy is not None and policy not in POLICIES:
+            raise ValueError(f"Unknown rival policy: {policy}")
+        policy_options = None if policy is None else POLICIES[policy]
+        horizon, detours = policy_options if policy_options is not None else (None, None)
+        problem, rules, plan, episode = run_demo(
             algorithm=algorithm,
-            heuristic=heuristic,
+            slip=slip,
+            stop_change=None if stop_change is None else tuple(stop_change),
+            fog=fog,
+            tolls=tolls,
+            fragile=fragile,
+            fragile_stop_id=fragile_stop_id,
+            rival=rival,
+            rival_period=rival_period,
+            seed=seed,
             max_steps=max_steps,
-            keep_trace=False
+            tactical_horizon=horizon,
+            threat_detours=detours,
+            heuristic=heuristic,
+            planning_max_expansions=planning_max_expansions,
+            planning_max_seconds=planning_max_seconds,
+            first_stop=first_stop,
         )
 
         fields = (
-            "status",
-            "reason",
-            "slips",
-            "planning_calls",
-            "blocked_moves",
-            "movement_cost",
-            "toll_used",
-            "steps",
-            "delivered_stops",
-            "planning_statuses",
-            "runtime_seconds"
+            "status", "reason", "slips", "planning_calls", "blocked_moves",
+            "movement_cost", "toll_used", "steps", "delivered_stops",
+            "planning_statuses", "runtime_seconds", "trace", "initial_rival_position",
+            "final_state", "replans_caused_by_slip", "threat_detours", "game_nodes",
+            "initial_delay_steps"
         )
 
         summary = {
@@ -138,7 +160,24 @@ def simulate_tool(
         return {
             "tool_execution_success": True,
             "delivery_success": delivery_success,
-            "seed": seed,
+            "seed": episode["seed"],
+            "first_stop": first_stop,
+            "settings": {
+                "algorithm": algorithm,
+                "heuristic": heuristic,
+                "slip": rules["slip"]["probability"],
+                "seed": episode["seed"],
+                "rival_period": rules["rival"]["move_period"],
+                "stop_change": stop_change,
+                "planning_max_expansions": rules["simulation"]["planning_max_expansions"],
+                "planning_max_seconds": rules["simulation"]["planning_max_seconds"],
+                "fog": rules["fog"]["enabled"],
+                "tolls": rules["tolls"]["enabled"],
+                "fragile": rules["fragile"]["enabled"],
+                "fragile_stop_id": rules["fragile"]["stop_id"],
+                "rival": rules["rival"]["enabled"],
+                "policy": policy,
+            },
             "result": summary
         }
 
@@ -244,13 +283,28 @@ def plan_route(algorithm="astar", heuristic="custom", weight=1.7):
     )
 
 
-def simulate(algorithm="astar", heuristic="custom", seed=None, max_steps=None):
+def simulate(algorithm="astar", heuristic="custom", seed=None, max_steps=None, first_stop=None,
+            slip=None, rival_period=None, stop_change=None, planning_max_expansions=None,
+            planning_max_seconds=None, fog=None, tolls=None, fragile=None,
+            fragile_stop_id=None, rival=None, policy=None):
     """Project-facing simulator tool."""
     return simulate_tool(
         algorithm=algorithm,
         heuristic=heuristic,
         seed=seed,
         max_steps=max_steps,
+        first_stop=first_stop,
+        slip=slip,
+        rival_period=rival_period,
+        stop_change=stop_change,
+        planning_max_expansions=planning_max_expansions,
+        planning_max_seconds=planning_max_seconds,
+        fog=fog,
+        tolls=tolls,
+        fragile=fragile,
+        fragile_stop_id=fragile_stop_id,
+        rival=rival,
+        policy=policy,
     )
 
 
@@ -405,7 +459,23 @@ TOOLS = [
                     "max_steps": {
                         "type": "integer",
                         "description": "Optional limit from 1 to 500."
-                    }
+                    },
+                    "first_stop": {
+                        "type": "integer",
+                        "description": "Optional parcel ID to deliver before the other stops."
+                    },
+                    "slip": {"type": "number", "description": "Movement slip probability from 0 to 1."},
+                    "rival_period": {"type": "integer", "description": "Turns between interceptor moves."},
+                    "stop_change": {"type": "array", "items": {"type": "integer"},
+                                    "description": "Stop ID, row, and column."},
+                    "planning_max_expansions": {"type": "integer"},
+                    "planning_max_seconds": {"type": "number"},
+                    "fog": {"type": "boolean"},
+                    "tolls": {"type": "boolean"},
+                    "fragile": {"type": "boolean"},
+                    "fragile_stop_id": {"type": "integer"},
+                    "rival": {"type": "boolean"},
+                    "policy": {"type": "string", "enum": list(POLICIES)},
                 },
                 "required": []
             }
