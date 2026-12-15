@@ -1,0 +1,44 @@
+{
+    "instance_id": "ba0a4959",
+    "grid_size": 28,
+    "terrain_cost": {
+        "road": 2,
+        "grass": 6,
+        "mud": 7,
+        "ford": 9
+    },
+    "obstacle_density": 0.175,
+    "start": [
+        4,
+        3
+    ],
+    "delivery_stops": [
+        [
+            3,
+            0
+        ],
+        [
+            1,
+            16
+        ],
+        [
+            1,
+            11
+        ],
+        [
+            9,
+            9
+        ],
+        [
+            11,
+            5
+        ]
+    ],
+    "adversary": "interceptor",
+    "slip_probability": 0.22,
+    "adversary_search_depth": 3,
+    "twists": [
+        "fog_partial_observability",
+        "toll_gates_budget"
+    ]
+}

@@ -1,0 +1,13 @@
+# Temporary files and test artifacts
+tmp/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Generated test artifacts
+.coverage
+htmlcov/

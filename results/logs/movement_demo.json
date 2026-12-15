@@ -1,0 +1,44 @@
+{
+  "team_stamp": "Abeera Farhan (458060) | Maryam Fatima (486678) | Syeda Hania Batool (462945)",
+  "mode": "deterministic_full_information_baseline",
+  "initial_state": {
+    "position": [
+      4,
+      3
+    ],
+    "delivered_stops": [],
+    "remaining_budget": 0,
+    "fragile_health": null
+  },
+  "legal_first_moves": [
+    {
+      "action": "UP",
+      "next_state": {
+        "position": [
+          3,
+          3
+        ],
+        "delivered_stops": [],
+        "remaining_budget": 0,
+        "fragile_health": null
+      },
+      "movement_cost": 6.0,
+      "toll_paid": 0
+    },
+    {
+      "action": "DOWN",
+      "next_state": {
+        "position": [
+          5,
+          3
+        ],
+        "delivered_stops": [],
+        "remaining_budget": 0,
+        "fragile_health": null
+      },
+      "movement_cost": 6.0,
+      "toll_paid": 0
+    }
+  ],
+  "note": "Twist mechanisms are tested separately using configurable proposal fixtures."
+}

@@ -1,0 +1,413 @@
+{
+  "team_stamp": "Abeera Farhan (458060) | Maryam Fatima (486678) | Syeda Hania Batool (462945)",
+  "variables": [
+    "weather",
+    "rush_hour",
+    "congestion",
+    "vehicle_breakdown",
+    "road_closure",
+    "delivery_delay"
+  ],
+  "causes": [
+    "vehicle_breakdown",
+    "road_closure"
+  ],
+  "edges": [
+    [
+      "weather",
+      "congestion"
+    ],
+    [
+      "rush_hour",
+      "congestion"
+    ],
+    [
+      "weather",
+      "delivery_delay"
+    ],
+    [
+      "rush_hour",
+      "delivery_delay"
+    ],
+    [
+      "congestion",
+      "delivery_delay"
+    ],
+    [
+      "vehicle_breakdown",
+      "delivery_delay"
+    ],
+    [
+      "road_closure",
+      "delivery_delay"
+    ]
+  ],
+  "parents": {
+    "weather": [],
+    "rush_hour": [],
+    "congestion": [
+      "weather",
+      "rush_hour"
+    ],
+    "vehicle_breakdown": [],
+    "road_closure": [],
+    "delivery_delay": [
+      "weather",
+      "rush_hour",
+      "congestion",
+      "vehicle_breakdown",
+      "road_closure"
+    ]
+  },
+  "sample_count": 2000,
+  "simulation_assumptions": {
+    "weather_probability": 0.25,
+    "rush_hour_probability": 0.35,
+    "congestion_probability": "min(0.95, 0.08 + 0.20 * weather + 0.40 * rush_hour)",
+    "risk_cause_probabilities": {
+      "vehicle_breakdown": 0.04,
+      "road_closure": 0.04,
+      "equipment_failure": 0.035,
+      "power_outage": 0.025
+    },
+    "weather_effect": "Adds 0.15 to simulator slip probability, capped at 0.65.",
+    "traffic_wait_probability": "min(0.80, 0.02 + 0.12 * rush_hour + 0.35 * congestion)",
+    "delay_label": "Simulator status is not win, or elapsed steps exceed max(baseline + 10, ceil(1.35 * baseline))."
+  },
+  "smoothing": "symmetric Laplace add-alpha",
+  "alpha": 1.0,
+  "cpts": {
+    "weather": {
+      "": {
+        "P(false)": 0.7472527472527473,
+        "P(true)": 0.25274725274725274,
+        "counts": [
+          1495,
+          505
+        ]
+      }
+    },
+    "rush_hour": {
+      "": {
+        "P(false)": 0.6423576423576424,
+        "P(true)": 0.35764235764235763,
+        "counts": [
+          1285,
+          715
+        ]
+      }
+    },
+    "congestion": {
+      "0|0": {
+        "P(false)": 0.9241952232606438,
+        "P(true)": 0.07580477673935618,
+        "counts": [
+          889,
+          72
+        ]
+      },
+      "0|1": {
+        "P(false)": 0.4944029850746269,
+        "P(true)": 0.5055970149253731,
+        "counts": [
+          264,
+          270
+        ]
+      },
+      "1|0": {
+        "P(false)": 0.7116564417177914,
+        "P(true)": 0.2883435582822086,
+        "counts": [
+          231,
+          93
+        ]
+      },
+      "1|1": {
+        "P(false)": 0.3114754098360656,
+        "P(true)": 0.6885245901639344,
+        "counts": [
+          56,
+          125
+        ]
+      }
+    },
+    "vehicle_breakdown": {
+      "": {
+        "P(false)": 0.967032967032967,
+        "P(true)": 0.03296703296703297,
+        "counts": [
+          1935,
+          65
+        ]
+      }
+    },
+    "road_closure": {
+      "": {
+        "P(false)": 0.968031968031968,
+        "P(true)": 0.03196803196803197,
+        "counts": [
+          1937,
+          63
+        ]
+      }
+    },
+    "delivery_delay": {
+      "0|0|0|0|0": {
+        "P(false)": 0.19110576923076922,
+        "P(true)": 0.8088942307692307,
+        "counts": [
+          158,
+          672
+        ]
+      },
+      "0|0|0|0|1": {
+        "P(false)": 0.21875,
+        "P(true)": 0.78125,
+        "counts": [
+          6,
+          24
+        ]
+      },
+      "0|0|0|1|0": {
+        "P(false)": 0.034482758620689655,
+        "P(true)": 0.9655172413793104,
+        "counts": [
+          0,
+          27
+        ]
+      },
+      "0|0|0|1|1": {
+        "P(false)": 0.25,
+        "P(true)": 0.75,
+        "counts": [
+          0,
+          2
+        ]
+      },
+      "0|0|1|0|0": {
+        "P(false)": 0.014084507042253521,
+        "P(true)": 0.9859154929577465,
+        "counts": [
+          0,
+          69
+        ]
+      },
+      "0|0|1|0|1": {
+        "P(false)": 0.3333333333333333,
+        "P(true)": 0.6666666666666666,
+        "counts": [
+          0,
+          1
+        ]
+      },
+      "0|0|1|1|0": {
+        "P(false)": 0.25,
+        "P(true)": 0.75,
+        "counts": [
+          0,
+          2
+        ]
+      },
+      "0|0|1|1|1": {
+        "P(false)": 0.5,
+        "P(true)": 0.5,
+        "counts": [
+          0,
+          0
+        ]
+      },
+      "0|1|0|0|0": {
+        "P(false)": 0.01968503937007874,
+        "P(true)": 0.9803149606299213,
+        "counts": [
+          4,
+          248
+        ]
+      },
+      "0|1|0|0|1": {
+        "P(false)": 0.125,
+        "P(true)": 0.875,
+        "counts": [
+          0,
+          6
+        ]
+      },
+      "0|1|0|1|0": {
+        "P(false)": 0.125,
+        "P(true)": 0.875,
+        "counts": [
+          0,
+          6
+        ]
+      },
+      "0|1|0|1|1": {
+        "P(false)": 0.5,
+        "P(true)": 0.5,
+        "counts": [
+          0,
+          0
+        ]
+      },
+      "0|1|1|0|0": {
+        "P(false)": 0.003937007874015748,
+        "P(true)": 0.9960629921259843,
+        "counts": [
+          0,
+          252
+        ]
+      },
+      "0|1|1|0|1": {
+        "P(false)": 0.1111111111111111,
+        "P(true)": 0.8888888888888888,
+        "counts": [
+          0,
+          7
+        ]
+      },
+      "0|1|1|1|0": {
+        "P(false)": 0.07692307692307693,
+        "P(true)": 0.9230769230769231,
+        "counts": [
+          0,
+          11
+        ]
+      },
+      "0|1|1|1|1": {
+        "P(false)": 0.5,
+        "P(true)": 0.5,
+        "counts": [
+          0,
+          0
+        ]
+      },
+      "1|0|0|0|0": {
+        "P(false)": 0.0045871559633027525,
+        "P(true)": 0.9954128440366973,
+        "counts": [
+          0,
+          216
+        ]
+      },
+      "1|0|0|0|1": {
+        "P(false)": 0.09090909090909091,
+        "P(true)": 0.9090909090909091,
+        "counts": [
+          0,
+          9
+        ]
+      },
+      "1|0|0|1|0": {
+        "P(false)": 0.125,
+        "P(true)": 0.875,
+        "counts": [
+          0,
+          6
+        ]
+      },
+      "1|0|0|1|1": {
+        "P(false)": 0.5,
+        "P(true)": 0.5,
+        "counts": [
+          0,
+          0
+        ]
+      },
+      "1|0|1|0|0": {
+        "P(false)": 0.011363636363636364,
+        "P(true)": 0.9886363636363636,
+        "counts": [
+          0,
+          86
+        ]
+      },
+      "1|0|1|0|1": {
+        "P(false)": 0.14285714285714285,
+        "P(true)": 0.8571428571428571,
+        "counts": [
+          0,
+          5
+        ]
+      },
+      "1|0|1|1|0": {
+        "P(false)": 0.25,
+        "P(true)": 0.75,
+        "counts": [
+          0,
+          2
+        ]
+      },
+      "1|0|1|1|1": {
+        "P(false)": 0.5,
+        "P(true)": 0.5,
+        "counts": [
+          0,
+          0
+        ]
+      },
+      "1|1|0|0|0": {
+        "P(false)": 0.018518518518518517,
+        "P(true)": 0.9814814814814815,
+        "counts": [
+          0,
+          52
+        ]
+      },
+      "1|1|0|0|1": {
+        "P(false)": 0.3333333333333333,
+        "P(true)": 0.6666666666666666,
+        "counts": [
+          0,
+          1
+        ]
+      },
+      "1|1|0|1|0": {
+        "P(false)": 0.2,
+        "P(true)": 0.8,
+        "counts": [
+          0,
+          3
+        ]
+      },
+      "1|1|0|1|1": {
+        "P(false)": 0.5,
+        "P(true)": 0.5,
+        "counts": [
+          0,
+          0
+        ]
+      },
+      "1|1|1|0|0": {
+        "P(false)": 0.008403361344537815,
+        "P(true)": 0.9915966386554622,
+        "counts": [
+          0,
+          117
+        ]
+      },
+      "1|1|1|0|1": {
+        "P(false)": 0.25,
+        "P(true)": 0.75,
+        "counts": [
+          0,
+          2
+        ]
+      },
+      "1|1|1|1|0": {
+        "P(false)": 0.125,
+        "P(true)": 0.875,
+        "counts": [
+          0,
+          6
+        ]
+      },
+      "1|1|1|1|1": {
+        "P(false)": 0.5,
+        "P(true)": 0.5,
+        "counts": [
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

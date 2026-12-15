@@ -1,0 +1,259 @@
+{
+  "team_stamp": "Abeera Farhan (458060) | Maryam Fatima (486678) | Syeda Hania Batool (462945)",
+  "scenarios_per_policy": 60,
+  "base_instance": "ba0a4959",
+  "rules": {
+    "label": "User-approved demonstration settings; not instructor-assigned dynamics",
+    "fog": {
+      "enabled": true,
+      "radius": 2,
+      "geometry": "manhattan"
+    },
+    "tolls": {
+      "enabled": true,
+      "initial_budget": 12,
+      "gates": [
+        {
+          "position": [
+            3,
+            3
+          ],
+          "fee": 3
+        },
+        {
+          "position": [
+            5,
+            3
+          ],
+          "fee": 2
+        }
+      ]
+    },
+    "fragile": {
+      "enabled": true,
+      "stop_id": 2,
+      "initial_health": 3,
+      "rough_terrain_codes": [
+        2,
+        3
+      ],
+      "damage_per_entry": 1,
+      "careful_extra_cost": 3
+    },
+    "slip": {
+      "probability": 0.22,
+      "model": "uniform_other_directions",
+      "blocked_attempt_cost": 0
+    },
+    "rival": {
+      "enabled": true,
+      "depth": 3,
+      "local_radius": 3,
+      "lookahead": 3,
+      "spawn_min_distance": 10,
+      "move_period": 2,
+      "progress_bias": true
+    },
+    "simulation": {
+      "max_steps": 180,
+      "planning_max_expansions": 12000,
+      "planning_max_seconds": 3.0,
+      "protect_last_health": true,
+      "slip_aware_tactics": true
+    }
+  },
+  "weights": {
+    "deliveries": 125.0,
+    "distance": -1.5,
+    "intercept_margin": 2.0,
+    "mobility": 4.0,
+    "budget": 0.5,
+    "health": 1.6,
+    "travel_cost": -0.3125
+  },
+  "sources": [
+    "policy_comparison_3000_30",
+    "policy_comparison_3000_30_supplementary",
+    "policy_comparison_4000_30",
+    "policy_comparison_4000_30_supplementary"
+  ],
+  "outcomes": {
+    "one_turn": {
+      "rates": {
+        "win": {
+          "count": 16,
+          "n": 60,
+          "rate": 0.26666666666666666,
+          "low": 0.17132640003280553,
+          "high": 0.39008713096683645,
+          "method": "Wilson score, 95%"
+        },
+        "draw": {
+          "count": 12,
+          "n": 60,
+          "rate": 0.2,
+          "low": 0.11828505322897494,
+          "high": 0.317818058056279,
+          "method": "Wilson score, 95%"
+        },
+        "loss": {
+          "count": 32,
+          "n": 60,
+          "rate": 0.5333333333333333,
+          "low": 0.4089342702715789,
+          "high": 0.6537209395856151,
+          "method": "Wilson score, 95%"
+        }
+      },
+      "paired_win_change": {
+        "n": 60,
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "method": "Student t, 95%"
+      }
+    },
+    "two_turn": {
+      "rates": {
+        "win": {
+          "count": 17,
+          "n": 60,
+          "rate": 0.2833333333333333,
+          "low": 0.18506828428432714,
+          "high": 0.4076728516439118,
+          "method": "Wilson score, 95%"
+        },
+        "draw": {
+          "count": 14,
+          "n": 60,
+          "rate": 0.23333333333333334,
+          "low": 0.1443956173664283,
+          "high": 0.35436270377601964,
+          "method": "Wilson score, 95%"
+        },
+        "loss": {
+          "count": 29,
+          "n": 60,
+          "rate": 0.48333333333333334,
+          "low": 0.36175049539732784,
+          "high": 0.6069218996740751,
+          "method": "Wilson score, 95%"
+        }
+      },
+      "paired_win_change": {
+        "n": 60,
+        "mean": 0.016666666666666666,
+        "low": -0.10451517770983741,
+        "high": 0.13784851104317075,
+        "method": "Student t, 95%"
+      }
+    },
+    "detour": {
+      "rates": {
+        "win": {
+          "count": 13,
+          "n": 60,
+          "rate": 0.21666666666666667,
+          "low": 0.13123044048190308,
+          "high": 0.33620027573194783,
+          "method": "Wilson score, 95%"
+        },
+        "draw": {
+          "count": 2,
+          "n": 60,
+          "rate": 0.03333333333333333,
+          "low": 0.009189319256197877,
+          "high": 0.113637742743086,
+          "method": "Wilson score, 95%"
+        },
+        "loss": {
+          "count": 45,
+          "n": 60,
+          "rate": 0.75,
+          "low": 0.6276792992295218,
+          "high": 0.8422347746994333,
+          "method": "Wilson score, 95%"
+        }
+      },
+      "paired_win_change": {
+        "n": 60,
+        "mean": -0.05,
+        "low": -0.16077948034381156,
+        "high": 0.06077948034381156,
+        "method": "Student t, 95%"
+      }
+    },
+    "combined": {
+      "rates": {
+        "win": {
+          "count": 13,
+          "n": 60,
+          "rate": 0.21666666666666667,
+          "low": 0.13123044048190308,
+          "high": 0.33620027573194783,
+          "method": "Wilson score, 95%"
+        },
+        "draw": {
+          "count": 8,
+          "n": 60,
+          "rate": 0.13333333333333333,
+          "low": 0.06914109480586972,
+          "high": 0.24165159676499615,
+          "method": "Wilson score, 95%"
+        },
+        "loss": {
+          "count": 39,
+          "n": 60,
+          "rate": 0.65,
+          "low": 0.5236261884175486,
+          "high": 0.7583222559398244,
+          "method": "Wilson score, 95%"
+        }
+      },
+      "paired_win_change": {
+        "n": 60,
+        "mean": -0.05,
+        "low": -0.17960079968920634,
+        "high": 0.07960079968920632,
+        "method": "Student t, 95%"
+      }
+    },
+    "escape": {
+      "rates": {
+        "win": {
+          "count": 18,
+          "n": 60,
+          "rate": 0.3,
+          "low": 0.19898166138769108,
+          "high": 0.42508707946914487,
+          "method": "Wilson score, 95%"
+        },
+        "draw": {
+          "count": 10,
+          "n": 60,
+          "rate": 0.16666666666666666,
+          "low": 0.0931317697919145,
+          "high": 0.2803161316361453,
+          "method": "Wilson score, 95%"
+        },
+        "loss": {
+          "count": 32,
+          "n": 60,
+          "rate": 0.5333333333333333,
+          "low": 0.4089342702715789,
+          "high": 0.6537209395856151,
+          "method": "Wilson score, 95%"
+        }
+      },
+      "paired_win_change": {
+        "n": 60,
+        "mean": 0.03333333333333333,
+        "low": -0.09220373085495734,
+        "high": 0.158870397521624,
+        "method": "Student t, 95%"
+      }
+    }
+  },
+  "best_tested_policy": "escape",
+  "selection": "most wins; fewer losses break ties"
+}

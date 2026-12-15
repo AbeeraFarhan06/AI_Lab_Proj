@@ -1,0 +1,1 @@
+{"instance_id": "1234abcd", "grid_size": 2, "terrain_cost": {"road": 2, "grass": 6, "mud": 7, "ford": 9}, "start": [0, 0], "delivery_stops": [[0, 1]]}

@@ -1,0 +1,5 @@
+team_stamp,instance,method,parcel_count,success,assignments_tried,runtime_seconds,steps,violations,initializer
+Abeera Farhan (458060) | Maryam Fatima (486678) | Syeda Hania Batool (462945),daily,backtracking_mrv_forward_checking,11,True,11,0.006714100018143654,,,none
+Abeera Farhan (458060) | Maryam Fatima (486678) | Syeda Hania Batool (462945),daily,min_conflicts,11,True,185,0.008659600047394633,0,0,cold start: randomized constrained-greedy starts plus min-conflicts repair
+Abeera Farhan (458060) | Maryam Fatima (486678) | Syeda Hania Batool (462945),stress_22,backtracking_mrv_forward_checking,22,True,55,0.041742300149053335,,,none
+Abeera Farhan (458060) | Maryam Fatima (486678) | Syeda Hania Batool (462945),stress_22,min_conflicts,22,True,2220,0.19093700009398162,0,0,cold start: randomized constrained-greedy starts plus min-conflicts repair

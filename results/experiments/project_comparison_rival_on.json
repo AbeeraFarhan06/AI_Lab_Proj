@@ -1,0 +1,577 @@
+{
+  "team_stamp": "Abeera Farhan (458060) | Maryam Fatima (486678) | Syeda Hania Batool (462945)",
+  "instance_id": "ba0a4959",
+  "days": 10,
+  "base_seed": 458060,
+  "rival_enabled": true,
+  "stress_test_size": 22,
+  "configurations": {
+    "C0": {
+      "days": 10,
+      "on_time_rate": {
+        "count": 2,
+        "n": 10,
+        "rate": 0.2,
+        "low": 0.05668215145437519,
+        "high": 0.5098375284633583,
+        "method": "Wilson score, 95%"
+      },
+      "total_route_cost": {
+        "n": 10,
+        "mean": 407.5,
+        "low": 320.7143355056518,
+        "high": 494.2856644943482,
+        "method": "Student t, 95%"
+      },
+      "rival_interceptions": {
+        "n": 10,
+        "mean": 0.6,
+        "low": 0.23059128221082004,
+        "high": 0.9694087177891799,
+        "method": "Student t, 95%"
+      },
+      "schedule_success_rate": null,
+      "mean_reschedules": {
+        "n": 10,
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "method": "Student t, 95%"
+      }
+    },
+    "C1": {
+      "days": 10,
+      "on_time_rate": {
+        "count": 0,
+        "n": 10,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.2775327998628892,
+        "method": "Wilson score, 95%"
+      },
+      "total_route_cost": {
+        "n": 10,
+        "mean": 1464.3,
+        "low": 1222.7210907778792,
+        "high": 1705.8789092221207,
+        "method": "Student t, 95%"
+      },
+      "rival_interceptions": {
+        "n": 10,
+        "mean": 1.2,
+        "low": 0.4611825644216402,
+        "high": 1.9388174355783598,
+        "method": "Student t, 95%"
+      },
+      "schedule_success_rate": {
+        "count": 10,
+        "n": 10,
+        "rate": 1.0,
+        "low": 0.7224672001371107,
+        "high": 0.9999999999999999,
+        "method": "Wilson score, 95%"
+      },
+      "mean_reschedules": {
+        "n": 10,
+        "mean": 3.0,
+        "low": 3.0,
+        "high": 3.0,
+        "method": "Student t, 95%"
+      }
+    },
+    "C2": {
+      "days": 10,
+      "on_time_rate": {
+        "count": 0,
+        "n": 10,
+        "rate": 0.0,
+        "low": 0,
+        "high": 0.2775327998628892,
+        "method": "Wilson score, 95%"
+      },
+      "total_route_cost": {
+        "n": 10,
+        "mean": 2539.0578310469155,
+        "low": 2082.574534274312,
+        "high": 2995.541127819519,
+        "method": "Student t, 95%"
+      },
+      "rival_interceptions": {
+        "n": 10,
+        "mean": 1.7,
+        "low": 0.5790205366867636,
+        "high": 2.820979463313236,
+        "method": "Student t, 95%"
+      },
+      "schedule_success_rate": {
+        "count": 10,
+        "n": 10,
+        "rate": 1.0,
+        "low": 0.7224672001371107,
+        "high": 0.9999999999999999,
+        "method": "Wilson score, 95%"
+      },
+      "mean_reschedules": {
+        "n": 10,
+        "mean": 3.0,
+        "low": 3.0,
+        "high": 3.0,
+        "method": "Student t, 95%"
+      }
+    }
+  },
+  "scheduling_trials": [
+    {
+      "instance": "daily",
+      "method": "backtracking_mrv_forward_checking",
+      "parcel_count": 11,
+      "success": true,
+      "assignments_tried": 11,
+      "runtime_seconds": 0.008207800332456827,
+      "steps": null,
+      "violations": null,
+      "initializer": "none"
+    },
+    {
+      "instance": "daily",
+      "method": "min_conflicts",
+      "parcel_count": 11,
+      "success": true,
+      "assignments_tried": 185,
+      "runtime_seconds": 0.012098600156605244,
+      "steps": 0,
+      "violations": 0,
+      "initializer": "cold start: randomized constrained-greedy starts plus min-conflicts repair"
+    },
+    {
+      "instance": "stress_22",
+      "method": "backtracking_mrv_forward_checking",
+      "parcel_count": 22,
+      "success": true,
+      "assignments_tried": 55,
+      "runtime_seconds": 0.05655500013381243,
+      "steps": null,
+      "violations": null,
+      "initializer": "none"
+    },
+    {
+      "instance": "stress_22",
+      "method": "min_conflicts",
+      "parcel_count": 22,
+      "success": true,
+      "assignments_tried": 2220,
+      "runtime_seconds": 0.2496798997744918,
+      "steps": 0,
+      "violations": 0,
+      "initializer": "cold start: randomized constrained-greedy starts plus min-conflicts repair"
+    }
+  ],
+  "risk_route_comparison": {
+    "evidence": {
+      "weather": true,
+      "rush_hour": true,
+      "congestion": true,
+      "vehicle_breakdown": false,
+      "road_closure": false
+    },
+    "delay_probability": 0.9915966386554622,
+    "baseline_status": "success",
+    "risk_status": "success",
+    "baseline_cost": 183.0,
+    "risk_cost": 366.97480672268915,
+    "baseline_positions": [
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        1,
+        12
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        1,
+        14
+      ],
+      [
+        1,
+        15
+      ],
+      [
+        1,
+        16
+      ],
+      [
+        2,
+        16
+      ],
+      [
+        3,
+        16
+      ],
+      [
+        3,
+        15
+      ],
+      [
+        4,
+        15
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        6,
+        15
+      ],
+      [
+        7,
+        15
+      ],
+      [
+        7,
+        14
+      ],
+      [
+        8,
+        14
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        10,
+        9
+      ],
+      [
+        10,
+        8
+      ],
+      [
+        10,
+        7
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        11,
+        5
+      ]
+    ],
+    "risk_positions": [
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        10,
+        7
+      ],
+      [
+        10,
+        8
+      ],
+      [
+        10,
+        9
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        5,
+        12
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        2,
+        11
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        1,
+        12
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        1,
+        14
+      ],
+      [
+        1,
+        15
+      ],
+      [
+        1,
+        16
+      ]
+    ],
+    "route_changed": true
+  },
+  "assumptions": {
+    "disruptions": [
+      {
+        "id": "D1",
+        "type": "power_outage"
+      },
+      {
+        "id": "D2",
+        "type": "weather_change"
+      },
+      {
+        "id": "D3",
+        "type": "vehicle_breakdown"
+      }
+    ],
+    "slot_travel_budget_cost": 150.0,
+    "risk_exposure_by_terrain": [
+      4.0,
+      0.8,
+      1.1,
+      1.2
+    ],
+    "time_windows": "Generated parcels have varied slot windows, enforced by CSP scheduling; route completion plus a feasible final schedule defines on-time.",
+    "stress_test": "22 parcels; randomized constrained-greedy cold starts plus min-conflicts repair."
+  }
+}

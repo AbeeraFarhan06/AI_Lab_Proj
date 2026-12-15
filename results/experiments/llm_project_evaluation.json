@@ -1,0 +1,2989 @@
+{
+  "model": "qwen3:4b",
+  "evaluation_version": 8,
+  "evaluation": "project-aligned natural-language cases",
+  "summary": {
+    "completed_cases": 20,
+    "total_cases": 20,
+    "passed_cases": 20,
+    "tool_selection_accuracy": 1.0,
+    "argument_accuracy": 1.0,
+    "tool_execution_rate": 1.0,
+    "result_consistency_rate": 1.0,
+    "by_category": {
+      "route_planning": {
+        "completed": 5,
+        "passed": 5
+      },
+      "simulation": {
+        "completed": 5,
+        "passed": 5
+      },
+      "rescheduling": {
+        "completed": 5,
+        "passed": 5
+      },
+      "risk_query": {
+        "completed": 5,
+        "passed": 5
+      }
+    },
+    "complete": true
+  },
+  "cases": [
+    {
+      "id": 1,
+      "category": "route_planning",
+      "prompt": "Plan a delivery route with A-star and the custom heuristic.",
+      "expected_tools": [
+        "plan_route"
+      ],
+      "actual_tools": [
+        "plan_route"
+      ],
+      "tool_selection_correct": true,
+      "expected_arguments": {
+        "algorithm": "astar",
+        "heuristic": "custom"
+      },
+      "actual_arguments": {
+        "algorithm": "astar",
+        "heuristic": "custom",
+        "weight": 1.7
+      },
+      "arguments_correct": true,
+      "tool_execution_success": true,
+      "result_consistent": true,
+      "passed": true,
+      "dispatcher_success": true,
+      "response": "astar found a route costing 84.0. Expanded 90 nodes.",
+      "tool_log": [
+        {
+          "tool": "plan_route",
+          "arguments": {
+            "algorithm": "astar",
+            "heuristic": "custom",
+            "weight": 1.7
+          },
+          "valid": true,
+          "selection_retried": false,
+          "result": {
+            "success": true,
+            "result": {
+              "status": "success",
+              "algorithm": "astar",
+              "heuristic": "custom",
+              "states": [
+                {
+                  "position": [
+                    4,
+                    3
+                  ],
+                  "delivered_stops": [],
+                  "remaining_budget": 12,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    3,
+                    3
+                  ],
+                  "delivered_stops": [],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    2,
+                    3
+                  ],
+                  "delivered_stops": [],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    2,
+                    2
+                  ],
+                  "delivered_stops": [],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    2,
+                    1
+                  ],
+                  "delivered_stops": [],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    3,
+                    1
+                  ],
+                  "delivered_stops": [],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    3,
+                    0
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    4,
+                    0
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    5,
+                    0
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    6,
+                    0
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    7,
+                    0
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    8,
+                    0
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    9,
+                    0
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    10,
+                    0
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    11,
+                    0
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    11,
+                    1
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    11,
+                    2
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    11,
+                    3
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    11,
+                    4
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    11,
+                    5
+                  ],
+                  "delivered_stops": [
+                    1,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    10,
+                    5
+                  ],
+                  "delivered_stops": [
+                    1,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    9,
+                    5
+                  ],
+                  "delivered_stops": [
+                    1,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    9,
+                    6
+                  ],
+                  "delivered_stops": [
+                    1,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    9,
+                    7
+                  ],
+                  "delivered_stops": [
+                    1,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    9,
+                    8
+                  ],
+                  "delivered_stops": [
+                    1,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    9,
+                    9
+                  ],
+                  "delivered_stops": [
+                    1,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    8,
+                    9
+                  ],
+                  "delivered_stops": [
+                    1,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    7,
+                    9
+                  ],
+                  "delivered_stops": [
+                    1,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    6,
+                    9
+                  ],
+                  "delivered_stops": [
+                    1,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    5,
+                    9
+                  ],
+                  "delivered_stops": [
+                    1,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    4,
+                    9
+                  ],
+                  "delivered_stops": [
+                    1,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    3,
+                    9
+                  ],
+                  "delivered_stops": [
+                    1,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    2,
+                    9
+                  ],
+                  "delivered_stops": [
+                    1,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    1,
+                    9
+                  ],
+                  "delivered_stops": [
+                    1,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    1,
+                    10
+                  ],
+                  "delivered_stops": [
+                    1,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    1,
+                    11
+                  ],
+                  "delivered_stops": [
+                    1,
+                    3,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    1,
+                    12
+                  ],
+                  "delivered_stops": [
+                    1,
+                    3,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    1,
+                    13
+                  ],
+                  "delivered_stops": [
+                    1,
+                    3,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    1,
+                    14
+                  ],
+                  "delivered_stops": [
+                    1,
+                    3,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    1,
+                    15
+                  ],
+                  "delivered_stops": [
+                    1,
+                    3,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    1,
+                    16
+                  ],
+                  "delivered_stops": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                }
+              ],
+              "actions": [
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "LEFT",
+                  "careful": false
+                },
+                {
+                  "direction": "LEFT",
+                  "careful": false
+                },
+                {
+                  "direction": "DOWN",
+                  "careful": false
+                },
+                {
+                  "direction": "LEFT",
+                  "careful": false
+                },
+                {
+                  "direction": "DOWN",
+                  "careful": false
+                },
+                {
+                  "direction": "DOWN",
+                  "careful": false
+                },
+                {
+                  "direction": "DOWN",
+                  "careful": false
+                },
+                {
+                  "direction": "DOWN",
+                  "careful": false
+                },
+                {
+                  "direction": "DOWN",
+                  "careful": false
+                },
+                {
+                  "direction": "DOWN",
+                  "careful": false
+                },
+                {
+                  "direction": "DOWN",
+                  "careful": false
+                },
+                {
+                  "direction": "DOWN",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                }
+              ],
+              "total_cost": 84.0,
+              "toll_used": 3,
+              "nodes_expanded": 90,
+              "nodes_generated": 683,
+              "path_cycles_skipped": 0,
+              "runtime_seconds": 0.054124000016599894,
+              "peak_memory_bytes": 0,
+              "memory_measured": false,
+              "iterations": [],
+              "solution_depth": 40
+            }
+          }
+        }
+      ],
+      "dispatcher_error": null,
+      "response_time_seconds": 23.216
+    },
+    {
+      "id": 2,
+      "category": "route_planning",
+      "prompt": "Find the route using BFS.",
+      "expected_tools": [
+        "plan_route"
+      ],
+      "actual_tools": [
+        "plan_route"
+      ],
+      "tool_selection_correct": true,
+      "expected_arguments": {
+        "algorithm": "bfs"
+      },
+      "actual_arguments": {
+        "algorithm": "bfs",
+        "heuristic": "zero",
+        "weight": 1.7
+      },
+      "arguments_correct": true,
+      "tool_execution_success": true,
+      "result_consistent": true,
+      "passed": true,
+      "dispatcher_success": true,
+      "response": "The route planner ended with status timeout; no route was reported.",
+      "tool_log": [
+        {
+          "tool": "plan_route",
+          "arguments": {
+            "algorithm": "bfs",
+            "heuristic": "zero",
+            "weight": 1.7
+          },
+          "valid": true,
+          "selection_retried": false,
+          "result": {
+            "success": false,
+            "result": {
+              "status": "timeout",
+              "algorithm": "bfs",
+              "heuristic": "none",
+              "states": [],
+              "actions": [],
+              "total_cost": null,
+              "toll_used": 0,
+              "nodes_expanded": 7082,
+              "nodes_generated": 53211,
+              "path_cycles_skipped": 0,
+              "runtime_seconds": 3.0074807999189943,
+              "peak_memory_bytes": 0,
+              "memory_measured": false,
+              "iterations": [],
+              "solution_depth": null
+            }
+          }
+        }
+      ],
+      "dispatcher_error": null,
+      "response_time_seconds": 14.407
+    },
+    {
+      "id": 3,
+      "category": "simulation",
+      "prompt": "Run one delivery simulation with seed 7 and stop after 40 steps.",
+      "expected_tools": [
+        "simulate"
+      ],
+      "actual_tools": [
+        "simulate"
+      ],
+      "tool_selection_correct": true,
+      "expected_arguments": {
+        "seed": 7,
+        "max_steps": 40
+      },
+      "actual_arguments": {
+        "algorithm": "astar",
+        "heuristic": "custom",
+        "seed": 7,
+        "max_steps": 40
+      },
+      "arguments_correct": true,
+      "tool_execution_success": true,
+      "result_consistent": true,
+      "passed": true,
+      "dispatcher_success": true,
+      "response": "Delivery did not complete: simulator status draw (step_limit); 40 steps, seed 7.",
+      "tool_log": [
+        {
+          "tool": "simulate",
+          "arguments": {
+            "algorithm": "astar",
+            "heuristic": "custom",
+            "seed": 7,
+            "max_steps": 40
+          },
+          "valid": true,
+          "selection_retried": false,
+          "result": {
+            "tool_execution_success": true,
+            "delivery_success": false,
+            "seed": 7,
+            "result": {
+              "status": "draw",
+              "reason": "step_limit",
+              "slips": 15,
+              "planning_calls": 33,
+              "blocked_moves": 3,
+              "movement_cost": 196.0,
+              "toll_used": 5,
+              "steps": 40,
+              "delivered_stops": [
+                1
+              ],
+              "planning_statuses": [
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success"
+              ],
+              "runtime_seconds": 1.9255148000083864
+            }
+          }
+        }
+      ],
+      "dispatcher_error": null,
+      "response_time_seconds": 15.21
+    },
+    {
+      "id": 4,
+      "category": "simulation",
+      "prompt": "Simulate the delivery using UCS and seed 21, with at most 80 steps.",
+      "expected_tools": [
+        "simulate"
+      ],
+      "actual_tools": [
+        "simulate"
+      ],
+      "tool_selection_correct": true,
+      "expected_arguments": {
+        "algorithm": "ucs",
+        "seed": 21,
+        "max_steps": 80
+      },
+      "actual_arguments": {
+        "algorithm": "ucs",
+        "heuristic": "custom",
+        "seed": 21,
+        "max_steps": 80
+      },
+      "arguments_correct": true,
+      "tool_execution_success": true,
+      "result_consistent": true,
+      "passed": true,
+      "dispatcher_success": true,
+      "response": "Delivery did not complete: simulator status draw (planning_timeout); 0 steps, seed 21.",
+      "tool_log": [
+        {
+          "tool": "simulate",
+          "arguments": {
+            "algorithm": "ucs",
+            "heuristic": "custom",
+            "seed": 21,
+            "max_steps": 80
+          },
+          "valid": true,
+          "selection_retried": false,
+          "result": {
+            "tool_execution_success": true,
+            "delivery_success": false,
+            "seed": 21,
+            "result": {
+              "status": "draw",
+              "reason": "planning_timeout",
+              "slips": 0,
+              "planning_calls": 1,
+              "blocked_moves": 0,
+              "movement_cost": 0.0,
+              "toll_used": 0,
+              "steps": 0,
+              "delivered_stops": [],
+              "planning_statuses": [
+                "timeout"
+              ],
+              "runtime_seconds": 3.020683899987489
+            }
+          }
+        }
+      ],
+      "dispatcher_error": null,
+      "response_time_seconds": 17.426
+    },
+    {
+      "id": 5,
+      "category": "rescheduling",
+      "prompt": "Reschedule the configured project parcels using backtracking.",
+      "expected_tools": [
+        "reschedule"
+      ],
+      "actual_tools": [
+        "reschedule"
+      ],
+      "tool_selection_correct": true,
+      "expected_arguments": {
+        "algorithm": "backtracking"
+      },
+      "actual_arguments": {
+        "algorithm": "backtracking",
+        "max_steps": 100000,
+        "seed": 0
+      },
+      "arguments_correct": true,
+      "tool_execution_success": true,
+      "result_consistent": true,
+      "passed": true,
+      "dispatcher_success": true,
+      "response": "Generated a schedule for 11 of 11 parcels using backtracking.",
+      "tool_log": [
+        {
+          "tool": "reschedule",
+          "arguments": {
+            "algorithm": "backtracking",
+            "max_steps": 100000,
+            "seed": 0
+          },
+          "valid": true,
+          "selection_retried": true,
+          "result": {
+            "success": true,
+            "algorithm": "backtracking",
+            "assignment_count": 11,
+            "expected_parcel_count": 11,
+            "assignments": [
+              {
+                "parcel_id": "PKG01",
+                "destination": "P1",
+                "vehicle_id": "V1",
+                "time_slot": 4
+              },
+              {
+                "parcel_id": "PKG02",
+                "destination": "P2",
+                "vehicle_id": "V1",
+                "time_slot": 2
+              },
+              {
+                "parcel_id": "PKG03",
+                "destination": "P3",
+                "vehicle_id": "V2",
+                "time_slot": 3
+              },
+              {
+                "parcel_id": "PKG04",
+                "destination": "P4",
+                "vehicle_id": "V3",
+                "time_slot": 0
+              },
+              {
+                "parcel_id": "PKG05",
+                "destination": "P5",
+                "vehicle_id": "V1",
+                "time_slot": 4
+              },
+              {
+                "parcel_id": "PKG06",
+                "destination": "P1",
+                "vehicle_id": "V1",
+                "time_slot": 4
+              },
+              {
+                "parcel_id": "PKG07",
+                "destination": "P2",
+                "vehicle_id": "V2",
+                "time_slot": 3
+              },
+              {
+                "parcel_id": "PKG08",
+                "destination": "P3",
+                "vehicle_id": "V3",
+                "time_slot": 1
+              },
+              {
+                "parcel_id": "PKG09",
+                "destination": "P4",
+                "vehicle_id": "V1",
+                "time_slot": 6
+              },
+              {
+                "parcel_id": "PKG10",
+                "destination": "P5",
+                "vehicle_id": "V1",
+                "time_slot": 4
+              },
+              {
+                "parcel_id": "PKG11",
+                "destination": "P1",
+                "vehicle_id": "V2",
+                "time_slot": 5
+              }
+            ],
+            "nodes_expanded": 11,
+            "runtime_seconds": 0.01805200008675456,
+            "max_route_cost": 150.0
+          }
+        }
+      ],
+      "dispatcher_error": null,
+      "response_time_seconds": 28.956
+    },
+    {
+      "id": 6,
+      "category": "risk_query",
+      "prompt": "What is the probability of a delivery delay when there is congestion?",
+      "expected_tools": [
+        "query_risk"
+      ],
+      "actual_tools": [
+        "query_risk"
+      ],
+      "tool_selection_correct": true,
+      "expected_arguments": {
+        "variable": "delivery_delay",
+        "evidence": {
+          "congestion": true
+        }
+      },
+      "actual_arguments": {
+        "variable": "delivery_delay",
+        "evidence": {
+          "congestion": true
+        }
+      },
+      "arguments_correct": true,
+      "tool_execution_success": true,
+      "result_consistent": true,
+      "passed": true,
+      "dispatcher_success": true,
+      "response": "Estimated probability of delivery_delay being true given {'congestion': True}: 98.26% (model trained on 2000 simulator episodes).",
+      "tool_log": [
+        {
+          "tool": "query_risk",
+          "arguments": {
+            "variable": "delivery_delay",
+            "evidence": {
+              "congestion": true
+            }
+          },
+          "valid": true,
+          "selection_retried": true,
+          "result": {
+            "success": true,
+            "variable": "delivery_delay",
+            "event_value": true,
+            "evidence": {
+              "congestion": true
+            },
+            "probability": 0.9825927044672911,
+            "percentage": 98.26,
+            "model_sample_count": 2000,
+            "interpretation": "Probability of delivery delay under the supplied evidence."
+          }
+        }
+      ],
+      "dispatcher_error": null,
+      "response_time_seconds": 35.818
+    },
+    {
+      "id": 7,
+      "category": "risk_query",
+      "prompt": "Estimate delay risk if the weather is bad and it is rush hour.",
+      "expected_tools": [
+        "query_risk"
+      ],
+      "actual_tools": [
+        "query_risk"
+      ],
+      "tool_selection_correct": true,
+      "expected_arguments": {
+        "variable": "delivery_delay",
+        "evidence": {
+          "weather": true,
+          "rush_hour": true
+        }
+      },
+      "actual_arguments": {
+        "variable": "delivery_delay",
+        "evidence": {
+          "weather": true,
+          "rush_hour": true
+        }
+      },
+      "arguments_correct": true,
+      "tool_execution_success": true,
+      "result_consistent": true,
+      "passed": true,
+      "dispatcher_success": true,
+      "response": "Estimated probability of delivery_delay being true given {'weather': True, 'rush_hour': True}: 97.54% (model trained on 2000 simulator episodes).",
+      "tool_log": [
+        {
+          "tool": "query_risk",
+          "arguments": {
+            "variable": "delivery_delay",
+            "evidence": {
+              "weather": true,
+              "rush_hour": true
+            }
+          },
+          "valid": true,
+          "selection_retried": true,
+          "result": {
+            "success": true,
+            "variable": "delivery_delay",
+            "event_value": true,
+            "evidence": {
+              "weather": true,
+              "rush_hour": true
+            },
+            "probability": 0.9753915463427263,
+            "percentage": 97.54,
+            "model_sample_count": 2000,
+            "interpretation": "Probability of delivery delay under the supplied evidence."
+          }
+        }
+      ],
+      "dispatcher_error": null,
+      "response_time_seconds": 27.537
+    },
+    {
+      "id": 8,
+      "category": "risk_query",
+      "prompt": "Given that the road is closed, what is the chance of a delivery delay?",
+      "expected_tools": [
+        "query_risk"
+      ],
+      "actual_tools": [
+        "query_risk"
+      ],
+      "tool_selection_correct": true,
+      "expected_arguments": {
+        "variable": "delivery_delay",
+        "evidence": {
+          "road_closure": true
+        }
+      },
+      "actual_arguments": {
+        "variable": "delivery_delay",
+        "evidence": {
+          "road_closure": true
+        }
+      },
+      "arguments_correct": true,
+      "tool_execution_success": true,
+      "result_consistent": true,
+      "passed": true,
+      "dispatcher_success": true,
+      "response": "Estimated probability of delivery_delay being true given {'road_closure': True}: 81.04% (model trained on 2000 simulator episodes).",
+      "tool_log": [
+        {
+          "tool": "query_risk",
+          "arguments": {
+            "variable": "delivery_delay",
+            "evidence": {
+              "road_closure": true
+            }
+          },
+          "valid": true,
+          "selection_retried": true,
+          "result": {
+            "success": true,
+            "variable": "delivery_delay",
+            "event_value": true,
+            "evidence": {
+              "road_closure": true
+            },
+            "probability": 0.8103647650096607,
+            "percentage": 81.04,
+            "model_sample_count": 2000,
+            "interpretation": "Probability of delivery delay under the supplied evidence."
+          }
+        }
+      ],
+      "dispatcher_error": null,
+      "response_time_seconds": 21.951
+    },
+    {
+      "id": 9,
+      "category": "route_planning",
+      "prompt": "Plan the route with weighted A-star, weight 1.7, using the custom heuristic.",
+      "expected_tools": [
+        "plan_route"
+      ],
+      "actual_tools": [
+        "plan_route"
+      ],
+      "tool_selection_correct": true,
+      "expected_arguments": {
+        "algorithm": "weighted_astar",
+        "heuristic": "custom",
+        "weight": 1.7
+      },
+      "actual_arguments": {
+        "algorithm": "weighted_astar",
+        "heuristic": "custom",
+        "weight": 1.7
+      },
+      "arguments_correct": true,
+      "tool_execution_success": true,
+      "result_consistent": true,
+      "passed": true,
+      "dispatcher_success": true,
+      "response": "weighted_astar found a route costing 84.0. Expanded 40 nodes.",
+      "tool_log": [
+        {
+          "tool": "plan_route",
+          "arguments": {
+            "algorithm": "weighted_astar",
+            "heuristic": "custom",
+            "weight": 1.7
+          },
+          "valid": true,
+          "selection_retried": false,
+          "result": {
+            "success": true,
+            "result": {
+              "status": "success",
+              "algorithm": "weighted_astar",
+              "heuristic": "custom",
+              "states": [
+                {
+                  "position": [
+                    4,
+                    3
+                  ],
+                  "delivered_stops": [],
+                  "remaining_budget": 12,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    3,
+                    3
+                  ],
+                  "delivered_stops": [],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    2,
+                    3
+                  ],
+                  "delivered_stops": [],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    2,
+                    2
+                  ],
+                  "delivered_stops": [],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    2,
+                    1
+                  ],
+                  "delivered_stops": [],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    3,
+                    1
+                  ],
+                  "delivered_stops": [],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    3,
+                    0
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    4,
+                    0
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    5,
+                    0
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    6,
+                    0
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    7,
+                    0
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    8,
+                    0
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    9,
+                    0
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    10,
+                    0
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    11,
+                    0
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    11,
+                    1
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    11,
+                    2
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    11,
+                    3
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    11,
+                    4
+                  ],
+                  "delivered_stops": [
+                    1
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    11,
+                    5
+                  ],
+                  "delivered_stops": [
+                    1,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    10,
+                    5
+                  ],
+                  "delivered_stops": [
+                    1,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    9,
+                    5
+                  ],
+                  "delivered_stops": [
+                    1,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    9,
+                    6
+                  ],
+                  "delivered_stops": [
+                    1,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    9,
+                    7
+                  ],
+                  "delivered_stops": [
+                    1,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    9,
+                    8
+                  ],
+                  "delivered_stops": [
+                    1,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    9,
+                    9
+                  ],
+                  "delivered_stops": [
+                    1,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    8,
+                    9
+                  ],
+                  "delivered_stops": [
+                    1,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    7,
+                    9
+                  ],
+                  "delivered_stops": [
+                    1,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    6,
+                    9
+                  ],
+                  "delivered_stops": [
+                    1,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    5,
+                    9
+                  ],
+                  "delivered_stops": [
+                    1,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    4,
+                    9
+                  ],
+                  "delivered_stops": [
+                    1,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    3,
+                    9
+                  ],
+                  "delivered_stops": [
+                    1,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    2,
+                    9
+                  ],
+                  "delivered_stops": [
+                    1,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    1,
+                    9
+                  ],
+                  "delivered_stops": [
+                    1,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    1,
+                    10
+                  ],
+                  "delivered_stops": [
+                    1,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    1,
+                    11
+                  ],
+                  "delivered_stops": [
+                    1,
+                    3,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    1,
+                    12
+                  ],
+                  "delivered_stops": [
+                    1,
+                    3,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    1,
+                    13
+                  ],
+                  "delivered_stops": [
+                    1,
+                    3,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    1,
+                    14
+                  ],
+                  "delivered_stops": [
+                    1,
+                    3,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    1,
+                    15
+                  ],
+                  "delivered_stops": [
+                    1,
+                    3,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                },
+                {
+                  "position": [
+                    1,
+                    16
+                  ],
+                  "delivered_stops": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "remaining_budget": 9,
+                  "fragile_health": 3
+                }
+              ],
+              "actions": [
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "LEFT",
+                  "careful": false
+                },
+                {
+                  "direction": "LEFT",
+                  "careful": false
+                },
+                {
+                  "direction": "DOWN",
+                  "careful": false
+                },
+                {
+                  "direction": "LEFT",
+                  "careful": false
+                },
+                {
+                  "direction": "DOWN",
+                  "careful": false
+                },
+                {
+                  "direction": "DOWN",
+                  "careful": false
+                },
+                {
+                  "direction": "DOWN",
+                  "careful": false
+                },
+                {
+                  "direction": "DOWN",
+                  "careful": false
+                },
+                {
+                  "direction": "DOWN",
+                  "careful": false
+                },
+                {
+                  "direction": "DOWN",
+                  "careful": false
+                },
+                {
+                  "direction": "DOWN",
+                  "careful": false
+                },
+                {
+                  "direction": "DOWN",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "UP",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                },
+                {
+                  "direction": "RIGHT",
+                  "careful": false
+                }
+              ],
+              "total_cost": 84.0,
+              "toll_used": 3,
+              "nodes_expanded": 40,
+              "nodes_generated": 293,
+              "path_cycles_skipped": 0,
+              "runtime_seconds": 0.028365599922835827,
+              "peak_memory_bytes": 0,
+              "memory_measured": false,
+              "iterations": [],
+              "solution_depth": 40
+            }
+          }
+        }
+      ],
+      "dispatcher_error": null,
+      "response_time_seconds": 15.751
+    },
+    {
+      "id": 10,
+      "category": "route_planning",
+      "prompt": "Use uniform-cost search to find a delivery route.",
+      "expected_tools": [
+        "plan_route"
+      ],
+      "actual_tools": [
+        "plan_route"
+      ],
+      "tool_selection_correct": true,
+      "expected_arguments": {
+        "algorithm": "ucs"
+      },
+      "actual_arguments": {
+        "algorithm": "ucs",
+        "heuristic": "zero",
+        "weight": 1.7
+      },
+      "arguments_correct": true,
+      "tool_execution_success": true,
+      "result_consistent": true,
+      "passed": true,
+      "dispatcher_success": true,
+      "response": "The route planner ended with status expansion_limit; no route was reported.",
+      "tool_log": [
+        {
+          "tool": "plan_route",
+          "arguments": {
+            "algorithm": "ucs",
+            "heuristic": "zero",
+            "weight": 1.7
+          },
+          "valid": true,
+          "selection_retried": false,
+          "result": {
+            "success": false,
+            "result": {
+              "status": "expansion_limit",
+              "algorithm": "ucs",
+              "heuristic": "none",
+              "states": [],
+              "actions": [],
+              "total_cost": null,
+              "toll_used": 0,
+              "nodes_expanded": 12000,
+              "nodes_generated": 90563,
+              "path_cycles_skipped": 0,
+              "runtime_seconds": 1.6085054001305252,
+              "peak_memory_bytes": 0,
+              "memory_measured": false,
+              "iterations": [],
+              "solution_depth": null
+            }
+          }
+        }
+      ],
+      "dispatcher_error": null,
+      "response_time_seconds": 14.247
+    },
+    {
+      "id": 11,
+      "category": "route_planning",
+      "prompt": "Find a route using iterative deepening search.",
+      "expected_tools": [
+        "plan_route"
+      ],
+      "actual_tools": [
+        "plan_route"
+      ],
+      "tool_selection_correct": true,
+      "expected_arguments": {
+        "algorithm": "ids"
+      },
+      "actual_arguments": {
+        "algorithm": "ids",
+        "heuristic": "zero",
+        "weight": 1.7
+      },
+      "arguments_correct": true,
+      "tool_execution_success": true,
+      "result_consistent": true,
+      "passed": true,
+      "dispatcher_success": true,
+      "response": "The route planner ended with status expansion_limit; no route was reported.",
+      "tool_log": [
+        {
+          "tool": "plan_route",
+          "arguments": {
+            "algorithm": "ids",
+            "heuristic": "zero",
+            "weight": 1.7
+          },
+          "valid": true,
+          "selection_retried": false,
+          "result": {
+            "success": false,
+            "result": {
+              "status": "expansion_limit",
+              "algorithm": "ids",
+              "heuristic": "none",
+              "states": [],
+              "actions": [],
+              "total_cost": null,
+              "toll_used": 0,
+              "nodes_expanded": 12000,
+              "nodes_generated": 83955,
+              "path_cycles_skipped": 6894,
+              "runtime_seconds": 1.588668999960646,
+              "peak_memory_bytes": 0,
+              "memory_measured": false,
+              "iterations": [
+                {
+                  "depth": 0,
+                  "expanded": 1,
+                  "status": "cutoff"
+                },
+                {
+                  "depth": 1,
+                  "expanded": 5,
+                  "status": "cutoff"
+                },
+                {
+                  "depth": 2,
+                  "expanded": 29,
+                  "status": "cutoff"
+                },
+                {
+                  "depth": 3,
+                  "expanded": 173,
+                  "status": "cutoff"
+                },
+                {
+                  "depth": 4,
+                  "expanded": 1021,
+                  "status": "cutoff"
+                },
+                {
+                  "depth": 5,
+                  "expanded": 5965,
+                  "status": "cutoff"
+                },
+                {
+                  "depth": 6,
+                  "expanded": 4806,
+                  "status": "expansion_limit"
+                }
+              ],
+              "solution_depth": null
+            }
+          }
+        }
+      ],
+      "dispatcher_error": null,
+      "response_time_seconds": 13.587
+    },
+    {
+      "id": 12,
+      "category": "simulation",
+      "prompt": "Simulate a delivery episode using A-star, seed 15, and a 120-step limit.",
+      "expected_tools": [
+        "simulate"
+      ],
+      "actual_tools": [
+        "simulate"
+      ],
+      "tool_selection_correct": true,
+      "expected_arguments": {
+        "algorithm": "astar",
+        "seed": 15,
+        "max_steps": 120
+      },
+      "actual_arguments": {
+        "algorithm": "astar",
+        "heuristic": "custom",
+        "seed": 15,
+        "max_steps": 120
+      },
+      "arguments_correct": true,
+      "tool_execution_success": true,
+      "result_consistent": true,
+      "passed": true,
+      "dispatcher_success": true,
+      "response": "Delivery succeeded: simulator status win (all_delivered); 75 steps, seed 15.",
+      "tool_log": [
+        {
+          "tool": "simulate",
+          "arguments": {
+            "algorithm": "astar",
+            "heuristic": "custom",
+            "seed": 15,
+            "max_steps": 120
+          },
+          "valid": true,
+          "selection_retried": false,
+          "result": {
+            "tool_execution_success": true,
+            "delivery_success": true,
+            "seed": 15,
+            "result": {
+              "status": "win",
+              "reason": "all_delivered",
+              "slips": 18,
+              "planning_calls": 55,
+              "blocked_moves": 2,
+              "movement_cost": 436.0,
+              "toll_used": 3,
+              "steps": 75,
+              "delivered_stops": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "planning_statuses": [
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success"
+              ],
+              "runtime_seconds": 1.4859933000989258
+            }
+          }
+        }
+      ],
+      "dispatcher_error": null,
+      "response_time_seconds": 16.361
+    },
+    {
+      "id": 13,
+      "category": "simulation",
+      "prompt": "Simulate a delivery with Greedy search, seed 30, and at most 200 steps.",
+      "expected_tools": [
+        "simulate"
+      ],
+      "actual_tools": [
+        "simulate"
+      ],
+      "tool_selection_correct": true,
+      "expected_arguments": {
+        "algorithm": "greedy",
+        "seed": 30,
+        "max_steps": 200
+      },
+      "actual_arguments": {
+        "algorithm": "greedy",
+        "heuristic": "custom",
+        "seed": 30,
+        "max_steps": 200
+      },
+      "arguments_correct": true,
+      "tool_execution_success": true,
+      "result_consistent": true,
+      "passed": true,
+      "dispatcher_success": true,
+      "response": "Delivery did not complete: simulator status loss (intercepted); 36 steps, seed 30.",
+      "tool_log": [
+        {
+          "tool": "simulate",
+          "arguments": {
+            "algorithm": "greedy",
+            "heuristic": "custom",
+            "seed": 30,
+            "max_steps": 200
+          },
+          "valid": true,
+          "selection_retried": false,
+          "result": {
+            "tool_execution_success": true,
+            "delivery_success": false,
+            "seed": 30,
+            "result": {
+              "status": "loss",
+              "reason": "intercepted",
+              "slips": 8,
+              "planning_calls": 28,
+              "blocked_moves": 1,
+              "movement_cost": 193.0,
+              "toll_used": 3,
+              "steps": 36,
+              "delivered_stops": [
+                1,
+                5
+              ],
+              "planning_statuses": [
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success",
+                "success"
+              ],
+              "runtime_seconds": 0.6585729999933392
+            }
+          }
+        }
+      ],
+      "dispatcher_error": null,
+      "response_time_seconds": 14.539
+    },
+    {
+      "id": 14,
+      "category": "simulation",
+      "prompt": "Run a default delivery simulation.",
+      "expected_tools": [
+        "simulate"
+      ],
+      "actual_tools": [
+        "simulate"
+      ],
+      "tool_selection_correct": true,
+      "expected_arguments": {
+        "algorithm": "astar",
+        "heuristic": "custom"
+      },
+      "actual_arguments": {
+        "algorithm": "astar",
+        "heuristic": "custom",
+        "max_steps": 1,
+        "seed": 0
+      },
+      "arguments_correct": true,
+      "tool_execution_success": true,
+      "result_consistent": true,
+      "passed": true,
+      "dispatcher_success": true,
+      "response": "Delivery did not complete: simulator status draw (step_limit); 1 steps, seed 0.",
+      "tool_log": [
+        {
+          "tool": "simulate",
+          "arguments": {
+            "algorithm": "astar",
+            "heuristic": "custom",
+            "max_steps": 1,
+            "seed": 0
+          },
+          "valid": true,
+          "selection_retried": true,
+          "result": {
+            "tool_execution_success": true,
+            "delivery_success": false,
+            "seed": 0,
+            "result": {
+              "status": "draw",
+              "reason": "step_limit",
+              "slips": 0,
+              "planning_calls": 2,
+              "blocked_moves": 0,
+              "movement_cost": 6.0,
+              "toll_used": 3,
+              "steps": 1,
+              "delivered_stops": [],
+              "planning_statuses": [
+                "success",
+                "success"
+              ],
+              "runtime_seconds": 0.19354110001586378
+            }
+          }
+        }
+      ],
+      "dispatcher_error": null,
+      "response_time_seconds": 20.325
+    },
+    {
+      "id": 15,
+      "category": "rescheduling",
+      "prompt": "Reschedule the project parcels with the min-conflicts scheduling algorithm, seed 7, and 1000 steps.",
+      "expected_tools": [
+        "reschedule"
+      ],
+      "actual_tools": [
+        "reschedule"
+      ],
+      "tool_selection_correct": true,
+      "expected_arguments": {
+        "algorithm": "min_conflicts",
+        "seed": 7,
+        "max_steps": 1000
+      },
+      "actual_arguments": {
+        "algorithm": "min_conflicts",
+        "seed": 7,
+        "max_steps": 1000
+      },
+      "arguments_correct": true,
+      "tool_execution_success": true,
+      "result_consistent": true,
+      "passed": true,
+      "dispatcher_success": true,
+      "response": "Generated a schedule for 11 of 11 parcels using min_conflicts.",
+      "tool_log": [
+        {
+          "tool": "reschedule",
+          "arguments": {
+            "algorithm": "min_conflicts",
+            "seed": 7,
+            "max_steps": 1000
+          },
+          "valid": true,
+          "selection_retried": false,
+          "result": {
+            "success": true,
+            "algorithm": "min_conflicts",
+            "assignment_count": 11,
+            "expected_parcel_count": 11,
+            "assignments": [
+              {
+                "parcel_id": "PKG01",
+                "destination": "P1",
+                "vehicle_id": "V5",
+                "time_slot": 6
+              },
+              {
+                "parcel_id": "PKG02",
+                "destination": "P2",
+                "vehicle_id": "V5",
+                "time_slot": 3
+              },
+              {
+                "parcel_id": "PKG03",
+                "destination": "P3",
+                "vehicle_id": "V5",
+                "time_slot": 6
+              },
+              {
+                "parcel_id": "PKG04",
+                "destination": "P4",
+                "vehicle_id": "V3",
+                "time_slot": 1
+              },
+              {
+                "parcel_id": "PKG05",
+                "destination": "P5",
+                "vehicle_id": "V2",
+                "time_slot": 4
+              },
+              {
+                "parcel_id": "PKG06",
+                "destination": "P1",
+                "vehicle_id": "V5",
+                "time_slot": 6
+              },
+              {
+                "parcel_id": "PKG07",
+                "destination": "P2",
+                "vehicle_id": "V2",
+                "time_slot": 5
+              },
+              {
+                "parcel_id": "PKG08",
+                "destination": "P3",
+                "vehicle_id": "V5",
+                "time_slot": 3
+              },
+              {
+                "parcel_id": "PKG09",
+                "destination": "P4",
+                "vehicle_id": "V3",
+                "time_slot": 2
+              },
+              {
+                "parcel_id": "PKG10",
+                "destination": "P5",
+                "vehicle_id": "V4",
+                "time_slot": 0
+              },
+              {
+                "parcel_id": "PKG11",
+                "destination": "P1",
+                "vehicle_id": "V5",
+                "time_slot": 6
+              }
+            ],
+            "nodes_expanded": null,
+            "runtime_seconds": 0.33699709991924465,
+            "max_route_cost": 150.0
+          }
+        }
+      ],
+      "dispatcher_error": null,
+      "response_time_seconds": 12.55
+    },
+    {
+      "id": 16,
+      "category": "rescheduling",
+      "prompt": "Use the min-conflicts scheduling method to recompute the fleet schedule, seed 42, and a 5000-step limit.",
+      "expected_tools": [
+        "reschedule"
+      ],
+      "actual_tools": [
+        "reschedule"
+      ],
+      "tool_selection_correct": true,
+      "expected_arguments": {
+        "algorithm": "min_conflicts",
+        "seed": 42,
+        "max_steps": 5000
+      },
+      "actual_arguments": {
+        "algorithm": "min_conflicts",
+        "seed": 42,
+        "max_steps": 5000
+      },
+      "arguments_correct": true,
+      "tool_execution_success": true,
+      "result_consistent": true,
+      "passed": true,
+      "dispatcher_success": true,
+      "response": "Generated a schedule for 11 of 11 parcels using min_conflicts.",
+      "tool_log": [
+        {
+          "tool": "reschedule",
+          "arguments": {
+            "algorithm": "min_conflicts",
+            "seed": 42,
+            "max_steps": 5000
+          },
+          "valid": true,
+          "selection_retried": false,
+          "result": {
+            "success": true,
+            "algorithm": "min_conflicts",
+            "assignment_count": 11,
+            "expected_parcel_count": 11,
+            "assignments": [
+              {
+                "parcel_id": "PKG01",
+                "destination": "P1",
+                "vehicle_id": "V5",
+                "time_slot": 4
+              },
+              {
+                "parcel_id": "PKG02",
+                "destination": "P2",
+                "vehicle_id": "V4",
+                "time_slot": 3
+              },
+              {
+                "parcel_id": "PKG03",
+                "destination": "P3",
+                "vehicle_id": "V5",
+                "time_slot": 6
+              },
+              {
+                "parcel_id": "PKG04",
+                "destination": "P4",
+                "vehicle_id": "V5",
+                "time_slot": 1
+              },
+              {
+                "parcel_id": "PKG05",
+                "destination": "P5",
+                "vehicle_id": "V5",
+                "time_slot": 1
+              },
+              {
+                "parcel_id": "PKG06",
+                "destination": "P1",
+                "vehicle_id": "V1",
+                "time_slot": 5
+              },
+              {
+                "parcel_id": "PKG07",
+                "destination": "P2",
+                "vehicle_id": "V4",
+                "time_slot": 3
+              },
+              {
+                "parcel_id": "PKG08",
+                "destination": "P3",
+                "vehicle_id": "V3",
+                "time_slot": 2
+              },
+              {
+                "parcel_id": "PKG09",
+                "destination": "P4",
+                "vehicle_id": "V1",
+                "time_slot": 0
+              },
+              {
+                "parcel_id": "PKG10",
+                "destination": "P5",
+                "vehicle_id": "V5",
+                "time_slot": 1
+              },
+              {
+                "parcel_id": "PKG11",
+                "destination": "P1",
+                "vehicle_id": "V5",
+                "time_slot": 6
+              }
+            ],
+            "nodes_expanded": null,
+            "runtime_seconds": 0.4657008999492973,
+            "max_route_cost": 150.0
+          }
+        }
+      ],
+      "dispatcher_error": null,
+      "response_time_seconds": 17.203
+    },
+    {
+      "id": 17,
+      "category": "rescheduling",
+      "prompt": "Reschedule the configured parcels into vehicle time slots using backtracking.",
+      "expected_tools": [
+        "reschedule"
+      ],
+      "actual_tools": [
+        "reschedule"
+      ],
+      "tool_selection_correct": true,
+      "expected_arguments": {
+        "algorithm": "backtracking"
+      },
+      "actual_arguments": {
+        "algorithm": "backtracking",
+        "max_steps": 100000,
+        "seed": 0
+      },
+      "arguments_correct": true,
+      "tool_execution_success": true,
+      "result_consistent": true,
+      "passed": true,
+      "dispatcher_success": true,
+      "response": "Generated a schedule for 11 of 11 parcels using backtracking.",
+      "tool_log": [
+        {
+          "tool": "reschedule",
+          "arguments": {
+            "algorithm": "backtracking",
+            "max_steps": 100000,
+            "seed": 0
+          },
+          "valid": true,
+          "selection_retried": true,
+          "result": {
+            "success": true,
+            "algorithm": "backtracking",
+            "assignment_count": 11,
+            "expected_parcel_count": 11,
+            "assignments": [
+              {
+                "parcel_id": "PKG01",
+                "destination": "P1",
+                "vehicle_id": "V1",
+                "time_slot": 4
+              },
+              {
+                "parcel_id": "PKG02",
+                "destination": "P2",
+                "vehicle_id": "V1",
+                "time_slot": 2
+              },
+              {
+                "parcel_id": "PKG03",
+                "destination": "P3",
+                "vehicle_id": "V2",
+                "time_slot": 3
+              },
+              {
+                "parcel_id": "PKG04",
+                "destination": "P4",
+                "vehicle_id": "V3",
+                "time_slot": 0
+              },
+              {
+                "parcel_id": "PKG05",
+                "destination": "P5",
+                "vehicle_id": "V1",
+                "time_slot": 4
+              },
+              {
+                "parcel_id": "PKG06",
+                "destination": "P1",
+                "vehicle_id": "V1",
+                "time_slot": 4
+              },
+              {
+                "parcel_id": "PKG07",
+                "destination": "P2",
+                "vehicle_id": "V2",
+                "time_slot": 3
+              },
+              {
+                "parcel_id": "PKG08",
+                "destination": "P3",
+                "vehicle_id": "V3",
+                "time_slot": 1
+              },
+              {
+                "parcel_id": "PKG09",
+                "destination": "P4",
+                "vehicle_id": "V1",
+                "time_slot": 6
+              },
+              {
+                "parcel_id": "PKG10",
+                "destination": "P5",
+                "vehicle_id": "V1",
+                "time_slot": 4
+              },
+              {
+                "parcel_id": "PKG11",
+                "destination": "P1",
+                "vehicle_id": "V2",
+                "time_slot": 5
+              }
+            ],
+            "nodes_expanded": 11,
+            "runtime_seconds": 0.012187200132757425,
+            "max_route_cost": 150.0
+          }
+        }
+      ],
+      "dispatcher_error": null,
+      "response_time_seconds": 21.296
+    },
+    {
+      "id": 18,
+      "category": "rescheduling",
+      "prompt": "Reassign the project parcels to vehicles and time slots using min-conflicts, seed 3, 2500 steps.",
+      "expected_tools": [
+        "reschedule"
+      ],
+      "actual_tools": [
+        "reschedule"
+      ],
+      "tool_selection_correct": true,
+      "expected_arguments": {
+        "algorithm": "min_conflicts",
+        "seed": 3,
+        "max_steps": 2500
+      },
+      "actual_arguments": {
+        "algorithm": "min_conflicts",
+        "seed": 3,
+        "max_steps": 2500
+      },
+      "arguments_correct": true,
+      "tool_execution_success": true,
+      "result_consistent": true,
+      "passed": true,
+      "dispatcher_success": true,
+      "response": "Generated a schedule for 11 of 11 parcels using min_conflicts.",
+      "tool_log": [
+        {
+          "tool": "reschedule",
+          "arguments": {
+            "algorithm": "min_conflicts",
+            "seed": 3,
+            "max_steps": 2500
+          },
+          "valid": true,
+          "selection_retried": false,
+          "result": {
+            "success": true,
+            "algorithm": "min_conflicts",
+            "assignment_count": 11,
+            "expected_parcel_count": 11,
+            "assignments": [
+              {
+                "parcel_id": "PKG01",
+                "destination": "P1",
+                "vehicle_id": "V5",
+                "time_slot": 0
+              },
+              {
+                "parcel_id": "PKG02",
+                "destination": "P2",
+                "vehicle_id": "V4",
+                "time_slot": 6
+              },
+              {
+                "parcel_id": "PKG03",
+                "destination": "P3",
+                "vehicle_id": "V2",
+                "time_slot": 1
+              },
+              {
+                "parcel_id": "PKG04",
+                "destination": "P4",
+                "vehicle_id": "V5",
+                "time_slot": 2
+              },
+              {
+                "parcel_id": "PKG05",
+                "destination": "P5",
+                "vehicle_id": "V3",
+                "time_slot": 5
+              },
+              {
+                "parcel_id": "PKG06",
+                "destination": "P1",
+                "vehicle_id": "V5",
+                "time_slot": 4
+              },
+              {
+                "parcel_id": "PKG07",
+                "destination": "P2",
+                "vehicle_id": "V5",
+                "time_slot": 3
+              },
+              {
+                "parcel_id": "PKG08",
+                "destination": "P3",
+                "vehicle_id": "V5",
+                "time_slot": 4
+              },
+              {
+                "parcel_id": "PKG09",
+                "destination": "P4",
+                "vehicle_id": "V5",
+                "time_slot": 2
+              },
+              {
+                "parcel_id": "PKG10",
+                "destination": "P5",
+                "vehicle_id": "V5",
+                "time_slot": 0
+              },
+              {
+                "parcel_id": "PKG11",
+                "destination": "P1",
+                "vehicle_id": "V5",
+                "time_slot": 0
+              }
+            ],
+            "nodes_expanded": null,
+            "runtime_seconds": 0.303562100045383,
+            "max_route_cost": 150.0
+          }
+        }
+      ],
+      "dispatcher_error": null,
+      "response_time_seconds": 14.31
+    },
+    {
+      "id": 19,
+      "category": "risk_query",
+      "prompt": "What is the chance of vehicle breakdown if a road closure is observed?",
+      "expected_tools": [
+        "query_risk"
+      ],
+      "actual_tools": [
+        "query_risk"
+      ],
+      "tool_selection_correct": true,
+      "expected_arguments": {
+        "variable": "vehicle_breakdown",
+        "evidence": {
+          "road_closure": true
+        }
+      },
+      "actual_arguments": {
+        "variable": "vehicle_breakdown",
+        "evidence": {
+          "road_closure": true
+        }
+      },
+      "arguments_correct": true,
+      "tool_execution_success": true,
+      "result_consistent": true,
+      "passed": true,
+      "dispatcher_success": true,
+      "response": "Estimated probability of vehicle_breakdown being true given {'road_closure': True}: 3.30% (model trained on 2000 simulator episodes).",
+      "tool_log": [
+        {
+          "tool": "query_risk",
+          "arguments": {
+            "variable": "vehicle_breakdown",
+            "evidence": {
+              "road_closure": true
+            }
+          },
+          "valid": true,
+          "selection_retried": true,
+          "result": {
+            "success": true,
+            "variable": "vehicle_breakdown",
+            "event_value": true,
+            "evidence": {
+              "road_closure": true
+            },
+            "probability": 0.03296703296703297,
+            "percentage": 3.3,
+            "model_sample_count": 2000,
+            "interpretation": "Exact probability computed from the trained Bayesian network."
+          }
+        }
+      ],
+      "dispatcher_error": null,
+      "response_time_seconds": 21.203
+    },
+    {
+      "id": 20,
+      "category": "risk_query",
+      "prompt": "Estimate delivery-delay risk if congestion is absent.",
+      "expected_tools": [
+        "query_risk"
+      ],
+      "actual_tools": [
+        "query_risk"
+      ],
+      "tool_selection_correct": true,
+      "expected_arguments": {
+        "variable": "delivery_delay",
+        "evidence": {
+          "congestion": false
+        }
+      },
+      "actual_arguments": {
+        "variable": "delivery_delay",
+        "evidence": {
+          "congestion": false
+        }
+      },
+      "arguments_correct": true,
+      "tool_execution_success": true,
+      "result_consistent": true,
+      "passed": true,
+      "dispatcher_success": true,
+      "response": "Estimated probability of delivery_delay being true given {'congestion': False}: 87.65% (model trained on 2000 simulator episodes).",
+      "tool_log": [
+        {
+          "tool": "query_risk",
+          "arguments": {
+            "variable": "delivery_delay",
+            "evidence": {
+              "congestion": false
+            }
+          },
+          "valid": true,
+          "selection_retried": true,
+          "result": {
+            "success": true,
+            "variable": "delivery_delay",
+            "event_value": true,
+            "evidence": {
+              "congestion": false
+            },
+            "probability": 0.8765367592860048,
+            "percentage": 87.65,
+            "model_sample_count": 2000,
+            "interpretation": "Probability of delivery delay under the supplied evidence."
+          }
+        }
+      ],
+      "dispatcher_error": null,
+      "response_time_seconds": 20.238
+    }
+  ]
+}

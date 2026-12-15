@@ -1,0 +1,39 @@
+{
+  "team_stamp": "Abeera Farhan (458060) | Maryam Fatima (486678) | Syeda Hania Batool (462945)",
+  "instance_id": "ba0a4959",
+  "grid_shape": [
+    28,
+    28
+  ],
+  "terrain_counts": {
+    "road": 259,
+    "grass": 192,
+    "mud": 126,
+    "ford": 66,
+    "obstacles": 141
+  },
+  "cost_maps_equal": true,
+  "numpy_version": "2.5.5",
+  "benchmark": {
+    "repeats_per_round": 1000,
+    "rounds": 5,
+    "validation_included": true,
+    "numpy_seconds_per_call": [
+      3.567010001279414e-05,
+      2.7812199987238274e-05,
+      2.6118600013433025e-05,
+      2.2986099997069686e-05,
+      2.6213100005406887e-05
+    ],
+    "loop_seconds_per_call": [
+      0.0003320733000000473,
+      0.00031862509998609314,
+      0.0003399454000173137,
+      0.00035498749997350386,
+      0.0003089364999905229
+    ],
+    "numpy_median_seconds": 2.6213100005406887e-05,
+    "loop_median_seconds": 0.0003320733000000473,
+    "speedup": 12.668219322840553
+  }
+}

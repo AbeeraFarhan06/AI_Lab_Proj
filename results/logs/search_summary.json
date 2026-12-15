@@ -1,0 +1,1869 @@
+{
+  "team_stamp": "Abeera Farhan (458060) | Maryam Fatima (486678) | Syeda Hania Batool (462945)",
+  "configs": {
+    "algorithm/bfs/none": {
+      "outcomes": {
+        "success": 30
+      },
+      "success_rate": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "low": 0.8864866068260312,
+        "high": 0.9999999999999999,
+        "method": "Wilson score, 95%"
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 273.43333333333334,
+        "low": 191.9822185866027,
+        "high": 354.884448080064,
+        "method": "Student t, 95%"
+      },
+      "nodes_generated": {
+        "n": 30,
+        "mean": 1353.5666666666666,
+        "low": 944.9321810975919,
+        "high": 1762.2011522357413,
+        "method": "Student t, 95%"
+      },
+      "runtime_seconds": {
+        "n": 30,
+        "mean": 0.0696262533320502,
+        "low": 0.04559752285735444,
+        "high": 0.09365498380674597,
+        "method": "Student t, 95%"
+      },
+      "peak_memory_bytes": {
+        "n": 30,
+        "mean": 113966.13333333333,
+        "low": 86754.22506637254,
+        "high": 141178.04160029412,
+        "method": "Student t, 95%"
+      },
+      "total_cost": {
+        "n": 30,
+        "mean": 45.833333333333336,
+        "low": 38.2717464654104,
+        "high": 53.39492020125627,
+        "method": "Student t, 95%"
+      },
+      "solution_depth": {
+        "n": 30,
+        "mean": 8.833333333333334,
+        "low": 7.664455780181863,
+        "high": 10.002210886484804,
+        "method": "Student t, 95%"
+      },
+      "toll_used": {
+        "n": 30,
+        "mean": 0.8666666666666667,
+        "low": 0.44223773499234886,
+        "high": 1.2910955983409846,
+        "method": "Student t, 95%"
+      },
+      "path_cycles_skipped": {
+        "n": 30,
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "method": "Student t, 95%"
+      }
+    },
+    "algorithm/ucs/none": {
+      "outcomes": {
+        "success": 30
+      },
+      "success_rate": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "low": 0.8864866068260312,
+        "high": 0.9999999999999999,
+        "method": "Wilson score, 95%"
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 248.13333333333333,
+        "low": 167.60141247200764,
+        "high": 328.66525419465904,
+        "method": "Student t, 95%"
+      },
+      "nodes_generated": {
+        "n": 30,
+        "mean": 1209.5333333333333,
+        "low": 811.987249263676,
+        "high": 1607.0794174029907,
+        "method": "Student t, 95%"
+      },
+      "runtime_seconds": {
+        "n": 30,
+        "mean": 0.06386595666602564,
+        "low": 0.04261601908713354,
+        "high": 0.08511589424491774,
+        "method": "Student t, 95%"
+      },
+      "peak_memory_bytes": {
+        "n": 30,
+        "mean": 111025.6,
+        "low": 80052.03304564346,
+        "high": 141999.16695435654,
+        "method": "Student t, 95%"
+      },
+      "total_cost": {
+        "n": 30,
+        "mean": 40.43333333333333,
+        "low": 33.97640111417886,
+        "high": 46.8902655524878,
+        "method": "Student t, 95%"
+      },
+      "solution_depth": {
+        "n": 30,
+        "mean": 9.2,
+        "low": 7.904997251135246,
+        "high": 10.495002748864753,
+        "method": "Student t, 95%"
+      },
+      "toll_used": {
+        "n": 30,
+        "mean": 0.6666666666666666,
+        "low": 0.2584051031582498,
+        "high": 1.0749282301750833,
+        "method": "Student t, 95%"
+      },
+      "path_cycles_skipped": {
+        "n": 30,
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "method": "Student t, 95%"
+      }
+    },
+    "algorithm/dls/none": {
+      "outcomes": {
+        "success": 19,
+        "expansion_limit": 11
+      },
+      "success_rate": {
+        "count": 19,
+        "n": 30,
+        "rate": 0.6333333333333333,
+        "low": 0.4551356365479487,
+        "high": 0.7812607919389929,
+        "method": "Wilson score, 95%"
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 1397.3333333333333,
+        "low": 874.3217042270416,
+        "high": 1920.3449624396249,
+        "method": "Student t, 95%"
+      },
+      "nodes_generated": {
+        "n": 30,
+        "mean": 7441.433333333333,
+        "low": 4544.043371419077,
+        "high": 10338.82329524759,
+        "method": "Student t, 95%"
+      },
+      "runtime_seconds": {
+        "n": 30,
+        "mean": 0.3065396033324456,
+        "low": 0.18919534598102328,
+        "high": 0.42388386068386796,
+        "method": "Student t, 95%"
+      },
+      "peak_memory_bytes": {
+        "n": 30,
+        "mean": 28929.066666666666,
+        "low": 26460.68712901838,
+        "high": 31397.44620431495,
+        "method": "Student t, 95%"
+      },
+      "total_cost": {
+        "n": 19,
+        "mean": 78.52631578947368,
+        "low": 70.78888545347884,
+        "high": 86.26374612546853,
+        "method": "Student t, 95%"
+      },
+      "solution_depth": {
+        "n": 19,
+        "mean": 14.736842105263158,
+        "low": 14.003371566182372,
+        "high": 15.470312644343943,
+        "method": "Student t, 95%"
+      },
+      "toll_used": {
+        "n": 19,
+        "mean": 2.0,
+        "low": 0.7977192447413899,
+        "high": 3.2022807552586103,
+        "method": "Student t, 95%"
+      },
+      "path_cycles_skipped": {
+        "n": 30,
+        "mean": 1438.6333333333334,
+        "low": 846.6341341854786,
+        "high": 2030.6325324811883,
+        "method": "Student t, 95%"
+      }
+    },
+    "algorithm/ids/none": {
+      "outcomes": {
+        "expansion_limit": 25,
+        "success": 5
+      },
+      "success_rate": {
+        "count": 5,
+        "n": 30,
+        "rate": 0.16666666666666666,
+        "low": 0.0733654237184855,
+        "high": 0.3356435050641603,
+        "method": "Wilson score, 95%"
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 2612.0333333333333,
+        "low": 2271.997032087351,
+        "high": 2952.069634579316,
+        "method": "Student t, 95%"
+      },
+      "nodes_generated": {
+        "n": 30,
+        "mean": 14515.933333333332,
+        "low": 12345.897418763201,
+        "high": 16685.969247903464,
+        "method": "Student t, 95%"
+      },
+      "runtime_seconds": {
+        "n": 30,
+        "mean": 0.5969035100017208,
+        "low": 0.5093134302535232,
+        "high": 0.6844935897499185,
+        "method": "Student t, 95%"
+      },
+      "peak_memory_bytes": {
+        "n": 30,
+        "mean": 16300.0,
+        "low": 15833.272758781613,
+        "high": 16766.727241218385,
+        "method": "Student t, 95%"
+      },
+      "total_cost": {
+        "n": 5,
+        "mean": 23.8,
+        "low": 10.215265211020414,
+        "high": 37.384734788979586,
+        "method": "Student t, 95%"
+      },
+      "solution_depth": {
+        "n": 5,
+        "mean": 5.0,
+        "low": 3.758336001796236,
+        "high": 6.241663998203764,
+        "method": "Student t, 95%"
+      },
+      "toll_used": {
+        "n": 5,
+        "mean": 0.4,
+        "low": -0.7105780420791173,
+        "high": 1.5105780420791173,
+        "method": "Student t, 95%"
+      },
+      "path_cycles_skipped": {
+        "n": 30,
+        "mean": 1790.2666666666667,
+        "low": 1399.317040268177,
+        "high": 2181.2162930651566,
+        "method": "Student t, 95%"
+      }
+    },
+    "algorithm/greedy/custom": {
+      "outcomes": {
+        "success": 30
+      },
+      "success_rate": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "low": 0.8864866068260312,
+        "high": 0.9999999999999999,
+        "method": "Wilson score, 95%"
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 8.933333333333334,
+        "low": 7.662566403821911,
+        "high": 10.204100262844756,
+        "method": "Student t, 95%"
+      },
+      "nodes_generated": {
+        "n": 30,
+        "mean": 44.86666666666667,
+        "low": 38.987296702371246,
+        "high": 50.74603663096209,
+        "method": "Student t, 95%"
+      },
+      "runtime_seconds": {
+        "n": 30,
+        "mean": 0.004664083333530774,
+        "low": 0.004168831785459687,
+        "high": 0.00515933488160186,
+        "method": "Student t, 95%"
+      },
+      "peak_memory_bytes": {
+        "n": 30,
+        "mean": 19041.333333333332,
+        "low": 18180.63652948574,
+        "high": 19902.030137180926,
+        "method": "Student t, 95%"
+      },
+      "total_cost": {
+        "n": 30,
+        "mean": 44.6,
+        "low": 37.58975178827271,
+        "high": 51.610248211727296,
+        "method": "Student t, 95%"
+      },
+      "solution_depth": {
+        "n": 30,
+        "mean": 8.933333333333334,
+        "low": 7.662566403821911,
+        "high": 10.204100262844756,
+        "method": "Student t, 95%"
+      },
+      "toll_used": {
+        "n": 30,
+        "mean": 0.8,
+        "low": 0.37936407497429003,
+        "high": 1.22063592502571,
+        "method": "Student t, 95%"
+      },
+      "path_cycles_skipped": {
+        "n": 30,
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "method": "Student t, 95%"
+      }
+    },
+    "heuristic/astar/manhattan": {
+      "outcomes": {
+        "success": 30
+      },
+      "success_rate": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "low": 0.8864866068260312,
+        "high": 0.9999999999999999,
+        "method": "Wilson score, 95%"
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 183.4,
+        "low": 118.7785551117376,
+        "high": 248.0214448882624,
+        "method": "Student t, 95%"
+      },
+      "nodes_generated": {
+        "n": 30,
+        "mean": 916.0333333333333,
+        "low": 599.9935978218517,
+        "high": 1232.0730688448148,
+        "method": "Student t, 95%"
+      },
+      "runtime_seconds": {
+        "n": 30,
+        "mean": 0.0527832900028443,
+        "low": 0.03418689290609972,
+        "high": 0.07137968709958888,
+        "method": "Student t, 95%"
+      },
+      "peak_memory_bytes": {
+        "n": 30,
+        "mean": 91589.06666666667,
+        "low": 64625.68488336497,
+        "high": 118552.44844996836,
+        "method": "Student t, 95%"
+      },
+      "total_cost": {
+        "n": 30,
+        "mean": 40.43333333333333,
+        "low": 33.97640111417886,
+        "high": 46.8902655524878,
+        "method": "Student t, 95%"
+      },
+      "solution_depth": {
+        "n": 30,
+        "mean": 9.266666666666667,
+        "low": 7.958611359067279,
+        "high": 10.574721974266055,
+        "method": "Student t, 95%"
+      },
+      "toll_used": {
+        "n": 30,
+        "mean": 0.6,
+        "low": 0.20046806926804028,
+        "high": 0.9995319307319597,
+        "method": "Student t, 95%"
+      },
+      "path_cycles_skipped": {
+        "n": 30,
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "method": "Student t, 95%"
+      }
+    },
+    "heuristic/astar/farthest": {
+      "outcomes": {
+        "success": 30
+      },
+      "success_rate": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "low": 0.8864866068260312,
+        "high": 0.9999999999999999,
+        "method": "Wilson score, 95%"
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 150.4,
+        "low": 95.01512781556923,
+        "high": 205.78487218443078,
+        "method": "Student t, 95%"
+      },
+      "nodes_generated": {
+        "n": 30,
+        "mean": 748.1,
+        "low": 483.0779344285971,
+        "high": 1013.122065571403,
+        "method": "Student t, 95%"
+      },
+      "runtime_seconds": {
+        "n": 30,
+        "mean": 0.044401286665621834,
+        "low": 0.027247118460867806,
+        "high": 0.061555454870375864,
+        "method": "Student t, 95%"
+      },
+      "peak_memory_bytes": {
+        "n": 30,
+        "mean": 78622.93333333333,
+        "low": 55882.02078246873,
+        "high": 101363.84588419794,
+        "method": "Student t, 95%"
+      },
+      "total_cost": {
+        "n": 30,
+        "mean": 40.43333333333333,
+        "low": 33.97640111417886,
+        "high": 46.8902655524878,
+        "method": "Student t, 95%"
+      },
+      "solution_depth": {
+        "n": 30,
+        "mean": 9.266666666666667,
+        "low": 7.958611359067279,
+        "high": 10.574721974266055,
+        "method": "Student t, 95%"
+      },
+      "toll_used": {
+        "n": 30,
+        "mean": 0.6,
+        "low": 0.20046806926804028,
+        "high": 0.9995319307319597,
+        "method": "Student t, 95%"
+      },
+      "path_cycles_skipped": {
+        "n": 30,
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "method": "Student t, 95%"
+      }
+    },
+    "heuristic/astar/mst": {
+      "outcomes": {
+        "success": 30
+      },
+      "success_rate": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "low": 0.8864866068260312,
+        "high": 0.9999999999999999,
+        "method": "Wilson score, 95%"
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 116.76666666666667,
+        "low": 69.1396076266346,
+        "high": 164.39372570669872,
+        "method": "Student t, 95%"
+      },
+      "nodes_generated": {
+        "n": 30,
+        "mean": 567.0666666666667,
+        "low": 348.0745867257977,
+        "high": 786.0587466075358,
+        "method": "Student t, 95%"
+      },
+      "runtime_seconds": {
+        "n": 30,
+        "mean": 0.03162264666946915,
+        "low": 0.0194808393044478,
+        "high": 0.0437644540344905,
+        "method": "Student t, 95%"
+      },
+      "peak_memory_bytes": {
+        "n": 30,
+        "mean": 62855.73333333333,
+        "low": 44189.010788766594,
+        "high": 81522.45587790007,
+        "method": "Student t, 95%"
+      },
+      "total_cost": {
+        "n": 30,
+        "mean": 40.43333333333333,
+        "low": 33.97640111417886,
+        "high": 46.8902655524878,
+        "method": "Student t, 95%"
+      },
+      "solution_depth": {
+        "n": 30,
+        "mean": 9.266666666666667,
+        "low": 7.958611359067279,
+        "high": 10.574721974266055,
+        "method": "Student t, 95%"
+      },
+      "toll_used": {
+        "n": 30,
+        "mean": 0.6,
+        "low": 0.20046806926804028,
+        "high": 0.9995319307319597,
+        "method": "Student t, 95%"
+      },
+      "path_cycles_skipped": {
+        "n": 30,
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "method": "Student t, 95%"
+      }
+    },
+    "heuristic/astar/custom_no_protection": {
+      "outcomes": {
+        "success": 30
+      },
+      "success_rate": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "low": 0.8864866068260312,
+        "high": 0.9999999999999999,
+        "method": "Wilson score, 95%"
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 12.633333333333333,
+        "low": 9.792122322063937,
+        "high": 15.474544344602728,
+        "method": "Student t, 95%"
+      },
+      "nodes_generated": {
+        "n": 30,
+        "mean": 66.03333333333333,
+        "low": 46.954563221896706,
+        "high": 85.11210344476996,
+        "method": "Student t, 95%"
+      },
+      "runtime_seconds": {
+        "n": 30,
+        "mean": 0.004890376667996558,
+        "low": 0.00382261322182852,
+        "high": 0.005958140114164597,
+        "method": "Student t, 95%"
+      },
+      "peak_memory_bytes": {
+        "n": 30,
+        "mean": 21414.666666666668,
+        "low": 18709.92506962542,
+        "high": 24119.408263707915,
+        "method": "Student t, 95%"
+      },
+      "total_cost": {
+        "n": 30,
+        "mean": 40.43333333333333,
+        "low": 33.97640111417886,
+        "high": 46.8902655524878,
+        "method": "Student t, 95%"
+      },
+      "solution_depth": {
+        "n": 30,
+        "mean": 9.2,
+        "low": 7.904997251135246,
+        "high": 10.495002748864753,
+        "method": "Student t, 95%"
+      },
+      "toll_used": {
+        "n": 30,
+        "mean": 0.6666666666666666,
+        "low": 0.2584051031582498,
+        "high": 1.0749282301750833,
+        "method": "Student t, 95%"
+      },
+      "path_cycles_skipped": {
+        "n": 30,
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "method": "Student t, 95%"
+      }
+    },
+    "heuristic/astar/custom": {
+      "outcomes": {
+        "success": 30
+      },
+      "success_rate": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "low": 0.8864866068260312,
+        "high": 0.9999999999999999,
+        "method": "Wilson score, 95%"
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 11.733333333333333,
+        "low": 9.723835118893788,
+        "high": 13.742831547772877,
+        "method": "Student t, 95%"
+      },
+      "nodes_generated": {
+        "n": 30,
+        "mean": 61.166666666666664,
+        "low": 48.269063947531784,
+        "high": 74.06426938580154,
+        "method": "Student t, 95%"
+      },
+      "runtime_seconds": {
+        "n": 30,
+        "mean": 0.005766303332832953,
+        "low": 0.005042548809549031,
+        "high": 0.006490057856116874,
+        "method": "Student t, 95%"
+      },
+      "peak_memory_bytes": {
+        "n": 30,
+        "mean": 21271.466666666667,
+        "low": 19306.07798799348,
+        "high": 23236.855345339853,
+        "method": "Student t, 95%"
+      },
+      "total_cost": {
+        "n": 30,
+        "mean": 40.43333333333333,
+        "low": 33.97640111417886,
+        "high": 46.8902655524878,
+        "method": "Student t, 95%"
+      },
+      "solution_depth": {
+        "n": 30,
+        "mean": 9.2,
+        "low": 7.904997251135246,
+        "high": 10.495002748864753,
+        "method": "Student t, 95%"
+      },
+      "toll_used": {
+        "n": 30,
+        "mean": 0.6666666666666666,
+        "low": 0.2584051031582498,
+        "high": 1.0749282301750833,
+        "method": "Student t, 95%"
+      },
+      "path_cycles_skipped": {
+        "n": 30,
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "method": "Student t, 95%"
+      }
+    },
+    "weighted/weighted_astar/custom": {
+      "outcomes": {
+        "success": 30
+      },
+      "success_rate": {
+        "count": 30,
+        "n": 30,
+        "rate": 1.0,
+        "low": 0.8864866068260312,
+        "high": 0.9999999999999999,
+        "method": "Wilson score, 95%"
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 9.033333333333333,
+        "low": 7.756715377787219,
+        "high": 10.309951288879448,
+        "method": "Student t, 95%"
+      },
+      "nodes_generated": {
+        "n": 30,
+        "mean": 45.233333333333334,
+        "low": 39.122233822927825,
+        "high": 51.34443284373884,
+        "method": "Student t, 95%"
+      },
+      "runtime_seconds": {
+        "n": 30,
+        "mean": 0.004668736672222925,
+        "low": 0.004227757092667795,
+        "high": 0.005109716251778054,
+        "method": "Student t, 95%"
+      },
+      "peak_memory_bytes": {
+        "n": 30,
+        "mean": 19089.6,
+        "low": 18206.398892474466,
+        "high": 19972.80110752553,
+        "method": "Student t, 95%"
+      },
+      "total_cost": {
+        "n": 30,
+        "mean": 41.06666666666667,
+        "low": 34.586506638482405,
+        "high": 47.546826694850935,
+        "method": "Student t, 95%"
+      },
+      "solution_depth": {
+        "n": 30,
+        "mean": 9.0,
+        "low": 7.721437652602075,
+        "high": 10.278562347397925,
+        "method": "Student t, 95%"
+      },
+      "toll_used": {
+        "n": 30,
+        "mean": 0.6666666666666666,
+        "low": 0.2584051031582498,
+        "high": 1.0749282301750833,
+        "method": "Student t, 95%"
+      },
+      "path_cycles_skipped": {
+        "n": 30,
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "method": "Student t, 95%"
+      }
+    },
+    "memory_32_kib/ids/none": {
+      "outcomes": {
+        "expansion_limit": 25,
+        "success": 5
+      },
+      "success_rate": {
+        "count": 5,
+        "n": 30,
+        "rate": 0.16666666666666666,
+        "low": 0.0733654237184855,
+        "high": 0.3356435050641603,
+        "method": "Wilson score, 95%"
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 2612.0333333333333,
+        "low": 2271.997032087351,
+        "high": 2952.069634579316,
+        "method": "Student t, 95%"
+      },
+      "nodes_generated": {
+        "n": 30,
+        "mean": 14515.933333333332,
+        "low": 12345.897418763201,
+        "high": 16685.969247903464,
+        "method": "Student t, 95%"
+      },
+      "runtime_seconds": {
+        "n": 30,
+        "mean": 0.5854213233328968,
+        "low": 0.5024466661350214,
+        "high": 0.6683959805307721,
+        "method": "Student t, 95%"
+      },
+      "peak_memory_bytes": {
+        "n": 30,
+        "mean": 16317.866666666667,
+        "low": 15843.119286135368,
+        "high": 16792.614047197963,
+        "method": "Student t, 95%"
+      },
+      "total_cost": {
+        "n": 5,
+        "mean": 23.8,
+        "low": 10.215265211020414,
+        "high": 37.384734788979586,
+        "method": "Student t, 95%"
+      },
+      "solution_depth": {
+        "n": 5,
+        "mean": 5.0,
+        "low": 3.758336001796236,
+        "high": 6.241663998203764,
+        "method": "Student t, 95%"
+      },
+      "toll_used": {
+        "n": 5,
+        "mean": 0.4,
+        "low": -0.7105780420791173,
+        "high": 1.5105780420791173,
+        "method": "Student t, 95%"
+      },
+      "path_cycles_skipped": {
+        "n": 30,
+        "mean": 1790.2666666666667,
+        "low": 1399.317040268177,
+        "high": 2181.2162930651566,
+        "method": "Student t, 95%"
+      }
+    },
+    "memory_32_kib/astar/custom": {
+      "outcomes": {
+        "success": 29,
+        "memory_limit": 1
+      },
+      "success_rate": {
+        "count": 29,
+        "n": 30,
+        "rate": 0.9666666666666667,
+        "low": 0.8332960900859082,
+        "high": 0.9940914096183874,
+        "method": "Wilson score, 95%"
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 11.666666666666666,
+        "low": 9.692410014181707,
+        "high": 13.640923319151625,
+        "method": "Student t, 95%"
+      },
+      "nodes_generated": {
+        "n": 30,
+        "mean": 60.766666666666666,
+        "low": 48.24140595901886,
+        "high": 73.29192737431447,
+        "method": "Student t, 95%"
+      },
+      "runtime_seconds": {
+        "n": 30,
+        "mean": 0.005447230001057808,
+        "low": 0.004656889983491551,
+        "high": 0.006237570018624065,
+        "method": "Student t, 95%"
+      },
+      "peak_memory_bytes": {
+        "n": 30,
+        "mean": 21168.533333333333,
+        "low": 19295.269180144755,
+        "high": 23041.79748652191,
+        "method": "Student t, 95%"
+      },
+      "total_cost": {
+        "n": 29,
+        "mean": 39.89655172413793,
+        "low": 33.300074039812124,
+        "high": 46.493029408463734,
+        "method": "Student t, 95%"
+      },
+      "solution_depth": {
+        "n": 29,
+        "mean": 9.241379310344827,
+        "low": 7.90171148739396,
+        "high": 10.581047133295694,
+        "method": "Student t, 95%"
+      },
+      "toll_used": {
+        "n": 29,
+        "mean": 0.6896551724137931,
+        "low": 0.26922381122375,
+        "high": 1.1100865336038364,
+        "method": "Student t, 95%"
+      },
+      "path_cycles_skipped": {
+        "n": 30,
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "method": "Student t, 95%"
+      }
+    }
+  },
+  "full_city": [
+    {
+      "case": "ba0a4959",
+      "status": "expansion_limit",
+      "algorithm": "bfs",
+      "heuristic": "none",
+      "total_cost": null,
+      "toll_used": 0,
+      "nodes_expanded": 12000,
+      "nodes_generated": 75767,
+      "path_cycles_skipped": 0,
+      "runtime_seconds": 3.77994179999223,
+      "peak_memory_bytes": 5066720,
+      "memory_measured": true,
+      "iterations": [],
+      "solution_depth": null,
+      "group": "algorithm"
+    },
+    {
+      "case": "ba0a4959",
+      "status": "expansion_limit",
+      "algorithm": "ucs",
+      "heuristic": "none",
+      "total_cost": null,
+      "toll_used": 0,
+      "nodes_expanded": 12000,
+      "nodes_generated": 76427,
+      "path_cycles_skipped": 0,
+      "runtime_seconds": 4.215216399985366,
+      "peak_memory_bytes": 5320600,
+      "memory_measured": true,
+      "iterations": [],
+      "solution_depth": null,
+      "group": "algorithm"
+    },
+    {
+      "case": "ba0a4959",
+      "status": "expansion_limit",
+      "algorithm": "dls",
+      "heuristic": "none",
+      "total_cost": null,
+      "toll_used": 0,
+      "nodes_expanded": 12000,
+      "nodes_generated": 76101,
+      "path_cycles_skipped": 17481,
+      "runtime_seconds": 2.9254236000124365,
+      "peak_memory_bytes": 121720,
+      "memory_measured": true,
+      "iterations": [
+        {
+          "depth": 65,
+          "expanded": 12000,
+          "status": "expansion_limit"
+        }
+      ],
+      "solution_depth": null,
+      "group": "algorithm"
+    },
+    {
+      "case": "ba0a4959",
+      "status": "expansion_limit",
+      "algorithm": "ids",
+      "heuristic": "none",
+      "total_cost": null,
+      "toll_used": 0,
+      "nodes_expanded": 12000,
+      "nodes_generated": 79521,
+      "path_cycles_skipped": 3518,
+      "runtime_seconds": 2.918762199988123,
+      "peak_memory_bytes": 15816,
+      "memory_measured": true,
+      "iterations": [
+        {
+          "depth": 0,
+          "expanded": 1,
+          "status": "cutoff"
+        },
+        {
+          "depth": 1,
+          "expanded": 5,
+          "status": "cutoff"
+        },
+        {
+          "depth": 2,
+          "expanded": 29,
+          "status": "cutoff"
+        },
+        {
+          "depth": 3,
+          "expanded": 165,
+          "status": "cutoff"
+        },
+        {
+          "depth": 4,
+          "expanded": 989,
+          "status": "cutoff"
+        },
+        {
+          "depth": 5,
+          "expanded": 5441,
+          "status": "cutoff"
+        },
+        {
+          "depth": 6,
+          "expanded": 5370,
+          "status": "expansion_limit"
+        }
+      ],
+      "solution_depth": null,
+      "group": "algorithm"
+    },
+    {
+      "case": "ba0a4959",
+      "status": "success",
+      "algorithm": "greedy",
+      "heuristic": "custom",
+      "total_cost": 226.0,
+      "toll_used": 3,
+      "nodes_expanded": 47,
+      "nodes_generated": 241,
+      "path_cycles_skipped": 0,
+      "runtime_seconds": 0.0722175000119023,
+      "peak_memory_bytes": 208416,
+      "memory_measured": true,
+      "iterations": [],
+      "solution_depth": 47,
+      "group": "algorithm"
+    },
+    {
+      "case": "ba0a4959",
+      "status": "expansion_limit",
+      "algorithm": "astar",
+      "heuristic": "manhattan",
+      "total_cost": null,
+      "toll_used": 0,
+      "nodes_expanded": 12000,
+      "nodes_generated": 76865,
+      "path_cycles_skipped": 0,
+      "runtime_seconds": 4.854590000002645,
+      "peak_memory_bytes": 5279440,
+      "memory_measured": true,
+      "iterations": [],
+      "solution_depth": null,
+      "group": "heuristic"
+    },
+    {
+      "case": "ba0a4959",
+      "status": "expansion_limit",
+      "algorithm": "astar",
+      "heuristic": "farthest",
+      "total_cost": null,
+      "toll_used": 0,
+      "nodes_expanded": 12000,
+      "nodes_generated": 77048,
+      "path_cycles_skipped": 0,
+      "runtime_seconds": 4.802194599993527,
+      "peak_memory_bytes": 5324000,
+      "memory_measured": true,
+      "iterations": [],
+      "solution_depth": null,
+      "group": "heuristic"
+    },
+    {
+      "case": "ba0a4959",
+      "status": "expansion_limit",
+      "algorithm": "astar",
+      "heuristic": "mst",
+      "total_cost": null,
+      "toll_used": 0,
+      "nodes_expanded": 12000,
+      "nodes_generated": 76166,
+      "path_cycles_skipped": 0,
+      "runtime_seconds": 4.494326900021406,
+      "peak_memory_bytes": 5700424,
+      "memory_measured": true,
+      "iterations": [],
+      "solution_depth": null,
+      "group": "heuristic"
+    },
+    {
+      "case": "ba0a4959",
+      "status": "success",
+      "algorithm": "astar",
+      "heuristic": "custom_no_protection",
+      "total_cost": 198.0,
+      "toll_used": 3,
+      "nodes_expanded": 306,
+      "nodes_generated": 1943,
+      "path_cycles_skipped": 0,
+      "runtime_seconds": 0.13947349999216385,
+      "peak_memory_bytes": 279656,
+      "memory_measured": true,
+      "iterations": [],
+      "solution_depth": 47,
+      "group": "heuristic"
+    },
+    {
+      "case": "ba0a4959",
+      "status": "success",
+      "algorithm": "astar",
+      "heuristic": "custom",
+      "total_cost": 198.0,
+      "toll_used": 3,
+      "nodes_expanded": 237,
+      "nodes_generated": 1489,
+      "path_cycles_skipped": 0,
+      "runtime_seconds": 0.25155159999849275,
+      "peak_memory_bytes": 253184,
+      "memory_measured": true,
+      "iterations": [],
+      "solution_depth": 47,
+      "group": "heuristic"
+    },
+    {
+      "case": "ba0a4959",
+      "status": "success",
+      "algorithm": "weighted_astar",
+      "heuristic": "custom",
+      "total_cost": 198.0,
+      "toll_used": 3,
+      "nodes_expanded": 47,
+      "nodes_generated": 241,
+      "path_cycles_skipped": 0,
+      "runtime_seconds": 0.09201190000749193,
+      "peak_memory_bytes": 208248,
+      "memory_measured": true,
+      "iterations": [],
+      "solution_depth": 47,
+      "group": "weighted"
+    }
+  ],
+  "consistency": {
+    "manhattan": {
+      "checked": 14212,
+      "violations": 0,
+      "max_violation": 0.0,
+      "infinite_cases": 0
+    },
+    "farthest": {
+      "checked": 14212,
+      "violations": 0,
+      "max_violation": 0.0,
+      "infinite_cases": 0
+    },
+    "mst": {
+      "checked": 14212,
+      "violations": 0,
+      "max_violation": 0.0,
+      "infinite_cases": 0
+    },
+    "custom_no_protection": {
+      "checked": 14212,
+      "violations": 0,
+      "max_violation": 0.0,
+      "infinite_cases": 0
+    },
+    "custom": {
+      "checked": 14212,
+      "violations": 0,
+      "max_violation": 0.0,
+      "infinite_cases": 0
+    }
+  },
+  "weighted_suboptimal_faster_examples": [
+    {
+      "case": 7,
+      "gap_pct": 17.5,
+      "astar": {
+        "case": 7,
+        "status": "success",
+        "algorithm": "astar",
+        "heuristic": "custom",
+        "total_cost": 40.0,
+        "toll_used": 0,
+        "nodes_expanded": 16,
+        "nodes_generated": 85,
+        "path_cycles_skipped": 0,
+        "runtime_seconds": 0.00697539999964647,
+        "peak_memory_bytes": 27672,
+        "memory_measured": true,
+        "iterations": [],
+        "solution_depth": 13,
+        "group": "heuristic"
+      },
+      "weighted": {
+        "case": 7,
+        "status": "success",
+        "algorithm": "weighted_astar",
+        "heuristic": "custom",
+        "total_cost": 47.0,
+        "toll_used": 0,
+        "nodes_expanded": 11,
+        "nodes_generated": 66,
+        "path_cycles_skipped": 0,
+        "runtime_seconds": 0.004969700006768107,
+        "peak_memory_bytes": 22536,
+        "memory_measured": true,
+        "iterations": [],
+        "solution_depth": 11,
+        "group": "weighted"
+      },
+      "weight": 2.5,
+      "scenario": {
+        "index": 7,
+        "seed": 13405607890440476277,
+        "kind": "connected_crop_of_base_grid",
+        "base_instance_id": "ba0a4959",
+        "crop_origin": [
+          3,
+          13
+        ],
+        "grid": [
+          [
+            2,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            2,
+            -1
+          ],
+          [
+            -1,
+            1,
+            0,
+            2,
+            -1
+          ],
+          [
+            1,
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            2,
+            0
+          ]
+        ],
+        "start": [
+          4,
+          3
+        ],
+        "stops": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "toll_gate": [
+          4,
+          4
+        ],
+        "budget": 8,
+        "fragile_health": 2
+      },
+      "astar_route": {
+        "status": "success",
+        "algorithm": "astar",
+        "heuristic": "custom",
+        "states": [
+          {
+            "position": [
+              4,
+              3
+            ],
+            "delivered_stops": [],
+            "remaining_budget": 8,
+            "fragile_health": 2
+          },
+          {
+            "position": [
+              4,
+              2
+            ],
+            "delivered_stops": [],
+            "remaining_budget": 8,
+            "fragile_health": 2
+          },
+          {
+            "position": [
+              3,
+              2
+            ],
+            "delivered_stops": [],
+            "remaining_budget": 8,
+            "fragile_health": 2
+          },
+          {
+            "position": [
+              2,
+              2
+            ],
+            "delivered_stops": [],
+            "remaining_budget": 8,
+            "fragile_health": 2
+          },
+          {
+            "position": [
+              1,
+              2
+            ],
+            "delivered_stops": [],
+            "remaining_budget": 8,
+            "fragile_health": 2
+          },
+          {
+            "position": [
+              1,
+              1
+            ],
+            "delivered_stops": [
+              1
+            ],
+            "remaining_budget": 8,
+            "fragile_health": 2
+          },
+          {
+            "position": [
+              1,
+              2
+            ],
+            "delivered_stops": [
+              1
+            ],
+            "remaining_budget": 8,
+            "fragile_health": 2
+          },
+          {
+            "position": [
+              1,
+              3
+            ],
+            "delivered_stops": [
+              1,
+              2
+            ],
+            "remaining_budget": 8,
+            "fragile_health": 1
+          },
+          {
+            "position": [
+              1,
+              2
+            ],
+            "delivered_stops": [
+              1,
+              2
+            ],
+            "remaining_budget": 8,
+            "fragile_health": 1
+          },
+          {
+            "position": [
+              2,
+              2
+            ],
+            "delivered_stops": [
+              1,
+              2
+            ],
+            "remaining_budget": 8,
+            "fragile_health": 1
+          },
+          {
+            "position": [
+              3,
+              2
+            ],
+            "delivered_stops": [
+              1,
+              2
+            ],
+            "remaining_budget": 8,
+            "fragile_health": 1
+          },
+          {
+            "position": [
+              4,
+              2
+            ],
+            "delivered_stops": [
+              1,
+              2
+            ],
+            "remaining_budget": 8,
+            "fragile_health": 1
+          },
+          {
+            "position": [
+              4,
+              1
+            ],
+            "delivered_stops": [
+              1,
+              2
+            ],
+            "remaining_budget": 8,
+            "fragile_health": 1
+          },
+          {
+            "position": [
+              4,
+              0
+            ],
+            "delivered_stops": [
+              1,
+              2,
+              3
+            ],
+            "remaining_budget": 8,
+            "fragile_health": 1
+          }
+        ],
+        "actions": [
+          {
+            "direction": "LEFT",
+            "careful": false
+          },
+          {
+            "direction": "UP",
+            "careful": false
+          },
+          {
+            "direction": "UP",
+            "careful": false
+          },
+          {
+            "direction": "UP",
+            "careful": false
+          },
+          {
+            "direction": "LEFT",
+            "careful": false
+          },
+          {
+            "direction": "RIGHT",
+            "careful": false
+          },
+          {
+            "direction": "RIGHT",
+            "careful": false
+          },
+          {
+            "direction": "LEFT",
+            "careful": false
+          },
+          {
+            "direction": "DOWN",
+            "careful": false
+          },
+          {
+            "direction": "DOWN",
+            "careful": false
+          },
+          {
+            "direction": "DOWN",
+            "careful": false
+          },
+          {
+            "direction": "LEFT",
+            "careful": false
+          },
+          {
+            "direction": "LEFT",
+            "careful": false
+          }
+        ],
+        "total_cost": 40.0,
+        "toll_used": 0,
+        "nodes_expanded": 16,
+        "nodes_generated": 85,
+        "path_cycles_skipped": 0,
+        "runtime_seconds": 0.007272899994859472,
+        "peak_memory_bytes": 27512,
+        "memory_measured": true,
+        "iterations": [],
+        "solution_depth": 13
+      },
+      "weighted_route": {
+        "status": "success",
+        "algorithm": "weighted_astar",
+        "heuristic": "custom",
+        "states": [
+          {
+            "position": [
+              4,
+              3
+            ],
+            "delivered_stops": [],
+            "remaining_budget": 8,
+            "fragile_health": 2
+          },
+          {
+            "position": [
+              4,
+              2
+            ],
+            "delivered_stops": [],
+            "remaining_budget": 8,
+            "fragile_health": 2
+          },
+          {
+            "position": [
+              4,
+              1
+            ],
+            "delivered_stops": [],
+            "remaining_budget": 8,
+            "fragile_health": 2
+          },
+          {
+            "position": [
+              4,
+              0
+            ],
+            "delivered_stops": [
+              3
+            ],
+            "remaining_budget": 8,
+            "fragile_health": 2
+          },
+          {
+            "position": [
+              4,
+              1
+            ],
+            "delivered_stops": [
+              3
+            ],
+            "remaining_budget": 8,
+            "fragile_health": 2
+          },
+          {
+            "position": [
+              4,
+              2
+            ],
+            "delivered_stops": [
+              3
+            ],
+            "remaining_budget": 8,
+            "fragile_health": 2
+          },
+          {
+            "position": [
+              3,
+              2
+            ],
+            "delivered_stops": [
+              3
+            ],
+            "remaining_budget": 8,
+            "fragile_health": 2
+          },
+          {
+            "position": [
+              2,
+              2
+            ],
+            "delivered_stops": [
+              3
+            ],
+            "remaining_budget": 8,
+            "fragile_health": 2
+          },
+          {
+            "position": [
+              1,
+              2
+            ],
+            "delivered_stops": [
+              3
+            ],
+            "remaining_budget": 8,
+            "fragile_health": 2
+          },
+          {
+            "position": [
+              1,
+              3
+            ],
+            "delivered_stops": [
+              2,
+              3
+            ],
+            "remaining_budget": 8,
+            "fragile_health": 1
+          },
+          {
+            "position": [
+              1,
+              2
+            ],
+            "delivered_stops": [
+              2,
+              3
+            ],
+            "remaining_budget": 8,
+            "fragile_health": 1
+          },
+          {
+            "position": [
+              1,
+              1
+            ],
+            "delivered_stops": [
+              1,
+              2,
+              3
+            ],
+            "remaining_budget": 8,
+            "fragile_health": 1
+          }
+        ],
+        "actions": [
+          {
+            "direction": "LEFT",
+            "careful": false
+          },
+          {
+            "direction": "LEFT",
+            "careful": true
+          },
+          {
+            "direction": "LEFT",
+            "careful": false
+          },
+          {
+            "direction": "RIGHT",
+            "careful": true
+          },
+          {
+            "direction": "RIGHT",
+            "careful": false
+          },
+          {
+            "direction": "UP",
+            "careful": false
+          },
+          {
+            "direction": "UP",
+            "careful": false
+          },
+          {
+            "direction": "UP",
+            "careful": false
+          },
+          {
+            "direction": "RIGHT",
+            "careful": false
+          },
+          {
+            "direction": "LEFT",
+            "careful": false
+          },
+          {
+            "direction": "LEFT",
+            "careful": false
+          }
+        ],
+        "total_cost": 47.0,
+        "toll_used": 0,
+        "nodes_expanded": 11,
+        "nodes_generated": 66,
+        "path_cycles_skipped": 0,
+        "runtime_seconds": 0.009209899988491088,
+        "peak_memory_bytes": 22536,
+        "memory_measured": true,
+        "iterations": [],
+        "solution_depth": 11
+      }
+    },
+    {
+      "case": 11,
+      "gap_pct": 7.142857142857143,
+      "astar": {
+        "case": 11,
+        "status": "success",
+        "algorithm": "astar",
+        "heuristic": "custom",
+        "total_cost": 56.0,
+        "toll_used": 0,
+        "nodes_expanded": 20,
+        "nodes_generated": 149,
+        "path_cycles_skipped": 0,
+        "runtime_seconds": 0.010717700002714992,
+        "peak_memory_bytes": 36488,
+        "memory_measured": true,
+        "iterations": [],
+        "solution_depth": 8,
+        "group": "heuristic"
+      },
+      "weighted": {
+        "case": 11,
+        "status": "success",
+        "algorithm": "weighted_astar",
+        "heuristic": "custom",
+        "total_cost": 60.0,
+        "toll_used": 0,
+        "nodes_expanded": 9,
+        "nodes_generated": 63,
+        "path_cycles_skipped": 0,
+        "runtime_seconds": 0.005691300000762567,
+        "peak_memory_bytes": 23488,
+        "memory_measured": true,
+        "iterations": [],
+        "solution_depth": 8,
+        "group": "weighted"
+      }
+    },
+    {
+      "case": 21,
+      "gap_pct": 11.428571428571429,
+      "astar": {
+        "case": 21,
+        "status": "success",
+        "algorithm": "astar",
+        "heuristic": "custom",
+        "total_cost": 35.0,
+        "toll_used": 0,
+        "nodes_expanded": 9,
+        "nodes_generated": 53,
+        "path_cycles_skipped": 0,
+        "runtime_seconds": 0.005290200002491474,
+        "peak_memory_bytes": 19384,
+        "memory_measured": true,
+        "iterations": [],
+        "solution_depth": 9,
+        "group": "heuristic"
+      },
+      "weighted": {
+        "case": 21,
+        "status": "success",
+        "algorithm": "weighted_astar",
+        "heuristic": "custom",
+        "total_cost": 39.0,
+        "toll_used": 0,
+        "nodes_expanded": 7,
+        "nodes_generated": 43,
+        "path_cycles_skipped": 0,
+        "runtime_seconds": 0.00405370001681149,
+        "peak_memory_bytes": 18232,
+        "memory_measured": true,
+        "iterations": [],
+        "solution_depth": 7,
+        "group": "weighted"
+      }
+    },
+    {
+      "case": 23,
+      "gap_pct": 2.4390243902439024,
+      "astar": {
+        "case": 23,
+        "status": "success",
+        "algorithm": "astar",
+        "heuristic": "custom",
+        "total_cost": 41.0,
+        "toll_used": 0,
+        "nodes_expanded": 19,
+        "nodes_generated": 93,
+        "path_cycles_skipped": 0,
+        "runtime_seconds": 0.00869270000839606,
+        "peak_memory_bytes": 29304,
+        "memory_measured": true,
+        "iterations": [],
+        "solution_depth": 10,
+        "group": "heuristic"
+      },
+      "weighted": {
+        "case": 23,
+        "status": "success",
+        "algorithm": "weighted_astar",
+        "heuristic": "custom",
+        "total_cost": 42.0,
+        "toll_used": 2,
+        "nodes_expanded": 9,
+        "nodes_generated": 57,
+        "path_cycles_skipped": 0,
+        "runtime_seconds": 0.004650000017136335,
+        "peak_memory_bytes": 23520,
+        "memory_measured": true,
+        "iterations": [],
+        "solution_depth": 9,
+        "group": "weighted"
+      }
+    },
+    {
+      "case": 28,
+      "gap_pct": 12.0,
+      "astar": {
+        "case": 28,
+        "status": "success",
+        "algorithm": "astar",
+        "heuristic": "custom",
+        "total_cost": 25.0,
+        "toll_used": 0,
+        "nodes_expanded": 13,
+        "nodes_generated": 80,
+        "path_cycles_skipped": 0,
+        "runtime_seconds": 0.006946899986360222,
+        "peak_memory_bytes": 24912,
+        "memory_measured": true,
+        "iterations": [],
+        "solution_depth": 10,
+        "group": "heuristic"
+      },
+      "weighted": {
+        "case": 28,
+        "status": "success",
+        "algorithm": "weighted_astar",
+        "heuristic": "custom",
+        "total_cost": 28.0,
+        "toll_used": 0,
+        "nodes_expanded": 9,
+        "nodes_generated": 38,
+        "path_cycles_skipped": 0,
+        "runtime_seconds": 0.00483449999592267,
+        "peak_memory_bytes": 20120,
+        "memory_measured": true,
+        "iterations": [],
+        "solution_depth": 9,
+        "group": "weighted"
+      }
+    }
+  ],
+  "ablation_expansions_saved": {
+    "n": 30,
+    "mean": 0.9,
+    "low": -0.6075622475998549,
+    "high": 2.407562247599855,
+    "method": "Student t, 95%"
+  },
+  "limits": {
+    "max_expansions": 3000,
+    "max_seconds": 12,
+    "memory_limit_bytes": 67108864,
+    "max_depth": 16
+  },
+  "full_city_limits": {
+    "max_expansions": 12000,
+    "max_seconds": 12,
+    "memory_limit_bytes": 67108864,
+    "max_depth": 65
+  },
+  "memory_comparison_limit_bytes": 32768
+}
