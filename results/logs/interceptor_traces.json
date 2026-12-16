@@ -7,6 +7,7 @@
       "trace": [
         {
           "step": 1,
+          "elapsed_steps": 1,
           "state": {
             "position": [
               6,
@@ -37,6 +38,7 @@
         },
         {
           "step": 2,
+          "elapsed_steps": 2,
           "state": {
             "position": [
               6,
@@ -67,6 +69,7 @@
         },
         {
           "step": 3,
+          "elapsed_steps": 3,
           "state": {
             "position": [
               5,
@@ -97,6 +100,7 @@
         },
         {
           "step": 4,
+          "elapsed_steps": 4,
           "state": {
             "position": [
               4,
@@ -127,6 +131,7 @@
         },
         {
           "step": 5,
+          "elapsed_steps": 5,
           "state": {
             "position": [
               3,
@@ -159,6 +164,7 @@
         },
         {
           "step": 6,
+          "elapsed_steps": 6,
           "state": {
             "position": [
               3,
@@ -191,6 +197,7 @@
         },
         {
           "step": 7,
+          "elapsed_steps": 7,
           "state": {
             "position": [
               2,
@@ -223,6 +230,7 @@
         },
         {
           "step": 8,
+          "elapsed_steps": 8,
           "state": {
             "position": [
               2,
@@ -255,6 +263,7 @@
         },
         {
           "step": 9,
+          "elapsed_steps": 9,
           "state": {
             "position": [
               2,
@@ -287,6 +296,7 @@
         },
         {
           "step": 10,
+          "elapsed_steps": 10,
           "state": {
             "position": [
               3,
@@ -319,6 +329,7 @@
         },
         {
           "step": 11,
+          "elapsed_steps": 11,
           "state": {
             "position": [
               3,
@@ -351,6 +362,7 @@
         },
         {
           "step": 12,
+          "elapsed_steps": 12,
           "state": {
             "position": [
               3,
@@ -383,6 +395,7 @@
         },
         {
           "step": 13,
+          "elapsed_steps": 13,
           "state": {
             "position": [
               4,
@@ -415,6 +428,7 @@
         },
         {
           "step": 14,
+          "elapsed_steps": 14,
           "state": {
             "position": [
               5,
@@ -447,6 +461,7 @@
         },
         {
           "step": 15,
+          "elapsed_steps": 15,
           "state": {
             "position": [
               5,
@@ -479,6 +494,7 @@
         },
         {
           "step": 16,
+          "elapsed_steps": 16,
           "state": {
             "position": [
               5,
@@ -511,6 +527,7 @@
         },
         {
           "step": 17,
+          "elapsed_steps": 17,
           "state": {
             "position": [
               6,
@@ -543,6 +560,7 @@
         },
         {
           "step": 18,
+          "elapsed_steps": 18,
           "state": {
             "position": [
               7,
@@ -575,6 +593,7 @@
         },
         {
           "step": 19,
+          "elapsed_steps": 19,
           "state": {
             "position": [
               8,
@@ -607,6 +626,7 @@
         },
         {
           "step": 20,
+          "elapsed_steps": 20,
           "state": {
             "position": [
               9,
@@ -639,6 +659,7 @@
         },
         {
           "step": 21,
+          "elapsed_steps": 21,
           "state": {
             "position": [
               10,
@@ -671,6 +692,7 @@
         },
         {
           "step": 22,
+          "elapsed_steps": 22,
           "state": {
             "position": [
               10,
@@ -703,6 +725,7 @@
         },
         {
           "step": 23,
+          "elapsed_steps": 23,
           "state": {
             "position": [
               10,
@@ -735,6 +758,7 @@
         },
         {
           "step": 24,
+          "elapsed_steps": 24,
           "state": {
             "position": [
               11,
@@ -768,6 +792,7 @@
         },
         {
           "step": 25,
+          "elapsed_steps": 25,
           "state": {
             "position": [
               10,
@@ -801,6 +826,7 @@
         },
         {
           "step": 26,
+          "elapsed_steps": 26,
           "state": {
             "position": [
               10,
@@ -834,6 +860,7 @@
         },
         {
           "step": 27,
+          "elapsed_steps": 27,
           "state": {
             "position": [
               10,
@@ -867,6 +894,7 @@
         },
         {
           "step": 28,
+          "elapsed_steps": 28,
           "state": {
             "position": [
               11,
@@ -900,6 +928,7 @@
         },
         {
           "step": 29,
+          "elapsed_steps": 29,
           "state": {
             "position": [
               12,
@@ -933,6 +962,7 @@
         },
         {
           "step": 30,
+          "elapsed_steps": 30,
           "state": {
             "position": [
               12,
@@ -966,6 +996,7 @@
         },
         {
           "step": 31,
+          "elapsed_steps": 31,
           "state": {
             "position": [
               12,
@@ -999,6 +1030,7 @@
         },
         {
           "step": 32,
+          "elapsed_steps": 32,
           "state": {
             "position": [
               12,
@@ -1032,6 +1064,7 @@
         },
         {
           "step": 33,
+          "elapsed_steps": 33,
           "state": {
             "position": [
               12,
@@ -1065,6 +1098,7 @@
         },
         {
           "step": 34,
+          "elapsed_steps": 34,
           "state": {
             "position": [
               12,
@@ -1098,6 +1132,7 @@
         },
         {
           "step": 35,
+          "elapsed_steps": 35,
           "state": {
             "position": [
               11,
@@ -1131,6 +1166,7 @@
         },
         {
           "step": 36,
+          "elapsed_steps": 36,
           "state": {
             "position": [
               10,
@@ -1164,6 +1200,7 @@
         },
         {
           "step": 37,
+          "elapsed_steps": 37,
           "state": {
             "position": [
               9,
@@ -1197,6 +1234,7 @@
         },
         {
           "step": 38,
+          "elapsed_steps": 38,
           "state": {
             "position": [
               9,
@@ -1231,6 +1269,7 @@
         },
         {
           "step": 39,
+          "elapsed_steps": 39,
           "state": {
             "position": [
               9,
@@ -1265,6 +1304,7 @@
         },
         {
           "step": 40,
+          "elapsed_steps": 40,
           "state": {
             "position": [
               9,
@@ -1299,6 +1339,7 @@
         },
         {
           "step": 41,
+          "elapsed_steps": 41,
           "state": {
             "position": [
               10,
@@ -1333,6 +1374,7 @@
         },
         {
           "step": 42,
+          "elapsed_steps": 42,
           "state": {
             "position": [
               10,
@@ -1361,6 +1403,7 @@
         },
         {
           "step": 43,
+          "elapsed_steps": 43,
           "state": {
             "position": [
               10,
@@ -1395,6 +1438,7 @@
         },
         {
           "step": 44,
+          "elapsed_steps": 44,
           "state": {
             "position": [
               10,
@@ -1423,6 +1467,7 @@
         },
         {
           "step": 45,
+          "elapsed_steps": 45,
           "state": {
             "position": [
               9,
@@ -1457,6 +1502,7 @@
         },
         {
           "step": 46,
+          "elapsed_steps": 46,
           "state": {
             "position": [
               8,
@@ -1491,6 +1537,7 @@
         },
         {
           "step": 47,
+          "elapsed_steps": 47,
           "state": {
             "position": [
               7,
@@ -1525,6 +1572,7 @@
         },
         {
           "step": 48,
+          "elapsed_steps": 48,
           "state": {
             "position": [
               7,
@@ -1559,6 +1607,7 @@
         },
         {
           "step": 49,
+          "elapsed_steps": 49,
           "state": {
             "position": [
               6,
@@ -1593,6 +1642,7 @@
         },
         {
           "step": 50,
+          "elapsed_steps": 50,
           "state": {
             "position": [
               6,
@@ -1627,6 +1677,7 @@
         },
         {
           "step": 51,
+          "elapsed_steps": 51,
           "state": {
             "position": [
               6,
@@ -1661,6 +1712,7 @@
         },
         {
           "step": 52,
+          "elapsed_steps": 52,
           "state": {
             "position": [
               5,
@@ -1695,6 +1747,7 @@
         },
         {
           "step": 53,
+          "elapsed_steps": 53,
           "state": {
             "position": [
               4,
@@ -1729,6 +1782,7 @@
         },
         {
           "step": 54,
+          "elapsed_steps": 54,
           "state": {
             "position": [
               3,
@@ -1763,6 +1817,7 @@
         },
         {
           "step": 55,
+          "elapsed_steps": 55,
           "state": {
             "position": [
               3,
@@ -1797,6 +1852,7 @@
         },
         {
           "step": 56,
+          "elapsed_steps": 56,
           "state": {
             "position": [
               2,
@@ -1831,6 +1887,7 @@
         },
         {
           "step": 57,
+          "elapsed_steps": 57,
           "state": {
             "position": [
               1,
@@ -1865,6 +1922,7 @@
         },
         {
           "step": 58,
+          "elapsed_steps": 58,
           "state": {
             "position": [
               1,
@@ -1899,6 +1957,7 @@
         },
         {
           "step": 59,
+          "elapsed_steps": 59,
           "state": {
             "position": [
               1,
@@ -1934,6 +1993,7 @@
         },
         {
           "step": 60,
+          "elapsed_steps": 60,
           "state": {
             "position": [
               1,
@@ -1969,6 +2029,7 @@
         },
         {
           "step": 61,
+          "elapsed_steps": 61,
           "state": {
             "position": [
               1,
@@ -2004,6 +2065,7 @@
         },
         {
           "step": 62,
+          "elapsed_steps": 62,
           "state": {
             "position": [
               1,
@@ -2039,6 +2101,7 @@
         },
         {
           "step": 63,
+          "elapsed_steps": 63,
           "state": {
             "position": [
               0,
@@ -2074,6 +2137,7 @@
         },
         {
           "step": 64,
+          "elapsed_steps": 64,
           "state": {
             "position": [
               0,
@@ -2103,6 +2167,7 @@
         },
         {
           "step": 65,
+          "elapsed_steps": 65,
           "state": {
             "position": [
               0,
@@ -2138,6 +2203,7 @@
         },
         {
           "step": 66,
+          "elapsed_steps": 66,
           "state": {
             "position": [
               0,
@@ -2167,6 +2233,7 @@
         },
         {
           "step": 67,
+          "elapsed_steps": 67,
           "state": {
             "position": [
               0,
@@ -2202,6 +2269,7 @@
         },
         {
           "step": 68,
+          "elapsed_steps": 68,
           "state": {
             "position": [
               0,
@@ -2237,6 +2305,7 @@
         },
         {
           "step": 69,
+          "elapsed_steps": 69,
           "state": {
             "position": [
               1,
@@ -2272,6 +2341,7 @@
         },
         {
           "step": 70,
+          "elapsed_steps": 70,
           "state": {
             "position": [
               2,
@@ -2307,6 +2377,7 @@
         },
         {
           "step": 71,
+          "elapsed_steps": 71,
           "state": {
             "position": [
               2,
@@ -2342,6 +2413,7 @@
         },
         {
           "step": 72,
+          "elapsed_steps": 72,
           "state": {
             "position": [
               2,
@@ -2377,6 +2449,7 @@
         },
         {
           "step": 73,
+          "elapsed_steps": 73,
           "state": {
             "position": [
               1,
@@ -2412,6 +2485,7 @@
         },
         {
           "step": 74,
+          "elapsed_steps": 74,
           "state": {
             "position": [
               1,
@@ -2447,6 +2521,7 @@
         },
         {
           "step": 75,
+          "elapsed_steps": 75,
           "state": {
             "position": [
               1,
@@ -2482,6 +2557,7 @@
         },
         {
           "step": 76,
+          "elapsed_steps": 76,
           "state": {
             "position": [
               2,
@@ -2517,6 +2593,7 @@
         },
         {
           "step": 77,
+          "elapsed_steps": 77,
           "state": {
             "position": [
               2,
@@ -2552,6 +2629,7 @@
         },
         {
           "step": 78,
+          "elapsed_steps": 78,
           "state": {
             "position": [
               3,
@@ -2587,6 +2665,7 @@
         },
         {
           "step": 79,
+          "elapsed_steps": 79,
           "state": {
             "position": [
               3,
@@ -2622,6 +2701,7 @@
         },
         {
           "step": 80,
+          "elapsed_steps": 80,
           "state": {
             "position": [
               2,
@@ -2657,6 +2737,7 @@
         },
         {
           "step": 81,
+          "elapsed_steps": 81,
           "state": {
             "position": [
               1,
@@ -2692,6 +2773,7 @@
         },
         {
           "step": 82,
+          "elapsed_steps": 82,
           "state": {
             "position": [
               0,
@@ -2727,6 +2809,7 @@
         },
         {
           "step": 83,
+          "elapsed_steps": 83,
           "state": {
             "position": [
               0,
@@ -2762,6 +2845,7 @@
         },
         {
           "step": 84,
+          "elapsed_steps": 84,
           "state": {
             "position": [
               0,
@@ -2797,6 +2881,7 @@
         },
         {
           "step": 85,
+          "elapsed_steps": 85,
           "state": {
             "position": [
               0,
@@ -2832,6 +2917,7 @@
         },
         {
           "step": 86,
+          "elapsed_steps": 86,
           "state": {
             "position": [
               0,
@@ -2867,6 +2953,7 @@
         },
         {
           "step": 87,
+          "elapsed_steps": 87,
           "state": {
             "position": [
               0,
@@ -2902,6 +2989,7 @@
         },
         {
           "step": 88,
+          "elapsed_steps": 88,
           "state": {
             "position": [
               0,
@@ -2937,6 +3025,7 @@
         },
         {
           "step": 89,
+          "elapsed_steps": 89,
           "state": {
             "position": [
               1,
@@ -2972,6 +3061,7 @@
         },
         {
           "step": 90,
+          "elapsed_steps": 90,
           "state": {
             "position": [
               2,
@@ -3007,6 +3097,7 @@
         },
         {
           "step": 91,
+          "elapsed_steps": 91,
           "state": {
             "position": [
               2,
@@ -3042,6 +3133,7 @@
         },
         {
           "step": 92,
+          "elapsed_steps": 92,
           "state": {
             "position": [
               2,
@@ -3077,6 +3169,7 @@
         },
         {
           "step": 93,
+          "elapsed_steps": 93,
           "state": {
             "position": [
               1,
@@ -3112,6 +3205,7 @@
         },
         {
           "step": 94,
+          "elapsed_steps": 94,
           "state": {
             "position": [
               1,
@@ -3147,6 +3241,7 @@
         },
         {
           "step": 95,
+          "elapsed_steps": 95,
           "state": {
             "position": [
               1,
@@ -3182,6 +3277,7 @@
         },
         {
           "step": 96,
+          "elapsed_steps": 96,
           "state": {
             "position": [
               2,
@@ -3217,6 +3313,7 @@
         },
         {
           "step": 97,
+          "elapsed_steps": 97,
           "state": {
             "position": [
               2,
@@ -3252,6 +3349,7 @@
         },
         {
           "step": 98,
+          "elapsed_steps": 98,
           "state": {
             "position": [
               3,
@@ -3287,6 +3385,7 @@
         },
         {
           "step": 99,
+          "elapsed_steps": 99,
           "state": {
             "position": [
               3,
@@ -3322,6 +3421,7 @@
         },
         {
           "step": 100,
+          "elapsed_steps": 100,
           "state": {
             "position": [
               2,
@@ -3357,6 +3457,7 @@
         },
         {
           "step": 101,
+          "elapsed_steps": 101,
           "state": {
             "position": [
               1,
@@ -3392,6 +3493,7 @@
         },
         {
           "step": 102,
+          "elapsed_steps": 102,
           "state": {
             "position": [
               0,
@@ -3427,6 +3529,7 @@
         },
         {
           "step": 103,
+          "elapsed_steps": 103,
           "state": {
             "position": [
               0,
@@ -3462,6 +3565,7 @@
         },
         {
           "step": 104,
+          "elapsed_steps": 104,
           "state": {
             "position": [
               0,
@@ -3497,6 +3601,7 @@
         },
         {
           "step": 105,
+          "elapsed_steps": 105,
           "state": {
             "position": [
               1,
@@ -3532,6 +3637,7 @@
         },
         {
           "step": 106,
+          "elapsed_steps": 106,
           "state": {
             "position": [
               1,
@@ -3567,6 +3673,7 @@
         },
         {
           "step": 107,
+          "elapsed_steps": 107,
           "state": {
             "position": [
               1,
@@ -3602,6 +3709,7 @@
         },
         {
           "step": 108,
+          "elapsed_steps": 108,
           "state": {
             "position": [
               2,
@@ -3637,6 +3745,7 @@
         },
         {
           "step": 109,
+          "elapsed_steps": 109,
           "state": {
             "position": [
               2,
@@ -3672,6 +3781,7 @@
         },
         {
           "step": 110,
+          "elapsed_steps": 110,
           "state": {
             "position": [
               2,
@@ -3707,6 +3817,7 @@
         },
         {
           "step": 111,
+          "elapsed_steps": 111,
           "state": {
             "position": [
               1,
@@ -3742,6 +3853,7 @@
         },
         {
           "step": 112,
+          "elapsed_steps": 112,
           "state": {
             "position": [
               1,
@@ -3777,6 +3889,7 @@
         },
         {
           "step": 113,
+          "elapsed_steps": 113,
           "state": {
             "position": [
               1,
@@ -3806,6 +3919,7 @@
         },
         {
           "step": 114,
+          "elapsed_steps": 114,
           "state": {
             "position": [
               1,
@@ -3835,6 +3949,7 @@
         },
         {
           "step": 115,
+          "elapsed_steps": 115,
           "state": {
             "position": [
               1,
@@ -3870,6 +3985,7 @@
         },
         {
           "step": 116,
+          "elapsed_steps": 116,
           "state": {
             "position": [
               0,
@@ -3905,6 +4021,7 @@
         },
         {
           "step": 117,
+          "elapsed_steps": 117,
           "state": {
             "position": [
               0,
@@ -3940,6 +4057,7 @@
         },
         {
           "step": 118,
+          "elapsed_steps": 118,
           "state": {
             "position": [
               0,
@@ -3975,6 +4093,7 @@
         },
         {
           "step": 119,
+          "elapsed_steps": 119,
           "state": {
             "position": [
               0,
@@ -4010,6 +4129,7 @@
         },
         {
           "step": 120,
+          "elapsed_steps": 120,
           "state": {
             "position": [
               0,
@@ -4045,6 +4165,7 @@
         },
         {
           "step": 121,
+          "elapsed_steps": 121,
           "state": {
             "position": [
               1,
@@ -4080,6 +4201,7 @@
         },
         {
           "step": 122,
+          "elapsed_steps": 122,
           "state": {
             "position": [
               2,
@@ -4115,6 +4237,7 @@
         },
         {
           "step": 123,
+          "elapsed_steps": 123,
           "state": {
             "position": [
               2,
@@ -4150,6 +4273,7 @@
         },
         {
           "step": 124,
+          "elapsed_steps": 124,
           "state": {
             "position": [
               2,
@@ -4185,6 +4309,7 @@
         },
         {
           "step": 125,
+          "elapsed_steps": 125,
           "state": {
             "position": [
               1,
@@ -4220,6 +4345,7 @@
         },
         {
           "step": 126,
+          "elapsed_steps": 126,
           "state": {
             "position": [
               2,
@@ -4255,6 +4381,7 @@
         },
         {
           "step": 127,
+          "elapsed_steps": 127,
           "state": {
             "position": [
               2,
@@ -4290,6 +4417,7 @@
         },
         {
           "step": 128,
+          "elapsed_steps": 128,
           "state": {
             "position": [
               3,
@@ -4325,6 +4453,7 @@
         },
         {
           "step": 129,
+          "elapsed_steps": 129,
           "state": {
             "position": [
               3,
@@ -4360,6 +4489,7 @@
         },
         {
           "step": 130,
+          "elapsed_steps": 130,
           "state": {
             "position": [
               2,
@@ -4395,6 +4525,7 @@
         },
         {
           "step": 131,
+          "elapsed_steps": 131,
           "state": {
             "position": [
               1,
@@ -4430,6 +4561,7 @@
         },
         {
           "step": 132,
+          "elapsed_steps": 132,
           "state": {
             "position": [
               0,
@@ -4465,6 +4597,7 @@
         },
         {
           "step": 133,
+          "elapsed_steps": 133,
           "state": {
             "position": [
               0,
@@ -4500,6 +4633,7 @@
         },
         {
           "step": 134,
+          "elapsed_steps": 134,
           "state": {
             "position": [
               0,
@@ -4535,6 +4669,7 @@
         },
         {
           "step": 135,
+          "elapsed_steps": 135,
           "state": {
             "position": [
               1,
@@ -4570,6 +4705,7 @@
         },
         {
           "step": 136,
+          "elapsed_steps": 136,
           "state": {
             "position": [
               1,
@@ -4605,6 +4741,7 @@
         },
         {
           "step": 137,
+          "elapsed_steps": 137,
           "state": {
             "position": [
               1,
@@ -4640,6 +4777,7 @@
         },
         {
           "step": 138,
+          "elapsed_steps": 138,
           "state": {
             "position": [
               2,
@@ -4675,6 +4813,7 @@
         },
         {
           "step": 139,
+          "elapsed_steps": 139,
           "state": {
             "position": [
               2,
@@ -4710,6 +4849,7 @@
         },
         {
           "step": 140,
+          "elapsed_steps": 140,
           "state": {
             "position": [
               2,
@@ -4745,6 +4885,7 @@
         },
         {
           "step": 141,
+          "elapsed_steps": 141,
           "state": {
             "position": [
               1,
@@ -4780,6 +4921,7 @@
         },
         {
           "step": 142,
+          "elapsed_steps": 142,
           "state": {
             "position": [
               1,
@@ -4815,6 +4957,7 @@
         },
         {
           "step": 143,
+          "elapsed_steps": 143,
           "state": {
             "position": [
               1,
@@ -4844,6 +4987,7 @@
         },
         {
           "step": 144,
+          "elapsed_steps": 144,
           "state": {
             "position": [
               1,
@@ -4873,6 +5017,7 @@
         },
         {
           "step": 145,
+          "elapsed_steps": 145,
           "state": {
             "position": [
               1,
@@ -4908,6 +5053,7 @@
         },
         {
           "step": 146,
+          "elapsed_steps": 146,
           "state": {
             "position": [
               0,
@@ -4943,6 +5089,7 @@
         },
         {
           "step": 147,
+          "elapsed_steps": 147,
           "state": {
             "position": [
               0,
@@ -4978,6 +5125,7 @@
         },
         {
           "step": 148,
+          "elapsed_steps": 148,
           "state": {
             "position": [
               0,
@@ -5013,6 +5161,7 @@
         },
         {
           "step": 149,
+          "elapsed_steps": 149,
           "state": {
             "position": [
               0,
@@ -5048,6 +5197,7 @@
         },
         {
           "step": 150,
+          "elapsed_steps": 150,
           "state": {
             "position": [
               0,
@@ -5083,6 +5233,7 @@
         },
         {
           "step": 151,
+          "elapsed_steps": 151,
           "state": {
             "position": [
               1,
@@ -5118,6 +5269,7 @@
         },
         {
           "step": 152,
+          "elapsed_steps": 152,
           "state": {
             "position": [
               2,
@@ -5153,6 +5305,7 @@
         },
         {
           "step": 153,
+          "elapsed_steps": 153,
           "state": {
             "position": [
               2,
@@ -5188,6 +5341,7 @@
         },
         {
           "step": 154,
+          "elapsed_steps": 154,
           "state": {
             "position": [
               2,
@@ -5223,6 +5377,7 @@
         },
         {
           "step": 155,
+          "elapsed_steps": 155,
           "state": {
             "position": [
               1,
@@ -5258,6 +5413,7 @@
         },
         {
           "step": 156,
+          "elapsed_steps": 156,
           "state": {
             "position": [
               2,
@@ -5293,6 +5449,7 @@
         },
         {
           "step": 157,
+          "elapsed_steps": 157,
           "state": {
             "position": [
               2,
@@ -5328,6 +5485,7 @@
         },
         {
           "step": 158,
+          "elapsed_steps": 158,
           "state": {
             "position": [
               3,
@@ -5363,6 +5521,7 @@
         },
         {
           "step": 159,
+          "elapsed_steps": 159,
           "state": {
             "position": [
               3,
@@ -5398,6 +5557,7 @@
         },
         {
           "step": 160,
+          "elapsed_steps": 160,
           "state": {
             "position": [
               2,
@@ -5433,6 +5593,7 @@
         },
         {
           "step": 161,
+          "elapsed_steps": 161,
           "state": {
             "position": [
               1,
@@ -5468,6 +5629,7 @@
         },
         {
           "step": 162,
+          "elapsed_steps": 162,
           "state": {
             "position": [
               0,
@@ -5503,6 +5665,7 @@
         },
         {
           "step": 163,
+          "elapsed_steps": 163,
           "state": {
             "position": [
               0,
@@ -5538,6 +5701,7 @@
         },
         {
           "step": 164,
+          "elapsed_steps": 164,
           "state": {
             "position": [
               0,
@@ -5573,6 +5737,7 @@
         },
         {
           "step": 165,
+          "elapsed_steps": 165,
           "state": {
             "position": [
               1,
@@ -5608,6 +5773,7 @@
         },
         {
           "step": 166,
+          "elapsed_steps": 166,
           "state": {
             "position": [
               1,
@@ -5643,6 +5809,7 @@
         },
         {
           "step": 167,
+          "elapsed_steps": 167,
           "state": {
             "position": [
               1,
@@ -5678,6 +5845,7 @@
         },
         {
           "step": 168,
+          "elapsed_steps": 168,
           "state": {
             "position": [
               2,
@@ -5713,6 +5881,7 @@
         },
         {
           "step": 169,
+          "elapsed_steps": 169,
           "state": {
             "position": [
               2,
@@ -5748,6 +5917,7 @@
         },
         {
           "step": 170,
+          "elapsed_steps": 170,
           "state": {
             "position": [
               2,
@@ -5783,6 +5953,7 @@
         },
         {
           "step": 171,
+          "elapsed_steps": 171,
           "state": {
             "position": [
               1,
@@ -5818,6 +5989,7 @@
         },
         {
           "step": 172,
+          "elapsed_steps": 172,
           "state": {
             "position": [
               1,
@@ -5853,6 +6025,7 @@
         },
         {
           "step": 173,
+          "elapsed_steps": 173,
           "state": {
             "position": [
               1,
@@ -5882,6 +6055,7 @@
         },
         {
           "step": 174,
+          "elapsed_steps": 174,
           "state": {
             "position": [
               1,
@@ -5911,6 +6085,7 @@
         },
         {
           "step": 175,
+          "elapsed_steps": 175,
           "state": {
             "position": [
               1,
@@ -5946,6 +6121,7 @@
         },
         {
           "step": 176,
+          "elapsed_steps": 176,
           "state": {
             "position": [
               0,
@@ -5981,6 +6157,7 @@
         },
         {
           "step": 177,
+          "elapsed_steps": 177,
           "state": {
             "position": [
               0,
@@ -6016,6 +6193,7 @@
         },
         {
           "step": 178,
+          "elapsed_steps": 178,
           "state": {
             "position": [
               0,
@@ -6051,6 +6229,7 @@
         },
         {
           "step": 179,
+          "elapsed_steps": 179,
           "state": {
             "position": [
               0,
@@ -6086,6 +6265,7 @@
         },
         {
           "step": 180,
+          "elapsed_steps": 180,
           "state": {
             "position": [
               0,
@@ -6127,6 +6307,7 @@
       "trace": [
         {
           "step": 1,
+          "elapsed_steps": 1,
           "state": {
             "position": [
               6,
@@ -6157,6 +6338,7 @@
         },
         {
           "step": 2,
+          "elapsed_steps": 2,
           "state": {
             "position": [
               6,
@@ -6187,6 +6369,7 @@
         },
         {
           "step": 3,
+          "elapsed_steps": 3,
           "state": {
             "position": [
               5,
@@ -6217,6 +6400,7 @@
         },
         {
           "step": 4,
+          "elapsed_steps": 4,
           "state": {
             "position": [
               4,
@@ -6247,6 +6431,7 @@
         },
         {
           "step": 5,
+          "elapsed_steps": 5,
           "state": {
             "position": [
               3,
@@ -6279,6 +6464,7 @@
         },
         {
           "step": 6,
+          "elapsed_steps": 6,
           "state": {
             "position": [
               4,
@@ -6311,6 +6497,7 @@
         },
         {
           "step": 7,
+          "elapsed_steps": 7,
           "state": {
             "position": [
               3,
@@ -6343,6 +6530,7 @@
         },
         {
           "step": 8,
+          "elapsed_steps": 8,
           "state": {
             "position": [
               4,
@@ -6375,6 +6563,7 @@
         },
         {
           "step": 9,
+          "elapsed_steps": 9,
           "state": {
             "position": [
               3,
@@ -6407,6 +6596,7 @@
         },
         {
           "step": 10,
+          "elapsed_steps": 10,
           "state": {
             "position": [
               3,
@@ -6439,6 +6629,7 @@
         },
         {
           "step": 11,
+          "elapsed_steps": 11,
           "state": {
             "position": [
               3,
@@ -6471,6 +6662,7 @@
         },
         {
           "step": 12,
+          "elapsed_steps": 12,
           "state": {
             "position": [
               3,
@@ -6503,6 +6695,7 @@
         },
         {
           "step": 13,
+          "elapsed_steps": 13,
           "state": {
             "position": [
               2,
@@ -6535,6 +6728,7 @@
         },
         {
           "step": 14,
+          "elapsed_steps": 14,
           "state": {
             "position": [
               2,
@@ -6567,6 +6761,7 @@
         },
         {
           "step": 15,
+          "elapsed_steps": 15,
           "state": {
             "position": [
               2,
@@ -6599,6 +6794,7 @@
         },
         {
           "step": 16,
+          "elapsed_steps": 16,
           "state": {
             "position": [
               2,
@@ -6631,6 +6827,7 @@
         },
         {
           "step": 17,
+          "elapsed_steps": 17,
           "state": {
             "position": [
               2,
@@ -6663,6 +6860,7 @@
         },
         {
           "step": 18,
+          "elapsed_steps": 18,
           "state": {
             "position": [
               3,
@@ -6695,6 +6893,7 @@
         },
         {
           "step": 19,
+          "elapsed_steps": 19,
           "state": {
             "position": [
               3,
@@ -6727,6 +6926,7 @@
         },
         {
           "step": 20,
+          "elapsed_steps": 20,
           "state": {
             "position": [
               3,
@@ -6759,6 +6959,7 @@
         },
         {
           "step": 21,
+          "elapsed_steps": 21,
           "state": {
             "position": [
               4,
@@ -6791,6 +6992,7 @@
         },
         {
           "step": 22,
+          "elapsed_steps": 22,
           "state": {
             "position": [
               5,
@@ -6823,6 +7025,7 @@
         },
         {
           "step": 23,
+          "elapsed_steps": 23,
           "state": {
             "position": [
               5,
@@ -6855,6 +7058,7 @@
         },
         {
           "step": 24,
+          "elapsed_steps": 24,
           "state": {
             "position": [
               5,
@@ -6887,6 +7091,7 @@
         },
         {
           "step": 25,
+          "elapsed_steps": 25,
           "state": {
             "position": [
               6,
@@ -6919,6 +7124,7 @@
         },
         {
           "step": 26,
+          "elapsed_steps": 26,
           "state": {
             "position": [
               7,
@@ -6951,6 +7157,7 @@
         },
         {
           "step": 27,
+          "elapsed_steps": 27,
           "state": {
             "position": [
               8,
@@ -6983,6 +7190,7 @@
         },
         {
           "step": 28,
+          "elapsed_steps": 28,
           "state": {
             "position": [
               8,
@@ -7015,6 +7223,7 @@
         },
         {
           "step": 29,
+          "elapsed_steps": 29,
           "state": {
             "position": [
               8,
@@ -7047,6 +7256,7 @@
         },
         {
           "step": 30,
+          "elapsed_steps": 30,
           "state": {
             "position": [
               9,
@@ -7079,6 +7289,7 @@
         },
         {
           "step": 31,
+          "elapsed_steps": 31,
           "state": {
             "position": [
               10,
@@ -7111,6 +7322,7 @@
         },
         {
           "step": 32,
+          "elapsed_steps": 32,
           "state": {
             "position": [
               10,
@@ -7143,6 +7355,7 @@
         },
         {
           "step": 33,
+          "elapsed_steps": 33,
           "state": {
             "position": [
               10,
@@ -7175,6 +7388,7 @@
         },
         {
           "step": 34,
+          "elapsed_steps": 34,
           "state": {
             "position": [
               11,
@@ -7208,6 +7422,7 @@
         },
         {
           "step": 35,
+          "elapsed_steps": 35,
           "state": {
             "position": [
               10,
@@ -7241,6 +7456,7 @@
         },
         {
           "step": 36,
+          "elapsed_steps": 36,
           "state": {
             "position": [
               10,
@@ -7274,6 +7490,7 @@
         },
         {
           "step": 37,
+          "elapsed_steps": 37,
           "state": {
             "position": [
               10,
@@ -7307,6 +7524,7 @@
         },
         {
           "step": 38,
+          "elapsed_steps": 38,
           "state": {
             "position": [
               9,
@@ -7340,6 +7558,7 @@
         },
         {
           "step": 39,
+          "elapsed_steps": 39,
           "state": {
             "position": [
               8,
@@ -7373,6 +7592,7 @@
         },
         {
           "step": 40,
+          "elapsed_steps": 40,
           "state": {
             "position": [
               8,
@@ -7406,6 +7626,7 @@
         },
         {
           "step": 41,
+          "elapsed_steps": 41,
           "state": {
             "position": [
               7,
@@ -7439,6 +7660,7 @@
         },
         {
           "step": 42,
+          "elapsed_steps": 42,
           "state": {
             "position": [
               6,
@@ -7472,6 +7694,7 @@
         },
         {
           "step": 43,
+          "elapsed_steps": 43,
           "state": {
             "position": [
               6,
@@ -7505,6 +7728,7 @@
         },
         {
           "step": 44,
+          "elapsed_steps": 44,
           "state": {
             "position": [
               7,
@@ -7538,6 +7762,7 @@
         },
         {
           "step": 45,
+          "elapsed_steps": 45,
           "state": {
             "position": [
               7,
@@ -7571,6 +7796,7 @@
         },
         {
           "step": 46,
+          "elapsed_steps": 46,
           "state": {
             "position": [
               7,
@@ -7604,6 +7830,7 @@
         },
         {
           "step": 47,
+          "elapsed_steps": 47,
           "state": {
             "position": [
               7,
@@ -7637,6 +7864,7 @@
         },
         {
           "step": 48,
+          "elapsed_steps": 48,
           "state": {
             "position": [
               8,
@@ -7670,6 +7898,7 @@
         },
         {
           "step": 49,
+          "elapsed_steps": 49,
           "state": {
             "position": [
               9,
@@ -7703,6 +7932,7 @@
         },
         {
           "step": 50,
+          "elapsed_steps": 50,
           "state": {
             "position": [
               8,
@@ -7736,6 +7966,7 @@
         },
         {
           "step": 51,
+          "elapsed_steps": 51,
           "state": {
             "position": [
               8,
@@ -7769,6 +8000,7 @@
         },
         {
           "step": 52,
+          "elapsed_steps": 52,
           "state": {
             "position": [
               7,
@@ -7802,6 +8034,7 @@
         },
         {
           "step": 53,
+          "elapsed_steps": 53,
           "state": {
             "position": [
               8,
@@ -7835,6 +8068,7 @@
         },
         {
           "step": 54,
+          "elapsed_steps": 54,
           "state": {
             "position": [
               9,
@@ -7868,6 +8102,7 @@
         },
         {
           "step": 55,
+          "elapsed_steps": 55,
           "state": {
             "position": [
               10,
@@ -7901,6 +8136,7 @@
         },
         {
           "step": 56,
+          "elapsed_steps": 56,
           "state": {
             "position": [
               9,
@@ -7934,6 +8170,7 @@
         },
         {
           "step": 57,
+          "elapsed_steps": 57,
           "state": {
             "position": [
               9,
@@ -7967,6 +8204,7 @@
         },
         {
           "step": 58,
+          "elapsed_steps": 58,
           "state": {
             "position": [
               9,
@@ -8000,6 +8238,7 @@
         },
         {
           "step": 59,
+          "elapsed_steps": 59,
           "state": {
             "position": [
               9,
@@ -8027,6 +8266,7 @@
         },
         {
           "step": 60,
+          "elapsed_steps": 60,
           "state": {
             "position": [
               9,
@@ -8060,6 +8300,7 @@
         },
         {
           "step": 61,
+          "elapsed_steps": 61,
           "state": {
             "position": [
               9,
@@ -8087,6 +8328,7 @@
         },
         {
           "step": 62,
+          "elapsed_steps": 62,
           "state": {
             "position": [
               9,
@@ -8114,6 +8356,7 @@
         },
         {
           "step": 63,
+          "elapsed_steps": 63,
           "state": {
             "position": [
               9,
@@ -8141,6 +8384,7 @@
         },
         {
           "step": 64,
+          "elapsed_steps": 64,
           "state": {
             "position": [
               9,
@@ -8168,6 +8412,7 @@
         },
         {
           "step": 65,
+          "elapsed_steps": 65,
           "state": {
             "position": [
               9,
@@ -8195,6 +8440,7 @@
         },
         {
           "step": 66,
+          "elapsed_steps": 66,
           "state": {
             "position": [
               10,
@@ -8228,6 +8474,7 @@
         },
         {
           "step": 67,
+          "elapsed_steps": 67,
           "state": {
             "position": [
               10,
@@ -8261,6 +8508,7 @@
         },
         {
           "step": 68,
+          "elapsed_steps": 68,
           "state": {
             "position": [
               9,
@@ -8294,6 +8542,7 @@
         },
         {
           "step": 69,
+          "elapsed_steps": 69,
           "state": {
             "position": [
               9,
@@ -8327,6 +8576,7 @@
         },
         {
           "step": 70,
+          "elapsed_steps": 70,
           "state": {
             "position": [
               9,
@@ -8360,6 +8610,7 @@
         },
         {
           "step": 71,
+          "elapsed_steps": 71,
           "state": {
             "position": [
               8,
@@ -8393,6 +8644,7 @@
         },
         {
           "step": 72,
+          "elapsed_steps": 72,
           "state": {
             "position": [
               8,
@@ -8426,6 +8678,7 @@
         },
         {
           "step": 73,
+          "elapsed_steps": 73,
           "state": {
             "position": [
               9,
@@ -8459,6 +8712,7 @@
         },
         {
           "step": 74,
+          "elapsed_steps": 74,
           "state": {
             "position": [
               10,
@@ -8492,6 +8746,7 @@
         },
         {
           "step": 75,
+          "elapsed_steps": 75,
           "state": {
             "position": [
               9,
@@ -8525,6 +8780,7 @@
         },
         {
           "step": 76,
+          "elapsed_steps": 76,
           "state": {
             "position": [
               9,
@@ -8558,6 +8814,7 @@
         },
         {
           "step": 77,
+          "elapsed_steps": 77,
           "state": {
             "position": [
               9,
@@ -8591,6 +8848,7 @@
         },
         {
           "step": 78,
+          "elapsed_steps": 78,
           "state": {
             "position": [
               10,
@@ -8624,6 +8882,7 @@
         },
         {
           "step": 79,
+          "elapsed_steps": 79,
           "state": {
             "position": [
               10,
@@ -8651,6 +8910,7 @@
         },
         {
           "step": 80,
+          "elapsed_steps": 80,
           "state": {
             "position": [
               10,
@@ -8678,6 +8938,7 @@
         },
         {
           "step": 81,
+          "elapsed_steps": 81,
           "state": {
             "position": [
               10,
@@ -8705,6 +8966,7 @@
         },
         {
           "step": 82,
+          "elapsed_steps": 82,
           "state": {
             "position": [
               10,
@@ -8732,6 +8994,7 @@
         },
         {
           "step": 83,
+          "elapsed_steps": 83,
           "state": {
             "position": [
               10,
@@ -8759,6 +9022,7 @@
         },
         {
           "step": 84,
+          "elapsed_steps": 84,
           "state": {
             "position": [
               10,
@@ -8792,6 +9056,7 @@
         },
         {
           "step": 85,
+          "elapsed_steps": 85,
           "state": {
             "position": [
               9,
@@ -8826,6 +9091,7 @@
         },
         {
           "step": 86,
+          "elapsed_steps": 86,
           "state": {
             "position": [
               9,
@@ -8854,6 +9120,7 @@
         },
         {
           "step": 87,
+          "elapsed_steps": 87,
           "state": {
             "position": [
               9,
@@ -8888,6 +9155,7 @@
         },
         {
           "step": 88,
+          "elapsed_steps": 88,
           "state": {
             "position": [
               9,
@@ -8922,6 +9190,7 @@
         },
         {
           "step": 89,
+          "elapsed_steps": 89,
           "state": {
             "position": [
               10,
@@ -8956,6 +9225,7 @@
         },
         {
           "step": 90,
+          "elapsed_steps": 90,
           "state": {
             "position": [
               10,
@@ -8990,6 +9260,7 @@
         },
         {
           "step": 91,
+          "elapsed_steps": 91,
           "state": {
             "position": [
               10,
@@ -9024,6 +9295,7 @@
         },
         {
           "step": 92,
+          "elapsed_steps": 92,
           "state": {
             "position": [
               10,
@@ -9058,6 +9330,7 @@
         },
         {
           "step": 93,
+          "elapsed_steps": 93,
           "state": {
             "position": [
               9,
@@ -9092,6 +9365,7 @@
         },
         {
           "step": 94,
+          "elapsed_steps": 94,
           "state": {
             "position": [
               9,
@@ -9120,6 +9394,7 @@
         },
         {
           "step": 95,
+          "elapsed_steps": 95,
           "state": {
             "position": [
               8,
@@ -9154,6 +9429,7 @@
         },
         {
           "step": 96,
+          "elapsed_steps": 96,
           "state": {
             "position": [
               7,
@@ -9188,6 +9464,7 @@
         },
         {
           "step": 97,
+          "elapsed_steps": 97,
           "state": {
             "position": [
               7,
@@ -9222,6 +9499,7 @@
         },
         {
           "step": 98,
+          "elapsed_steps": 98,
           "state": {
             "position": [
               7,
@@ -9250,6 +9528,7 @@
         },
         {
           "step": 99,
+          "elapsed_steps": 99,
           "state": {
             "position": [
               7,
@@ -9278,6 +9557,7 @@
         },
         {
           "step": 100,
+          "elapsed_steps": 100,
           "state": {
             "position": [
               7,
@@ -9306,6 +9586,7 @@
         },
         {
           "step": 101,
+          "elapsed_steps": 101,
           "state": {
             "position": [
               6,
@@ -9340,6 +9621,7 @@
         },
         {
           "step": 102,
+          "elapsed_steps": 102,
           "state": {
             "position": [
               6,
@@ -9368,6 +9650,7 @@
         },
         {
           "step": 103,
+          "elapsed_steps": 103,
           "state": {
             "position": [
               7,
@@ -9402,6 +9685,7 @@
         },
         {
           "step": 104,
+          "elapsed_steps": 104,
           "state": {
             "position": [
               7,
@@ -9436,6 +9720,7 @@
         },
         {
           "step": 105,
+          "elapsed_steps": 105,
           "state": {
             "position": [
               6,
@@ -9470,6 +9755,7 @@
         },
         {
           "step": 106,
+          "elapsed_steps": 106,
           "state": {
             "position": [
               6,
@@ -9504,6 +9790,7 @@
         },
         {
           "step": 107,
+          "elapsed_steps": 107,
           "state": {
             "position": [
               5,
@@ -9538,6 +9825,7 @@
         },
         {
           "step": 108,
+          "elapsed_steps": 108,
           "state": {
             "position": [
               5,
@@ -9572,6 +9860,7 @@
         },
         {
           "step": 109,
+          "elapsed_steps": 109,
           "state": {
             "position": [
               4,
@@ -9606,6 +9895,7 @@
         },
         {
           "step": 110,
+          "elapsed_steps": 110,
           "state": {
             "position": [
               3,
@@ -9640,6 +9930,7 @@
         },
         {
           "step": 111,
+          "elapsed_steps": 111,
           "state": {
             "position": [
               2,
@@ -9674,6 +9965,7 @@
         },
         {
           "step": 112,
+          "elapsed_steps": 112,
           "state": {
             "position": [
               3,
@@ -9708,6 +10000,7 @@
         },
         {
           "step": 113,
+          "elapsed_steps": 113,
           "state": {
             "position": [
               2,
@@ -9742,6 +10035,7 @@
         },
         {
           "step": 114,
+          "elapsed_steps": 114,
           "state": {
             "position": [
               2,
@@ -9776,6 +10070,7 @@
         },
         {
           "step": 115,
+          "elapsed_steps": 115,
           "state": {
             "position": [
               1,
@@ -9811,6 +10106,7 @@
         },
         {
           "step": 116,
+          "elapsed_steps": 116,
           "state": {
             "position": [
               2,
@@ -9846,6 +10142,7 @@
         },
         {
           "step": 117,
+          "elapsed_steps": 117,
           "state": {
             "position": [
               2,
@@ -9881,6 +10178,7 @@
         },
         {
           "step": 118,
+          "elapsed_steps": 118,
           "state": {
             "position": [
               3,
@@ -9916,6 +10214,7 @@
         },
         {
           "step": 119,
+          "elapsed_steps": 119,
           "state": {
             "position": [
               3,
@@ -9951,6 +10250,7 @@
         },
         {
           "step": 120,
+          "elapsed_steps": 120,
           "state": {
             "position": [
               3,
@@ -9986,6 +10286,7 @@
         },
         {
           "step": 121,
+          "elapsed_steps": 121,
           "state": {
             "position": [
               3,
@@ -10021,6 +10322,7 @@
         },
         {
           "step": 122,
+          "elapsed_steps": 122,
           "state": {
             "position": [
               3,
@@ -10056,6 +10358,7 @@
         },
         {
           "step": 123,
+          "elapsed_steps": 123,
           "state": {
             "position": [
               2,
@@ -10091,6 +10394,7 @@
         },
         {
           "step": 124,
+          "elapsed_steps": 124,
           "state": {
             "position": [
               2,
@@ -10126,6 +10430,7 @@
         },
         {
           "step": 125,
+          "elapsed_steps": 125,
           "state": {
             "position": [
               2,
@@ -10161,6 +10466,7 @@
         },
         {
           "step": 126,
+          "elapsed_steps": 126,
           "state": {
             "position": [
               2,
@@ -10190,6 +10496,7 @@
         },
         {
           "step": 127,
+          "elapsed_steps": 127,
           "state": {
             "position": [
               2,
@@ -10219,6 +10526,7 @@
         },
         {
           "step": 128,
+          "elapsed_steps": 128,
           "state": {
             "position": [
               2,
@@ -10248,6 +10556,7 @@
         },
         {
           "step": 129,
+          "elapsed_steps": 129,
           "state": {
             "position": [
               2,
@@ -10277,6 +10586,7 @@
         },
         {
           "step": 130,
+          "elapsed_steps": 130,
           "state": {
             "position": [
               2,
@@ -10306,6 +10616,7 @@
         },
         {
           "step": 131,
+          "elapsed_steps": 131,
           "state": {
             "position": [
               2,
@@ -10341,6 +10652,7 @@
         },
         {
           "step": 132,
+          "elapsed_steps": 132,
           "state": {
             "position": [
               2,
@@ -10376,6 +10688,7 @@
         },
         {
           "step": 133,
+          "elapsed_steps": 133,
           "state": {
             "position": [
               2,
@@ -10411,6 +10724,7 @@
         },
         {
           "step": 134,
+          "elapsed_steps": 134,
           "state": {
             "position": [
               2,
@@ -10446,6 +10760,7 @@
         },
         {
           "step": 135,
+          "elapsed_steps": 135,
           "state": {
             "position": [
               1,
@@ -10481,6 +10796,7 @@
         },
         {
           "step": 136,
+          "elapsed_steps": 136,
           "state": {
             "position": [
               1,
@@ -10516,6 +10832,7 @@
         },
         {
           "step": 137,
+          "elapsed_steps": 137,
           "state": {
             "position": [
               0,
@@ -10551,6 +10868,7 @@
         },
         {
           "step": 138,
+          "elapsed_steps": 138,
           "state": {
             "position": [
               0,
@@ -10586,6 +10904,7 @@
         },
         {
           "step": 139,
+          "elapsed_steps": 139,
           "state": {
             "position": [
               0,
@@ -10621,6 +10940,7 @@
         },
         {
           "step": 140,
+          "elapsed_steps": 140,
           "state": {
             "position": [
               0,
@@ -10650,6 +10970,7 @@
         },
         {
           "step": 141,
+          "elapsed_steps": 141,
           "state": {
             "position": [
               0,
@@ -10685,6 +11006,7 @@
         },
         {
           "step": 142,
+          "elapsed_steps": 142,
           "state": {
             "position": [
               0,
@@ -10714,6 +11036,7 @@
         },
         {
           "step": 143,
+          "elapsed_steps": 143,
           "state": {
             "position": [
               0,
@@ -10743,6 +11066,7 @@
         },
         {
           "step": 144,
+          "elapsed_steps": 144,
           "state": {
             "position": [
               0,
@@ -10772,6 +11096,7 @@
         },
         {
           "step": 145,
+          "elapsed_steps": 145,
           "state": {
             "position": [
               0,
@@ -10801,6 +11126,7 @@
         },
         {
           "step": 146,
+          "elapsed_steps": 146,
           "state": {
             "position": [
               0,
@@ -10830,6 +11156,7 @@
         },
         {
           "step": 147,
+          "elapsed_steps": 147,
           "state": {
             "position": [
               0,
@@ -10859,6 +11186,7 @@
         },
         {
           "step": 148,
+          "elapsed_steps": 148,
           "state": {
             "position": [
               0,
@@ -10888,6 +11216,7 @@
         },
         {
           "step": 149,
+          "elapsed_steps": 149,
           "state": {
             "position": [
               0,
@@ -10923,6 +11252,7 @@
         },
         {
           "step": 150,
+          "elapsed_steps": 150,
           "state": {
             "position": [
               0,
@@ -10958,6 +11288,7 @@
         },
         {
           "step": 151,
+          "elapsed_steps": 151,
           "state": {
             "position": [
               0,
@@ -10993,6 +11324,7 @@
         },
         {
           "step": 152,
+          "elapsed_steps": 152,
           "state": {
             "position": [
               0,
@@ -11028,6 +11360,7 @@
         },
         {
           "step": 153,
+          "elapsed_steps": 153,
           "state": {
             "position": [
               0,
@@ -11063,6 +11396,7 @@
         },
         {
           "step": 154,
+          "elapsed_steps": 154,
           "state": {
             "position": [
               0,
@@ -11098,6 +11432,7 @@
         },
         {
           "step": 155,
+          "elapsed_steps": 155,
           "state": {
             "position": [
               0,
@@ -11133,6 +11468,7 @@
         },
         {
           "step": 156,
+          "elapsed_steps": 156,
           "state": {
             "position": [
               0,
@@ -11168,6 +11504,7 @@
         },
         {
           "step": 157,
+          "elapsed_steps": 157,
           "state": {
             "position": [
               0,
@@ -11197,6 +11534,7 @@
         },
         {
           "step": 158,
+          "elapsed_steps": 158,
           "state": {
             "position": [
               0,
@@ -11226,6 +11564,7 @@
         },
         {
           "step": 159,
+          "elapsed_steps": 159,
           "state": {
             "position": [
               0,
@@ -11255,6 +11594,7 @@
         },
         {
           "step": 160,
+          "elapsed_steps": 160,
           "state": {
             "position": [
               0,
@@ -11284,6 +11624,7 @@
         },
         {
           "step": 161,
+          "elapsed_steps": 161,
           "state": {
             "position": [
               0,
@@ -11313,6 +11654,7 @@
         },
         {
           "step": 162,
+          "elapsed_steps": 162,
           "state": {
             "position": [
               0,
@@ -11342,6 +11684,7 @@
         },
         {
           "step": 163,
+          "elapsed_steps": 163,
           "state": {
             "position": [
               0,
@@ -11371,6 +11714,7 @@
         },
         {
           "step": 164,
+          "elapsed_steps": 164,
           "state": {
             "position": [
               0,
@@ -11406,6 +11750,7 @@
         },
         {
           "step": 165,
+          "elapsed_steps": 165,
           "state": {
             "position": [
               0,
@@ -11441,6 +11786,7 @@
         },
         {
           "step": 166,
+          "elapsed_steps": 166,
           "state": {
             "position": [
               0,
@@ -11476,6 +11822,7 @@
         },
         {
           "step": 167,
+          "elapsed_steps": 167,
           "state": {
             "position": [
               0,
@@ -11511,6 +11858,7 @@
         },
         {
           "step": 168,
+          "elapsed_steps": 168,
           "state": {
             "position": [
               0,
@@ -11546,6 +11894,7 @@
         },
         {
           "step": 169,
+          "elapsed_steps": 169,
           "state": {
             "position": [
               0,
@@ -11581,6 +11930,7 @@
         },
         {
           "step": 170,
+          "elapsed_steps": 170,
           "state": {
             "position": [
               0,
@@ -11616,6 +11966,7 @@
         },
         {
           "step": 171,
+          "elapsed_steps": 171,
           "state": {
             "position": [
               0,
@@ -11651,6 +12002,7 @@
         },
         {
           "step": 172,
+          "elapsed_steps": 172,
           "state": {
             "position": [
               0,
@@ -11686,6 +12038,7 @@
         },
         {
           "step": 173,
+          "elapsed_steps": 173,
           "state": {
             "position": [
               0,
@@ -11721,6 +12074,7 @@
         },
         {
           "step": 174,
+          "elapsed_steps": 174,
           "state": {
             "position": [
               0,
@@ -11756,6 +12110,7 @@
         },
         {
           "step": 175,
+          "elapsed_steps": 175,
           "state": {
             "position": [
               0,
@@ -11785,6 +12140,7 @@
         },
         {
           "step": 176,
+          "elapsed_steps": 176,
           "state": {
             "position": [
               0,
@@ -11814,6 +12170,7 @@
         },
         {
           "step": 177,
+          "elapsed_steps": 177,
           "state": {
             "position": [
               0,
@@ -11843,6 +12200,7 @@
         },
         {
           "step": 178,
+          "elapsed_steps": 178,
           "state": {
             "position": [
               0,
@@ -11872,6 +12230,7 @@
         },
         {
           "step": 179,
+          "elapsed_steps": 179,
           "state": {
             "position": [
               0,
@@ -11901,6 +12260,7 @@
         },
         {
           "step": 180,
+          "elapsed_steps": 180,
           "state": {
             "position": [
               0,
@@ -11936,6 +12296,7 @@
       "trace": [
         {
           "step": 1,
+          "elapsed_steps": 1,
           "state": {
             "position": [
               6,
@@ -11966,6 +12327,7 @@
         },
         {
           "step": 2,
+          "elapsed_steps": 2,
           "state": {
             "position": [
               6,
@@ -11996,6 +12358,7 @@
         },
         {
           "step": 3,
+          "elapsed_steps": 3,
           "state": {
             "position": [
               6,
@@ -12026,6 +12389,7 @@
         },
         {
           "step": 4,
+          "elapsed_steps": 4,
           "state": {
             "position": [
               6,
@@ -12056,6 +12420,7 @@
         },
         {
           "step": 5,
+          "elapsed_steps": 5,
           "state": {
             "position": [
               6,
@@ -12086,6 +12451,7 @@
         },
         {
           "step": 6,
+          "elapsed_steps": 6,
           "state": {
             "position": [
               7,
@@ -12116,6 +12482,7 @@
         },
         {
           "step": 7,
+          "elapsed_steps": 7,
           "state": {
             "position": [
               7,
@@ -12146,6 +12513,7 @@
         },
         {
           "step": 8,
+          "elapsed_steps": 8,
           "state": {
             "position": [
               6,
@@ -12176,6 +12544,7 @@
         },
         {
           "step": 9,
+          "elapsed_steps": 9,
           "state": {
             "position": [
               7,
@@ -12206,6 +12575,7 @@
         },
         {
           "step": 10,
+          "elapsed_steps": 10,
           "state": {
             "position": [
               7,
@@ -12236,6 +12606,7 @@
         },
         {
           "step": 11,
+          "elapsed_steps": 11,
           "state": {
             "position": [
               7,
@@ -12266,6 +12637,7 @@
         },
         {
           "step": 12,
+          "elapsed_steps": 12,
           "state": {
             "position": [
               7,
@@ -12296,6 +12668,7 @@
         },
         {
           "step": 13,
+          "elapsed_steps": 13,
           "state": {
             "position": [
               7,
@@ -12326,6 +12699,7 @@
         },
         {
           "step": 14,
+          "elapsed_steps": 14,
           "state": {
             "position": [
               6,
@@ -12356,6 +12730,7 @@
         },
         {
           "step": 15,
+          "elapsed_steps": 15,
           "state": {
             "position": [
               5,
@@ -12386,6 +12761,7 @@
         },
         {
           "step": 16,
+          "elapsed_steps": 16,
           "state": {
             "position": [
               5,
@@ -12416,6 +12792,7 @@
         },
         {
           "step": 17,
+          "elapsed_steps": 17,
           "state": {
             "position": [
               4,
@@ -12446,6 +12823,7 @@
         },
         {
           "step": 18,
+          "elapsed_steps": 18,
           "state": {
             "position": [
               4,
@@ -12476,6 +12854,7 @@
         },
         {
           "step": 19,
+          "elapsed_steps": 19,
           "state": {
             "position": [
               4,
@@ -12506,6 +12885,7 @@
         },
         {
           "step": 20,
+          "elapsed_steps": 20,
           "state": {
             "position": [
               3,
@@ -12536,6 +12916,7 @@
         },
         {
           "step": 21,
+          "elapsed_steps": 21,
           "state": {
             "position": [
               3,
@@ -12568,6 +12949,7 @@
         },
         {
           "step": 22,
+          "elapsed_steps": 22,
           "state": {
             "position": [
               3,
@@ -12600,6 +12982,7 @@
         },
         {
           "step": 23,
+          "elapsed_steps": 23,
           "state": {
             "position": [
               3,
@@ -12632,6 +13015,7 @@
         },
         {
           "step": 24,
+          "elapsed_steps": 24,
           "state": {
             "position": [
               2,
@@ -12664,6 +13048,7 @@
         },
         {
           "step": 25,
+          "elapsed_steps": 25,
           "state": {
             "position": [
               2,
@@ -12696,6 +13081,7 @@
         },
         {
           "step": 26,
+          "elapsed_steps": 26,
           "state": {
             "position": [
               2,
@@ -12728,6 +13114,7 @@
         },
         {
           "step": 27,
+          "elapsed_steps": 27,
           "state": {
             "position": [
               2,
@@ -12760,6 +13147,7 @@
         },
         {
           "step": 28,
+          "elapsed_steps": 28,
           "state": {
             "position": [
               3,
@@ -12792,6 +13180,7 @@
         },
         {
           "step": 29,
+          "elapsed_steps": 29,
           "state": {
             "position": [
               3,
@@ -12824,6 +13213,7 @@
         },
         {
           "step": 30,
+          "elapsed_steps": 30,
           "state": {
             "position": [
               2,
@@ -12856,6 +13246,7 @@
         },
         {
           "step": 31,
+          "elapsed_steps": 31,
           "state": {
             "position": [
               1,
@@ -12888,6 +13279,7 @@
         },
         {
           "step": 32,
+          "elapsed_steps": 32,
           "state": {
             "position": [
               1,
@@ -12920,6 +13312,7 @@
         },
         {
           "step": 33,
+          "elapsed_steps": 33,
           "state": {
             "position": [
               1,
@@ -12952,6 +13345,7 @@
         },
         {
           "step": 34,
+          "elapsed_steps": 34,
           "state": {
             "position": [
               0,
@@ -12984,6 +13378,7 @@
         },
         {
           "step": 35,
+          "elapsed_steps": 35,
           "state": {
             "position": [
               0,
@@ -13016,6 +13411,7 @@
         },
         {
           "step": 36,
+          "elapsed_steps": 36,
           "state": {
             "position": [
               0,
@@ -13048,6 +13444,7 @@
         },
         {
           "step": 37,
+          "elapsed_steps": 37,
           "state": {
             "position": [
               0,
@@ -13080,6 +13477,7 @@
         },
         {
           "step": 38,
+          "elapsed_steps": 38,
           "state": {
             "position": [
               0,
@@ -13112,6 +13510,7 @@
         },
         {
           "step": 39,
+          "elapsed_steps": 39,
           "state": {
             "position": [
               0,
@@ -13144,6 +13543,7 @@
         },
         {
           "step": 40,
+          "elapsed_steps": 40,
           "state": {
             "position": [
               0,
@@ -13176,6 +13576,7 @@
         },
         {
           "step": 41,
+          "elapsed_steps": 41,
           "state": {
             "position": [
               1,
@@ -13208,6 +13609,7 @@
         },
         {
           "step": 42,
+          "elapsed_steps": 42,
           "state": {
             "position": [
               0,
@@ -13240,6 +13642,7 @@
         },
         {
           "step": 43,
+          "elapsed_steps": 43,
           "state": {
             "position": [
               0,
@@ -13272,6 +13675,7 @@
         },
         {
           "step": 44,
+          "elapsed_steps": 44,
           "state": {
             "position": [
               0,
@@ -13304,6 +13708,7 @@
         },
         {
           "step": 45,
+          "elapsed_steps": 45,
           "state": {
             "position": [
               0,
@@ -13336,6 +13741,7 @@
         },
         {
           "step": 46,
+          "elapsed_steps": 46,
           "state": {
             "position": [
               0,
@@ -13368,6 +13774,7 @@
         },
         {
           "step": 47,
+          "elapsed_steps": 47,
           "state": {
             "position": [
               0,
@@ -13400,6 +13807,7 @@
         },
         {
           "step": 48,
+          "elapsed_steps": 48,
           "state": {
             "position": [
               0,
@@ -13432,6 +13840,7 @@
         },
         {
           "step": 49,
+          "elapsed_steps": 49,
           "state": {
             "position": [
               0,
@@ -13464,6 +13873,7 @@
         },
         {
           "step": 50,
+          "elapsed_steps": 50,
           "state": {
             "position": [
               0,
@@ -13496,6 +13906,7 @@
         },
         {
           "step": 51,
+          "elapsed_steps": 51,
           "state": {
             "position": [
               0,
@@ -13528,6 +13939,7 @@
         },
         {
           "step": 52,
+          "elapsed_steps": 52,
           "state": {
             "position": [
               0,
@@ -13560,6 +13972,7 @@
         },
         {
           "step": 53,
+          "elapsed_steps": 53,
           "state": {
             "position": [
               1,
@@ -13592,6 +14005,7 @@
         },
         {
           "step": 54,
+          "elapsed_steps": 54,
           "state": {
             "position": [
               1,
@@ -13624,6 +14038,7 @@
         },
         {
           "step": 55,
+          "elapsed_steps": 55,
           "state": {
             "position": [
               2,
@@ -13656,6 +14071,7 @@
         },
         {
           "step": 56,
+          "elapsed_steps": 56,
           "state": {
             "position": [
               3,
@@ -13688,6 +14104,7 @@
         },
         {
           "step": 57,
+          "elapsed_steps": 57,
           "state": {
             "position": [
               3,
@@ -13720,6 +14137,7 @@
         },
         {
           "step": 58,
+          "elapsed_steps": 58,
           "state": {
             "position": [
               2,
@@ -13752,6 +14170,7 @@
         },
         {
           "step": 59,
+          "elapsed_steps": 59,
           "state": {
             "position": [
               3,
@@ -13784,6 +14203,7 @@
         },
         {
           "step": 60,
+          "elapsed_steps": 60,
           "state": {
             "position": [
               3,
@@ -13816,6 +14236,7 @@
         },
         {
           "step": 61,
+          "elapsed_steps": 61,
           "state": {
             "position": [
               3,
@@ -13848,6 +14269,7 @@
         },
         {
           "step": 62,
+          "elapsed_steps": 62,
           "state": {
             "position": [
               3,
@@ -13880,6 +14302,7 @@
         },
         {
           "step": 63,
+          "elapsed_steps": 63,
           "state": {
             "position": [
               3,
@@ -13912,6 +14335,7 @@
         },
         {
           "step": 64,
+          "elapsed_steps": 64,
           "state": {
             "position": [
               2,
@@ -13944,6 +14368,7 @@
         },
         {
           "step": 65,
+          "elapsed_steps": 65,
           "state": {
             "position": [
               3,
@@ -13976,6 +14401,7 @@
         },
         {
           "step": 66,
+          "elapsed_steps": 66,
           "state": {
             "position": [
               2,
@@ -14008,6 +14434,7 @@
         },
         {
           "step": 67,
+          "elapsed_steps": 67,
           "state": {
             "position": [
               3,
@@ -14040,6 +14467,7 @@
         },
         {
           "step": 68,
+          "elapsed_steps": 68,
           "state": {
             "position": [
               2,
@@ -14072,6 +14500,7 @@
         },
         {
           "step": 69,
+          "elapsed_steps": 69,
           "state": {
             "position": [
               3,
@@ -14104,6 +14533,7 @@
         },
         {
           "step": 70,
+          "elapsed_steps": 70,
           "state": {
             "position": [
               3,
@@ -14136,6 +14566,7 @@
         },
         {
           "step": 71,
+          "elapsed_steps": 71,
           "state": {
             "position": [
               3,
@@ -14168,6 +14599,7 @@
         },
         {
           "step": 72,
+          "elapsed_steps": 72,
           "state": {
             "position": [
               4,
@@ -14200,6 +14632,7 @@
         },
         {
           "step": 73,
+          "elapsed_steps": 73,
           "state": {
             "position": [
               5,
@@ -14232,6 +14665,7 @@
         },
         {
           "step": 74,
+          "elapsed_steps": 74,
           "state": {
             "position": [
               5,
@@ -14264,6 +14698,7 @@
         },
         {
           "step": 75,
+          "elapsed_steps": 75,
           "state": {
             "position": [
               6,
@@ -14296,6 +14731,7 @@
         },
         {
           "step": 76,
+          "elapsed_steps": 76,
           "state": {
             "position": [
               7,
@@ -14328,6 +14764,7 @@
         },
         {
           "step": 77,
+          "elapsed_steps": 77,
           "state": {
             "position": [
               8,
@@ -14360,6 +14797,7 @@
         },
         {
           "step": 78,
+          "elapsed_steps": 78,
           "state": {
             "position": [
               8,
@@ -14392,6 +14830,7 @@
         },
         {
           "step": 79,
+          "elapsed_steps": 79,
           "state": {
             "position": [
               9,
@@ -14424,6 +14863,7 @@
         },
         {
           "step": 80,
+          "elapsed_steps": 80,
           "state": {
             "position": [
               10,
@@ -14456,6 +14896,7 @@
         },
         {
           "step": 81,
+          "elapsed_steps": 81,
           "state": {
             "position": [
               10,
@@ -14488,6 +14929,7 @@
         },
         {
           "step": 82,
+          "elapsed_steps": 82,
           "state": {
             "position": [
               11,
@@ -14520,6 +14962,7 @@
         },
         {
           "step": 83,
+          "elapsed_steps": 83,
           "state": {
             "position": [
               12,
@@ -14552,6 +14995,7 @@
         },
         {
           "step": 84,
+          "elapsed_steps": 84,
           "state": {
             "position": [
               11,
@@ -14584,6 +15028,7 @@
         },
         {
           "step": 85,
+          "elapsed_steps": 85,
           "state": {
             "position": [
               11,
@@ -14616,6 +15061,7 @@
         },
         {
           "step": 86,
+          "elapsed_steps": 86,
           "state": {
             "position": [
               11,
@@ -14649,6 +15095,7 @@
         },
         {
           "step": 87,
+          "elapsed_steps": 87,
           "state": {
             "position": [
               12,
@@ -14682,6 +15129,7 @@
         },
         {
           "step": 88,
+          "elapsed_steps": 88,
           "state": {
             "position": [
               13,
@@ -14715,6 +15163,7 @@
         },
         {
           "step": 89,
+          "elapsed_steps": 89,
           "state": {
             "position": [
               12,
@@ -14748,6 +15197,7 @@
         },
         {
           "step": 90,
+          "elapsed_steps": 90,
           "state": {
             "position": [
               12,
@@ -14781,6 +15231,7 @@
         },
         {
           "step": 91,
+          "elapsed_steps": 91,
           "state": {
             "position": [
               12,
@@ -14814,6 +15265,7 @@
         },
         {
           "step": 92,
+          "elapsed_steps": 92,
           "state": {
             "position": [
               11,
@@ -14847,6 +15299,7 @@
         },
         {
           "step": 93,
+          "elapsed_steps": 93,
           "state": {
             "position": [
               11,
@@ -14880,6 +15333,7 @@
         },
         {
           "step": 94,
+          "elapsed_steps": 94,
           "state": {
             "position": [
               10,
@@ -14913,6 +15367,7 @@
         },
         {
           "step": 95,
+          "elapsed_steps": 95,
           "state": {
             "position": [
               11,
@@ -14946,6 +15401,7 @@
         },
         {
           "step": 96,
+          "elapsed_steps": 96,
           "state": {
             "position": [
               11,
@@ -14979,6 +15435,7 @@
         },
         {
           "step": 97,
+          "elapsed_steps": 97,
           "state": {
             "position": [
               11,
@@ -15012,6 +15469,7 @@
         },
         {
           "step": 98,
+          "elapsed_steps": 98,
           "state": {
             "position": [
               12,
@@ -15045,6 +15503,7 @@
         },
         {
           "step": 99,
+          "elapsed_steps": 99,
           "state": {
             "position": [
               11,
@@ -15078,6 +15537,7 @@
         },
         {
           "step": 100,
+          "elapsed_steps": 100,
           "state": {
             "position": [
               10,
@@ -15111,6 +15571,7 @@
         },
         {
           "step": 101,
+          "elapsed_steps": 101,
           "state": {
             "position": [
               9,
@@ -15144,6 +15605,7 @@
         },
         {
           "step": 102,
+          "elapsed_steps": 102,
           "state": {
             "position": [
               9,
@@ -15177,6 +15639,7 @@
         },
         {
           "step": 103,
+          "elapsed_steps": 103,
           "state": {
             "position": [
               9,
@@ -15210,6 +15673,7 @@
         },
         {
           "step": 104,
+          "elapsed_steps": 104,
           "state": {
             "position": [
               10,
@@ -15243,6 +15707,7 @@
         },
         {
           "step": 105,
+          "elapsed_steps": 105,
           "state": {
             "position": [
               9,
@@ -15276,6 +15741,7 @@
         },
         {
           "step": 106,
+          "elapsed_steps": 106,
           "state": {
             "position": [
               10,
@@ -15309,6 +15775,7 @@
         },
         {
           "step": 107,
+          "elapsed_steps": 107,
           "state": {
             "position": [
               10,
@@ -15342,6 +15809,7 @@
         },
         {
           "step": 108,
+          "elapsed_steps": 108,
           "state": {
             "position": [
               11,
@@ -15375,6 +15843,7 @@
         },
         {
           "step": 109,
+          "elapsed_steps": 109,
           "state": {
             "position": [
               11,
@@ -15408,6 +15877,7 @@
         },
         {
           "step": 110,
+          "elapsed_steps": 110,
           "state": {
             "position": [
               10,
@@ -15441,6 +15911,7 @@
         },
         {
           "step": 111,
+          "elapsed_steps": 111,
           "state": {
             "position": [
               10,
@@ -15474,6 +15945,7 @@
         },
         {
           "step": 112,
+          "elapsed_steps": 112,
           "state": {
             "position": [
               10,
@@ -15501,6 +15973,7 @@
         },
         {
           "step": 113,
+          "elapsed_steps": 113,
           "state": {
             "position": [
               10,
@@ -15534,6 +16007,7 @@
         },
         {
           "step": 114,
+          "elapsed_steps": 114,
           "state": {
             "position": [
               10,
@@ -15561,6 +16035,7 @@
         },
         {
           "step": 115,
+          "elapsed_steps": 115,
           "state": {
             "position": [
               10,
@@ -15594,6 +16069,7 @@
         },
         {
           "step": 116,
+          "elapsed_steps": 116,
           "state": {
             "position": [
               10,
@@ -15627,6 +16103,7 @@
         },
         {
           "step": 117,
+          "elapsed_steps": 117,
           "state": {
             "position": [
               10,
@@ -15660,6 +16137,7 @@
         },
         {
           "step": 118,
+          "elapsed_steps": 118,
           "state": {
             "position": [
               9,
@@ -15694,6 +16172,7 @@
         },
         {
           "step": 119,
+          "elapsed_steps": 119,
           "state": {
             "position": [
               9,
@@ -15728,6 +16207,7 @@
         },
         {
           "step": 120,
+          "elapsed_steps": 120,
           "state": {
             "position": [
               9,
@@ -15762,6 +16242,7 @@
         },
         {
           "step": 121,
+          "elapsed_steps": 121,
           "state": {
             "position": [
               9,
@@ -15796,6 +16277,7 @@
         },
         {
           "step": 122,
+          "elapsed_steps": 122,
           "state": {
             "position": [
               9,
@@ -15830,6 +16312,7 @@
         },
         {
           "step": 123,
+          "elapsed_steps": 123,
           "state": {
             "position": [
               9,
@@ -15864,6 +16347,7 @@
         },
         {
           "step": 124,
+          "elapsed_steps": 124,
           "state": {
             "position": [
               9,
@@ -15898,6 +16382,7 @@
         },
         {
           "step": 125,
+          "elapsed_steps": 125,
           "state": {
             "position": [
               8,
@@ -15932,6 +16417,7 @@
         },
         {
           "step": 126,
+          "elapsed_steps": 126,
           "state": {
             "position": [
               8,
@@ -15966,6 +16452,7 @@
         },
         {
           "step": 127,
+          "elapsed_steps": 127,
           "state": {
             "position": [
               8,
@@ -16000,6 +16487,7 @@
         },
         {
           "step": 128,
+          "elapsed_steps": 128,
           "state": {
             "position": [
               7,
@@ -16034,6 +16522,7 @@
         },
         {
           "step": 129,
+          "elapsed_steps": 129,
           "state": {
             "position": [
               7,
@@ -16068,6 +16557,7 @@
         },
         {
           "step": 130,
+          "elapsed_steps": 130,
           "state": {
             "position": [
               7,
@@ -16102,6 +16592,7 @@
         },
         {
           "step": 131,
+          "elapsed_steps": 131,
           "state": {
             "position": [
               7,
@@ -16136,6 +16627,7 @@
         },
         {
           "step": 132,
+          "elapsed_steps": 132,
           "state": {
             "position": [
               7,
@@ -16164,6 +16656,7 @@
         },
         {
           "step": 133,
+          "elapsed_steps": 133,
           "state": {
             "position": [
               7,
@@ -16198,6 +16691,7 @@
         },
         {
           "step": 134,
+          "elapsed_steps": 134,
           "state": {
             "position": [
               7,
@@ -16232,6 +16726,7 @@
         },
         {
           "step": 135,
+          "elapsed_steps": 135,
           "state": {
             "position": [
               7,
@@ -16266,6 +16761,7 @@
         },
         {
           "step": 136,
+          "elapsed_steps": 136,
           "state": {
             "position": [
               7,
@@ -16300,6 +16796,7 @@
         },
         {
           "step": 137,
+          "elapsed_steps": 137,
           "state": {
             "position": [
               7,
@@ -16334,6 +16831,7 @@
         },
         {
           "step": 138,
+          "elapsed_steps": 138,
           "state": {
             "position": [
               7,
@@ -16368,6 +16866,7 @@
         },
         {
           "step": 139,
+          "elapsed_steps": 139,
           "state": {
             "position": [
               7,
@@ -16402,6 +16901,7 @@
         },
         {
           "step": 140,
+          "elapsed_steps": 140,
           "state": {
             "position": [
               6,
@@ -16436,6 +16936,7 @@
         },
         {
           "step": 141,
+          "elapsed_steps": 141,
           "state": {
             "position": [
               7,
@@ -16470,6 +16971,7 @@
         },
         {
           "step": 142,
+          "elapsed_steps": 142,
           "state": {
             "position": [
               6,
@@ -16504,6 +17006,7 @@
         },
         {
           "step": 143,
+          "elapsed_steps": 143,
           "state": {
             "position": [
               6,
@@ -16538,6 +17041,7 @@
         },
         {
           "step": 144,
+          "elapsed_steps": 144,
           "state": {
             "position": [
               5,
@@ -16572,6 +17076,7 @@
         },
         {
           "step": 145,
+          "elapsed_steps": 145,
           "state": {
             "position": [
               6,
@@ -16606,6 +17111,7 @@
         },
         {
           "step": 146,
+          "elapsed_steps": 146,
           "state": {
             "position": [
               6,
@@ -16640,6 +17146,7 @@
         },
         {
           "step": 147,
+          "elapsed_steps": 147,
           "state": {
             "position": [
               6,
@@ -16674,6 +17181,7 @@
         },
         {
           "step": 148,
+          "elapsed_steps": 148,
           "state": {
             "position": [
               6,
@@ -16702,6 +17210,7 @@
         },
         {
           "step": 149,
+          "elapsed_steps": 149,
           "state": {
             "position": [
               6,
@@ -16736,6 +17245,7 @@
         },
         {
           "step": 150,
+          "elapsed_steps": 150,
           "state": {
             "position": [
               6,
@@ -16770,6 +17280,7 @@
         },
         {
           "step": 151,
+          "elapsed_steps": 151,
           "state": {
             "position": [
               7,
@@ -16804,6 +17315,7 @@
         },
         {
           "step": 152,
+          "elapsed_steps": 152,
           "state": {
             "position": [
               6,
@@ -16838,6 +17350,7 @@
         },
         {
           "step": 153,
+          "elapsed_steps": 153,
           "state": {
             "position": [
               6,
@@ -16872,6 +17385,7 @@
         },
         {
           "step": 154,
+          "elapsed_steps": 154,
           "state": {
             "position": [
               6,
@@ -16906,6 +17420,7 @@
         },
         {
           "step": 155,
+          "elapsed_steps": 155,
           "state": {
             "position": [
               7,
@@ -16940,6 +17455,7 @@
         },
         {
           "step": 156,
+          "elapsed_steps": 156,
           "state": {
             "position": [
               7,
@@ -16974,6 +17490,7 @@
         },
         {
           "step": 157,
+          "elapsed_steps": 157,
           "state": {
             "position": [
               6,
@@ -17008,6 +17525,7 @@
         },
         {
           "step": 158,
+          "elapsed_steps": 158,
           "state": {
             "position": [
               7,
@@ -17042,6 +17560,7 @@
         },
         {
           "step": 159,
+          "elapsed_steps": 159,
           "state": {
             "position": [
               6,
@@ -17076,6 +17595,7 @@
         },
         {
           "step": 160,
+          "elapsed_steps": 160,
           "state": {
             "position": [
               6,
@@ -17110,6 +17630,7 @@
         },
         {
           "step": 161,
+          "elapsed_steps": 161,
           "state": {
             "position": [
               6,
@@ -17138,6 +17659,7 @@
         },
         {
           "step": 162,
+          "elapsed_steps": 162,
           "state": {
             "position": [
               6,
@@ -17166,6 +17688,7 @@
         },
         {
           "step": 163,
+          "elapsed_steps": 163,
           "state": {
             "position": [
               6,
@@ -17200,6 +17723,7 @@
         },
         {
           "step": 164,
+          "elapsed_steps": 164,
           "state": {
             "position": [
               6,
@@ -17228,6 +17752,7 @@
         },
         {
           "step": 165,
+          "elapsed_steps": 165,
           "state": {
             "position": [
               6,
@@ -17262,6 +17787,7 @@
         },
         {
           "step": 166,
+          "elapsed_steps": 166,
           "state": {
             "position": [
               6,
@@ -17296,6 +17822,7 @@
         },
         {
           "step": 167,
+          "elapsed_steps": 167,
           "state": {
             "position": [
               6,
@@ -17330,6 +17857,7 @@
         },
         {
           "step": 168,
+          "elapsed_steps": 168,
           "state": {
             "position": [
               6,
@@ -17364,6 +17892,7 @@
         },
         {
           "step": 169,
+          "elapsed_steps": 169,
           "state": {
             "position": [
               6,
@@ -17398,6 +17927,7 @@
         },
         {
           "step": 170,
+          "elapsed_steps": 170,
           "state": {
             "position": [
               6,
@@ -17432,6 +17962,7 @@
         },
         {
           "step": 171,
+          "elapsed_steps": 171,
           "state": {
             "position": [
               7,
@@ -17466,6 +17997,7 @@
         },
         {
           "step": 172,
+          "elapsed_steps": 172,
           "state": {
             "position": [
               7,
@@ -17500,6 +18032,7 @@
         },
         {
           "step": 173,
+          "elapsed_steps": 173,
           "state": {
             "position": [
               7,
@@ -17528,6 +18061,7 @@
         },
         {
           "step": 174,
+          "elapsed_steps": 174,
           "state": {
             "position": [
               7,
@@ -17556,6 +18090,7 @@
         },
         {
           "step": 175,
+          "elapsed_steps": 175,
           "state": {
             "position": [
               7,
@@ -17590,6 +18125,7 @@
         },
         {
           "step": 176,
+          "elapsed_steps": 176,
           "state": {
             "position": [
               7,
@@ -17624,6 +18160,7 @@
         },
         {
           "step": 177,
+          "elapsed_steps": 177,
           "state": {
             "position": [
               6,
@@ -17658,6 +18195,7 @@
         },
         {
           "step": 178,
+          "elapsed_steps": 178,
           "state": {
             "position": [
               5,
@@ -17692,6 +18230,7 @@
         },
         {
           "step": 179,
+          "elapsed_steps": 179,
           "state": {
             "position": [
               4,
@@ -17726,6 +18265,7 @@
         },
         {
           "step": 180,
+          "elapsed_steps": 180,
           "state": {
             "position": [
               3,
@@ -17766,6 +18306,7 @@
       "trace": [
         {
           "step": 1,
+          "elapsed_steps": 1,
           "state": {
             "position": [
               21,
@@ -17796,6 +18337,7 @@
         },
         {
           "step": 2,
+          "elapsed_steps": 2,
           "state": {
             "position": [
               20,
@@ -17826,6 +18368,7 @@
         },
         {
           "step": 3,
+          "elapsed_steps": 3,
           "state": {
             "position": [
               19,
@@ -17856,6 +18399,7 @@
         },
         {
           "step": 4,
+          "elapsed_steps": 4,
           "state": {
             "position": [
               19,
@@ -17886,6 +18430,7 @@
         },
         {
           "step": 5,
+          "elapsed_steps": 5,
           "state": {
             "position": [
               18,
@@ -17916,6 +18461,7 @@
         },
         {
           "step": 6,
+          "elapsed_steps": 6,
           "state": {
             "position": [
               17,
@@ -17946,6 +18492,7 @@
         },
         {
           "step": 7,
+          "elapsed_steps": 7,
           "state": {
             "position": [
               16,
@@ -17976,6 +18523,7 @@
         },
         {
           "step": 8,
+          "elapsed_steps": 8,
           "state": {
             "position": [
               15,
@@ -18006,6 +18554,7 @@
         },
         {
           "step": 9,
+          "elapsed_steps": 9,
           "state": {
             "position": [
               14,
@@ -18036,6 +18585,7 @@
         },
         {
           "step": 10,
+          "elapsed_steps": 10,
           "state": {
             "position": [
               13,
@@ -18066,6 +18616,7 @@
         },
         {
           "step": 11,
+          "elapsed_steps": 11,
           "state": {
             "position": [
               13,
@@ -18096,6 +18647,7 @@
         },
         {
           "step": 12,
+          "elapsed_steps": 12,
           "state": {
             "position": [
               13,
@@ -18126,6 +18678,7 @@
         },
         {
           "step": 13,
+          "elapsed_steps": 13,
           "state": {
             "position": [
               13,
@@ -18156,6 +18709,7 @@
         },
         {
           "step": 14,
+          "elapsed_steps": 14,
           "state": {
             "position": [
               12,
@@ -18186,6 +18740,7 @@
         },
         {
           "step": 15,
+          "elapsed_steps": 15,
           "state": {
             "position": [
               11,
@@ -18216,6 +18771,7 @@
         },
         {
           "step": 16,
+          "elapsed_steps": 16,
           "state": {
             "position": [
               12,
@@ -18246,6 +18802,7 @@
         },
         {
           "step": 17,
+          "elapsed_steps": 17,
           "state": {
             "position": [
               12,
@@ -18276,6 +18833,7 @@
         },
         {
           "step": 18,
+          "elapsed_steps": 18,
           "state": {
             "position": [
               12,
@@ -18306,6 +18864,7 @@
         },
         {
           "step": 19,
+          "elapsed_steps": 19,
           "state": {
             "position": [
               12,
@@ -18336,6 +18895,7 @@
         },
         {
           "step": 20,
+          "elapsed_steps": 20,
           "state": {
             "position": [
               12,
@@ -18366,6 +18926,7 @@
         },
         {
           "step": 21,
+          "elapsed_steps": 21,
           "state": {
             "position": [
               11,
@@ -18396,6 +18957,7 @@
         },
         {
           "step": 22,
+          "elapsed_steps": 22,
           "state": {
             "position": [
               10,
@@ -18426,6 +18988,7 @@
         },
         {
           "step": 23,
+          "elapsed_steps": 23,
           "state": {
             "position": [
               9,
@@ -18456,6 +19019,7 @@
         },
         {
           "step": 24,
+          "elapsed_steps": 24,
           "state": {
             "position": [
               9,
@@ -18486,6 +19050,7 @@
         },
         {
           "step": 25,
+          "elapsed_steps": 25,
           "state": {
             "position": [
               9,
@@ -18516,6 +19081,7 @@
         },
         {
           "step": 26,
+          "elapsed_steps": 26,
           "state": {
             "position": [
               9,
@@ -18548,6 +19114,7 @@
         },
         {
           "step": 27,
+          "elapsed_steps": 27,
           "state": {
             "position": [
               10,
@@ -18580,6 +19147,7 @@
         },
         {
           "step": 28,
+          "elapsed_steps": 28,
           "state": {
             "position": [
               10,
@@ -18612,6 +19180,7 @@
         },
         {
           "step": 29,
+          "elapsed_steps": 29,
           "state": {
             "position": [
               10,
@@ -18644,6 +19213,7 @@
         },
         {
           "step": 30,
+          "elapsed_steps": 30,
           "state": {
             "position": [
               10,
@@ -18676,6 +19246,7 @@
         },
         {
           "step": 31,
+          "elapsed_steps": 31,
           "state": {
             "position": [
               10,
@@ -18708,6 +19279,7 @@
         },
         {
           "step": 32,
+          "elapsed_steps": 32,
           "state": {
             "position": [
               11,
@@ -18741,6 +19313,7 @@
         },
         {
           "step": 33,
+          "elapsed_steps": 33,
           "state": {
             "position": [
               10,
@@ -18774,6 +19347,7 @@
         },
         {
           "step": 34,
+          "elapsed_steps": 34,
           "state": {
             "position": [
               9,
@@ -18807,6 +19381,7 @@
         },
         {
           "step": 35,
+          "elapsed_steps": 35,
           "state": {
             "position": [
               9,
@@ -18840,6 +19415,7 @@
         },
         {
           "step": 36,
+          "elapsed_steps": 36,
           "state": {
             "position": [
               10,
@@ -18873,6 +19449,7 @@
         },
         {
           "step": 37,
+          "elapsed_steps": 37,
           "state": {
             "position": [
               11,
@@ -18906,6 +19483,7 @@
         },
         {
           "step": 38,
+          "elapsed_steps": 38,
           "state": {
             "position": [
               11,
@@ -18939,6 +19517,7 @@
         },
         {
           "step": 39,
+          "elapsed_steps": 39,
           "state": {
             "position": [
               10,
@@ -18972,6 +19551,7 @@
         },
         {
           "step": 40,
+          "elapsed_steps": 40,
           "state": {
             "position": [
               9,
@@ -19005,6 +19585,7 @@
         },
         {
           "step": 41,
+          "elapsed_steps": 41,
           "state": {
             "position": [
               8,
@@ -19038,6 +19619,7 @@
         },
         {
           "step": 42,
+          "elapsed_steps": 42,
           "state": {
             "position": [
               7,
@@ -19071,6 +19653,7 @@
         },
         {
           "step": 43,
+          "elapsed_steps": 43,
           "state": {
             "position": [
               6,
@@ -19104,6 +19687,7 @@
         },
         {
           "step": 44,
+          "elapsed_steps": 44,
           "state": {
             "position": [
               5,
@@ -19137,6 +19721,7 @@
         },
         {
           "step": 45,
+          "elapsed_steps": 45,
           "state": {
             "position": [
               4,
@@ -19170,6 +19755,7 @@
         },
         {
           "step": 46,
+          "elapsed_steps": 46,
           "state": {
             "position": [
               3,
@@ -19203,6 +19789,7 @@
         },
         {
           "step": 47,
+          "elapsed_steps": 47,
           "state": {
             "position": [
               3,
@@ -19236,6 +19823,7 @@
         },
         {
           "step": 48,
+          "elapsed_steps": 48,
           "state": {
             "position": [
               3,
@@ -19269,6 +19857,7 @@
         },
         {
           "step": 49,
+          "elapsed_steps": 49,
           "state": {
             "position": [
               2,
@@ -19302,6 +19891,7 @@
         },
         {
           "step": 50,
+          "elapsed_steps": 50,
           "state": {
             "position": [
               1,
@@ -19335,6 +19925,7 @@
         },
         {
           "step": 51,
+          "elapsed_steps": 51,
           "state": {
             "position": [
               1,
@@ -19368,6 +19959,7 @@
         },
         {
           "step": 52,
+          "elapsed_steps": 52,
           "state": {
             "position": [
               2,
@@ -19401,6 +19993,7 @@
         },
         {
           "step": 53,
+          "elapsed_steps": 53,
           "state": {
             "position": [
               2,
@@ -19434,6 +20027,7 @@
         },
         {
           "step": 54,
+          "elapsed_steps": 54,
           "state": {
             "position": [
               3,
@@ -19467,6 +20061,7 @@
         },
         {
           "step": 55,
+          "elapsed_steps": 55,
           "state": {
             "position": [
               3,
@@ -19501,6 +20096,7 @@
         },
         {
           "step": 56,
+          "elapsed_steps": 56,
           "state": {
             "position": [
               3,
@@ -19535,6 +20131,7 @@
         },
         {
           "step": 57,
+          "elapsed_steps": 57,
           "state": {
             "position": [
               2,
@@ -19569,6 +20166,7 @@
         },
         {
           "step": 58,
+          "elapsed_steps": 58,
           "state": {
             "position": [
               1,
@@ -19603,6 +20201,7 @@
         },
         {
           "step": 59,
+          "elapsed_steps": 59,
           "state": {
             "position": [
               1,
@@ -19637,6 +20236,7 @@
         },
         {
           "step": 60,
+          "elapsed_steps": 60,
           "state": {
             "position": [
               1,
@@ -19671,6 +20271,7 @@
         },
         {
           "step": 61,
+          "elapsed_steps": 61,
           "state": {
             "position": [
               1,
@@ -19705,6 +20306,7 @@
         },
         {
           "step": 62,
+          "elapsed_steps": 62,
           "state": {
             "position": [
               1,
@@ -19739,6 +20341,7 @@
         },
         {
           "step": 63,
+          "elapsed_steps": 63,
           "state": {
             "position": [
               0,
@@ -19773,6 +20376,7 @@
         },
         {
           "step": 64,
+          "elapsed_steps": 64,
           "state": {
             "position": [
               0,
@@ -19807,6 +20411,7 @@
         },
         {
           "step": 65,
+          "elapsed_steps": 65,
           "state": {
             "position": [
               0,
@@ -19841,6 +20446,7 @@
         },
         {
           "step": 66,
+          "elapsed_steps": 66,
           "state": {
             "position": [
               0,
@@ -19875,6 +20481,7 @@
         },
         {
           "step": 67,
+          "elapsed_steps": 67,
           "state": {
             "position": [
               0,
@@ -19909,6 +20516,7 @@
         },
         {
           "step": 68,
+          "elapsed_steps": 68,
           "state": {
             "position": [
               0,
@@ -19937,6 +20545,7 @@
         },
         {
           "step": 69,
+          "elapsed_steps": 69,
           "state": {
             "position": [
               0,
@@ -19971,6 +20580,7 @@
         },
         {
           "step": 70,
+          "elapsed_steps": 70,
           "state": {
             "position": [
               0,
@@ -19999,6 +20609,7 @@
         },
         {
           "step": 71,
+          "elapsed_steps": 71,
           "state": {
             "position": [
               0,
@@ -20033,6 +20644,7 @@
         },
         {
           "step": 72,
+          "elapsed_steps": 72,
           "state": {
             "position": [
               0,
@@ -20061,6 +20673,7 @@
         },
         {
           "step": 73,
+          "elapsed_steps": 73,
           "state": {
             "position": [
               1,
@@ -20096,6 +20709,7 @@
         },
         {
           "step": 74,
+          "elapsed_steps": 74,
           "state": {
             "position": [
               1,
@@ -20125,6 +20739,7 @@
         },
         {
           "step": 75,
+          "elapsed_steps": 75,
           "state": {
             "position": [
               2,
@@ -20160,6 +20775,7 @@
         },
         {
           "step": 76,
+          "elapsed_steps": 76,
           "state": {
             "position": [
               2,
@@ -20189,6 +20805,7 @@
         },
         {
           "step": 77,
+          "elapsed_steps": 77,
           "state": {
             "position": [
               2,
@@ -20224,6 +20841,7 @@
         },
         {
           "step": 78,
+          "elapsed_steps": 78,
           "state": {
             "position": [
               2,
@@ -20253,6 +20871,7 @@
         },
         {
           "step": 79,
+          "elapsed_steps": 79,
           "state": {
             "position": [
               2,
@@ -20288,6 +20907,7 @@
         },
         {
           "step": 80,
+          "elapsed_steps": 80,
           "state": {
             "position": [
               2,
@@ -20317,6 +20937,7 @@
         },
         {
           "step": 81,
+          "elapsed_steps": 81,
           "state": {
             "position": [
               1,
@@ -20352,6 +20973,7 @@
         },
         {
           "step": 82,
+          "elapsed_steps": 82,
           "state": {
             "position": [
               1,
@@ -20381,6 +21003,7 @@
         },
         {
           "step": 83,
+          "elapsed_steps": 83,
           "state": {
             "position": [
               1,
@@ -20416,6 +21039,7 @@
         },
         {
           "step": 84,
+          "elapsed_steps": 84,
           "state": {
             "position": [
               1,
@@ -20451,6 +21075,7 @@
         },
         {
           "step": 85,
+          "elapsed_steps": 85,
           "state": {
             "position": [
               1,
@@ -20493,6 +21118,7 @@
       "trace": [
         {
           "step": 1,
+          "elapsed_steps": 1,
           "state": {
             "position": [
               21,
@@ -20523,6 +21149,7 @@
         },
         {
           "step": 2,
+          "elapsed_steps": 2,
           "state": {
             "position": [
               20,
@@ -20553,6 +21180,7 @@
         },
         {
           "step": 3,
+          "elapsed_steps": 3,
           "state": {
             "position": [
               19,
@@ -20583,6 +21211,7 @@
         },
         {
           "step": 4,
+          "elapsed_steps": 4,
           "state": {
             "position": [
               20,
@@ -20613,6 +21242,7 @@
         },
         {
           "step": 5,
+          "elapsed_steps": 5,
           "state": {
             "position": [
               19,
@@ -20643,6 +21273,7 @@
         },
         {
           "step": 6,
+          "elapsed_steps": 6,
           "state": {
             "position": [
               19,
@@ -20673,6 +21304,7 @@
         },
         {
           "step": 7,
+          "elapsed_steps": 7,
           "state": {
             "position": [
               18,
@@ -20703,6 +21335,7 @@
         },
         {
           "step": 8,
+          "elapsed_steps": 8,
           "state": {
             "position": [
               19,
@@ -20733,6 +21366,7 @@
         },
         {
           "step": 9,
+          "elapsed_steps": 9,
           "state": {
             "position": [
               18,
@@ -20763,6 +21397,7 @@
         },
         {
           "step": 10,
+          "elapsed_steps": 10,
           "state": {
             "position": [
               17,
@@ -20793,6 +21428,7 @@
         },
         {
           "step": 11,
+          "elapsed_steps": 11,
           "state": {
             "position": [
               16,
@@ -20823,6 +21459,7 @@
         },
         {
           "step": 12,
+          "elapsed_steps": 12,
           "state": {
             "position": [
               15,
@@ -20853,6 +21490,7 @@
         },
         {
           "step": 13,
+          "elapsed_steps": 13,
           "state": {
             "position": [
               14,
@@ -20883,6 +21521,7 @@
         },
         {
           "step": 14,
+          "elapsed_steps": 14,
           "state": {
             "position": [
               13,
@@ -20913,6 +21552,7 @@
         },
         {
           "step": 15,
+          "elapsed_steps": 15,
           "state": {
             "position": [
               13,
@@ -20943,6 +21583,7 @@
         },
         {
           "step": 16,
+          "elapsed_steps": 16,
           "state": {
             "position": [
               13,
@@ -20973,6 +21614,7 @@
         },
         {
           "step": 17,
+          "elapsed_steps": 17,
           "state": {
             "position": [
               13,
@@ -21003,6 +21645,7 @@
         },
         {
           "step": 18,
+          "elapsed_steps": 18,
           "state": {
             "position": [
               12,
@@ -21033,6 +21676,7 @@
         },
         {
           "step": 19,
+          "elapsed_steps": 19,
           "state": {
             "position": [
               11,
@@ -21063,6 +21707,7 @@
         },
         {
           "step": 20,
+          "elapsed_steps": 20,
           "state": {
             "position": [
               12,
@@ -21093,6 +21738,7 @@
         },
         {
           "step": 21,
+          "elapsed_steps": 21,
           "state": {
             "position": [
               12,
@@ -21123,6 +21769,7 @@
         },
         {
           "step": 22,
+          "elapsed_steps": 22,
           "state": {
             "position": [
               12,
@@ -21153,6 +21800,7 @@
         },
         {
           "step": 23,
+          "elapsed_steps": 23,
           "state": {
             "position": [
               12,
@@ -21183,6 +21831,7 @@
         },
         {
           "step": 24,
+          "elapsed_steps": 24,
           "state": {
             "position": [
               12,
@@ -21213,6 +21862,7 @@
         },
         {
           "step": 25,
+          "elapsed_steps": 25,
           "state": {
             "position": [
               13,
@@ -21243,6 +21893,7 @@
         },
         {
           "step": 26,
+          "elapsed_steps": 26,
           "state": {
             "position": [
               12,
@@ -21273,6 +21924,7 @@
         },
         {
           "step": 27,
+          "elapsed_steps": 27,
           "state": {
             "position": [
               11,
@@ -21303,6 +21955,7 @@
         },
         {
           "step": 28,
+          "elapsed_steps": 28,
           "state": {
             "position": [
               10,
@@ -21333,6 +21986,7 @@
         },
         {
           "step": 29,
+          "elapsed_steps": 29,
           "state": {
             "position": [
               9,
@@ -21363,6 +22017,7 @@
         },
         {
           "step": 30,
+          "elapsed_steps": 30,
           "state": {
             "position": [
               9,
@@ -21393,6 +22048,7 @@
         },
         {
           "step": 31,
+          "elapsed_steps": 31,
           "state": {
             "position": [
               9,
@@ -21423,6 +22079,7 @@
         },
         {
           "step": 32,
+          "elapsed_steps": 32,
           "state": {
             "position": [
               9,
@@ -21455,6 +22112,7 @@
         },
         {
           "step": 33,
+          "elapsed_steps": 33,
           "state": {
             "position": [
               10,
@@ -21487,6 +22145,7 @@
         },
         {
           "step": 34,
+          "elapsed_steps": 34,
           "state": {
             "position": [
               10,
@@ -21519,6 +22178,7 @@
         },
         {
           "step": 35,
+          "elapsed_steps": 35,
           "state": {
             "position": [
               10,
@@ -21551,6 +22211,7 @@
         },
         {
           "step": 36,
+          "elapsed_steps": 36,
           "state": {
             "position": [
               10,
@@ -21583,6 +22244,7 @@
         },
         {
           "step": 37,
+          "elapsed_steps": 37,
           "state": {
             "position": [
               10,
@@ -21615,6 +22277,7 @@
         },
         {
           "step": 38,
+          "elapsed_steps": 38,
           "state": {
             "position": [
               11,
@@ -21648,6 +22311,7 @@
         },
         {
           "step": 39,
+          "elapsed_steps": 39,
           "state": {
             "position": [
               10,
@@ -21681,6 +22345,7 @@
         },
         {
           "step": 40,
+          "elapsed_steps": 40,
           "state": {
             "position": [
               11,
@@ -21714,6 +22379,7 @@
         },
         {
           "step": 41,
+          "elapsed_steps": 41,
           "state": {
             "position": [
               10,
@@ -21747,6 +22413,7 @@
         },
         {
           "step": 42,
+          "elapsed_steps": 42,
           "state": {
             "position": [
               9,
@@ -21780,6 +22447,7 @@
         },
         {
           "step": 43,
+          "elapsed_steps": 43,
           "state": {
             "position": [
               9,
@@ -21813,6 +22481,7 @@
         },
         {
           "step": 44,
+          "elapsed_steps": 44,
           "state": {
             "position": [
               9,
@@ -21846,6 +22515,7 @@
         },
         {
           "step": 45,
+          "elapsed_steps": 45,
           "state": {
             "position": [
               8,
@@ -21879,6 +22549,7 @@
         },
         {
           "step": 46,
+          "elapsed_steps": 46,
           "state": {
             "position": [
               8,
@@ -21912,6 +22583,7 @@
         },
         {
           "step": 47,
+          "elapsed_steps": 47,
           "state": {
             "position": [
               7,
@@ -21945,6 +22617,7 @@
         },
         {
           "step": 48,
+          "elapsed_steps": 48,
           "state": {
             "position": [
               6,
@@ -21978,6 +22651,7 @@
         },
         {
           "step": 49,
+          "elapsed_steps": 49,
           "state": {
             "position": [
               5,
@@ -22011,6 +22685,7 @@
         },
         {
           "step": 50,
+          "elapsed_steps": 50,
           "state": {
             "position": [
               4,
@@ -22044,6 +22719,7 @@
         },
         {
           "step": 51,
+          "elapsed_steps": 51,
           "state": {
             "position": [
               3,
@@ -22077,6 +22753,7 @@
         },
         {
           "step": 52,
+          "elapsed_steps": 52,
           "state": {
             "position": [
               3,
@@ -22110,6 +22787,7 @@
         },
         {
           "step": 53,
+          "elapsed_steps": 53,
           "state": {
             "position": [
               3,
@@ -22143,6 +22821,7 @@
         },
         {
           "step": 54,
+          "elapsed_steps": 54,
           "state": {
             "position": [
               2,
@@ -22176,6 +22855,7 @@
         },
         {
           "step": 55,
+          "elapsed_steps": 55,
           "state": {
             "position": [
               1,
@@ -22209,6 +22889,7 @@
         },
         {
           "step": 56,
+          "elapsed_steps": 56,
           "state": {
             "position": [
               1,
@@ -22242,6 +22923,7 @@
         },
         {
           "step": 57,
+          "elapsed_steps": 57,
           "state": {
             "position": [
               2,
@@ -22275,6 +22957,7 @@
         },
         {
           "step": 58,
+          "elapsed_steps": 58,
           "state": {
             "position": [
               2,
@@ -22308,6 +22991,7 @@
         },
         {
           "step": 59,
+          "elapsed_steps": 59,
           "state": {
             "position": [
               2,
@@ -22341,6 +23025,7 @@
         },
         {
           "step": 60,
+          "elapsed_steps": 60,
           "state": {
             "position": [
               2,
@@ -22374,6 +23059,7 @@
         },
         {
           "step": 61,
+          "elapsed_steps": 61,
           "state": {
             "position": [
               3,
@@ -22407,6 +23093,7 @@
         },
         {
           "step": 62,
+          "elapsed_steps": 62,
           "state": {
             "position": [
               3,
@@ -22440,6 +23127,7 @@
         },
         {
           "step": 63,
+          "elapsed_steps": 63,
           "state": {
             "position": [
               4,
@@ -22473,6 +23161,7 @@
         },
         {
           "step": 64,
+          "elapsed_steps": 64,
           "state": {
             "position": [
               3,
@@ -22506,6 +23195,7 @@
         },
         {
           "step": 65,
+          "elapsed_steps": 65,
           "state": {
             "position": [
               3,
@@ -22540,6 +23230,7 @@
         },
         {
           "step": 66,
+          "elapsed_steps": 66,
           "state": {
             "position": [
               3,
@@ -22574,6 +23265,7 @@
         },
         {
           "step": 67,
+          "elapsed_steps": 67,
           "state": {
             "position": [
               2,
@@ -22608,6 +23300,7 @@
         },
         {
           "step": 68,
+          "elapsed_steps": 68,
           "state": {
             "position": [
               1,
@@ -22642,6 +23335,7 @@
         },
         {
           "step": 69,
+          "elapsed_steps": 69,
           "state": {
             "position": [
               1,
@@ -22676,6 +23370,7 @@
         },
         {
           "step": 70,
+          "elapsed_steps": 70,
           "state": {
             "position": [
               1,
@@ -22710,6 +23405,7 @@
         },
         {
           "step": 71,
+          "elapsed_steps": 71,
           "state": {
             "position": [
               1,
@@ -22744,6 +23440,7 @@
         },
         {
           "step": 72,
+          "elapsed_steps": 72,
           "state": {
             "position": [
               1,
@@ -22778,6 +23475,7 @@
         },
         {
           "step": 73,
+          "elapsed_steps": 73,
           "state": {
             "position": [
               1,
@@ -22812,6 +23510,7 @@
         },
         {
           "step": 74,
+          "elapsed_steps": 74,
           "state": {
             "position": [
               0,
@@ -22846,6 +23545,7 @@
         },
         {
           "step": 75,
+          "elapsed_steps": 75,
           "state": {
             "position": [
               0,
@@ -22880,6 +23580,7 @@
         },
         {
           "step": 76,
+          "elapsed_steps": 76,
           "state": {
             "position": [
               0,
@@ -22914,6 +23615,7 @@
         },
         {
           "step": 77,
+          "elapsed_steps": 77,
           "state": {
             "position": [
               0,
@@ -22948,6 +23650,7 @@
         },
         {
           "step": 78,
+          "elapsed_steps": 78,
           "state": {
             "position": [
               0,
@@ -22982,6 +23685,7 @@
         },
         {
           "step": 79,
+          "elapsed_steps": 79,
           "state": {
             "position": [
               0,
@@ -23016,6 +23720,7 @@
         },
         {
           "step": 80,
+          "elapsed_steps": 80,
           "state": {
             "position": [
               0,
@@ -23044,6 +23749,7 @@
         },
         {
           "step": 81,
+          "elapsed_steps": 81,
           "state": {
             "position": [
               0,
@@ -23078,6 +23784,7 @@
         },
         {
           "step": 82,
+          "elapsed_steps": 82,
           "state": {
             "position": [
               0,
@@ -23112,6 +23819,7 @@
         },
         {
           "step": 83,
+          "elapsed_steps": 83,
           "state": {
             "position": [
               0,
@@ -23146,6 +23854,7 @@
         },
         {
           "step": 84,
+          "elapsed_steps": 84,
           "state": {
             "position": [
               0,
@@ -23174,6 +23883,7 @@
         },
         {
           "step": 85,
+          "elapsed_steps": 85,
           "state": {
             "position": [
               1,
@@ -23209,6 +23919,7 @@
         },
         {
           "step": 86,
+          "elapsed_steps": 86,
           "state": {
             "position": [
               1,
@@ -23244,6 +23955,7 @@
         },
         {
           "step": 87,
+          "elapsed_steps": 87,
           "state": {
             "position": [
               1,
@@ -23273,6 +23985,7 @@
         },
         {
           "step": 88,
+          "elapsed_steps": 88,
           "state": {
             "position": [
               1,
@@ -23302,6 +24015,7 @@
         },
         {
           "step": 89,
+          "elapsed_steps": 89,
           "state": {
             "position": [
               0,
@@ -23337,6 +24051,7 @@
         },
         {
           "step": 90,
+          "elapsed_steps": 90,
           "state": {
             "position": [
               0,
@@ -23372,6 +24087,7 @@
         },
         {
           "step": 91,
+          "elapsed_steps": 91,
           "state": {
             "position": [
               0,
@@ -23401,6 +24117,7 @@
         },
         {
           "step": 92,
+          "elapsed_steps": 92,
           "state": {
             "position": [
               0,
@@ -23430,6 +24147,7 @@
         },
         {
           "step": 93,
+          "elapsed_steps": 93,
           "state": {
             "position": [
               0,
@@ -23465,6 +24183,7 @@
         },
         {
           "step": 94,
+          "elapsed_steps": 94,
           "state": {
             "position": [
               0,
@@ -23494,6 +24213,7 @@
         },
         {
           "step": 95,
+          "elapsed_steps": 95,
           "state": {
             "position": [
               0,
@@ -23529,6 +24249,7 @@
         },
         {
           "step": 96,
+          "elapsed_steps": 96,
           "state": {
             "position": [
               0,
@@ -23564,6 +24285,7 @@
         },
         {
           "step": 97,
+          "elapsed_steps": 97,
           "state": {
             "position": [
               0,
@@ -23599,6 +24321,7 @@
         },
         {
           "step": 98,
+          "elapsed_steps": 98,
           "state": {
             "position": [
               0,
@@ -23634,6 +24357,7 @@
         },
         {
           "step": 99,
+          "elapsed_steps": 99,
           "state": {
             "position": [
               0,
@@ -23669,6 +24393,7 @@
         },
         {
           "step": 100,
+          "elapsed_steps": 100,
           "state": {
             "position": [
               1,
@@ -23704,6 +24429,7 @@
         },
         {
           "step": 101,
+          "elapsed_steps": 101,
           "state": {
             "position": [
               2,
@@ -23739,6 +24465,7 @@
         },
         {
           "step": 102,
+          "elapsed_steps": 102,
           "state": {
             "position": [
               2,
@@ -23774,6 +24501,7 @@
         },
         {
           "step": 103,
+          "elapsed_steps": 103,
           "state": {
             "position": [
               2,
@@ -23809,6 +24537,7 @@
         },
         {
           "step": 104,
+          "elapsed_steps": 104,
           "state": {
             "position": [
               2,
@@ -23844,6 +24573,7 @@
         },
         {
           "step": 105,
+          "elapsed_steps": 105,
           "state": {
             "position": [
               1,
@@ -23879,6 +24609,7 @@
         },
         {
           "step": 106,
+          "elapsed_steps": 106,
           "state": {
             "position": [
               1,
@@ -23914,6 +24645,7 @@
         },
         {
           "step": 107,
+          "elapsed_steps": 107,
           "state": {
             "position": [
               1,
@@ -23956,6 +24688,7 @@
       "trace": [
         {
           "step": 1,
+          "elapsed_steps": 1,
           "state": {
             "position": [
               21,
@@ -23986,6 +24719,7 @@
         },
         {
           "step": 2,
+          "elapsed_steps": 2,
           "state": {
             "position": [
               20,
@@ -24016,6 +24750,7 @@
         },
         {
           "step": 3,
+          "elapsed_steps": 3,
           "state": {
             "position": [
               19,
@@ -24046,6 +24781,7 @@
         },
         {
           "step": 4,
+          "elapsed_steps": 4,
           "state": {
             "position": [
               20,
@@ -24076,6 +24812,7 @@
         },
         {
           "step": 5,
+          "elapsed_steps": 5,
           "state": {
             "position": [
               19,
@@ -24106,6 +24843,7 @@
         },
         {
           "step": 6,
+          "elapsed_steps": 6,
           "state": {
             "position": [
               19,
@@ -24136,6 +24874,7 @@
         },
         {
           "step": 7,
+          "elapsed_steps": 7,
           "state": {
             "position": [
               18,
@@ -24166,6 +24905,7 @@
         },
         {
           "step": 8,
+          "elapsed_steps": 8,
           "state": {
             "position": [
               19,
@@ -24196,6 +24936,7 @@
         },
         {
           "step": 9,
+          "elapsed_steps": 9,
           "state": {
             "position": [
               20,
@@ -24226,6 +24967,7 @@
         },
         {
           "step": 10,
+          "elapsed_steps": 10,
           "state": {
             "position": [
               20,
@@ -24256,6 +24998,7 @@
         },
         {
           "step": 11,
+          "elapsed_steps": 11,
           "state": {
             "position": [
               19,
@@ -24286,6 +25029,7 @@
         },
         {
           "step": 12,
+          "elapsed_steps": 12,
           "state": {
             "position": [
               19,
@@ -24316,6 +25060,7 @@
         },
         {
           "step": 13,
+          "elapsed_steps": 13,
           "state": {
             "position": [
               19,
@@ -24346,6 +25091,7 @@
         },
         {
           "step": 14,
+          "elapsed_steps": 14,
           "state": {
             "position": [
               20,
@@ -24376,6 +25122,7 @@
         },
         {
           "step": 15,
+          "elapsed_steps": 15,
           "state": {
             "position": [
               19,
@@ -24406,6 +25153,7 @@
         },
         {
           "step": 16,
+          "elapsed_steps": 16,
           "state": {
             "position": [
               19,
@@ -24436,6 +25184,7 @@
         },
         {
           "step": 17,
+          "elapsed_steps": 17,
           "state": {
             "position": [
               19,
@@ -24466,6 +25215,7 @@
         },
         {
           "step": 18,
+          "elapsed_steps": 18,
           "state": {
             "position": [
               18,
@@ -24496,6 +25246,7 @@
         },
         {
           "step": 19,
+          "elapsed_steps": 19,
           "state": {
             "position": [
               18,
@@ -24526,6 +25277,7 @@
         },
         {
           "step": 20,
+          "elapsed_steps": 20,
           "state": {
             "position": [
               17,
@@ -24556,6 +25308,7 @@
         },
         {
           "step": 21,
+          "elapsed_steps": 21,
           "state": {
             "position": [
               18,
@@ -24586,6 +25339,7 @@
         },
         {
           "step": 22,
+          "elapsed_steps": 22,
           "state": {
             "position": [
               17,
@@ -24616,6 +25370,7 @@
         },
         {
           "step": 23,
+          "elapsed_steps": 23,
           "state": {
             "position": [
               17,
@@ -24646,6 +25401,7 @@
         },
         {
           "step": 24,
+          "elapsed_steps": 24,
           "state": {
             "position": [
               17,
@@ -24676,6 +25432,7 @@
         },
         {
           "step": 25,
+          "elapsed_steps": 25,
           "state": {
             "position": [
               16,
@@ -24706,6 +25463,7 @@
         },
         {
           "step": 26,
+          "elapsed_steps": 26,
           "state": {
             "position": [
               17,
@@ -24736,6 +25494,7 @@
         },
         {
           "step": 27,
+          "elapsed_steps": 27,
           "state": {
             "position": [
               18,
@@ -24766,6 +25525,7 @@
         },
         {
           "step": 28,
+          "elapsed_steps": 28,
           "state": {
             "position": [
               17,
@@ -24796,6 +25556,7 @@
         },
         {
           "step": 29,
+          "elapsed_steps": 29,
           "state": {
             "position": [
               16,
@@ -24826,6 +25587,7 @@
         },
         {
           "step": 30,
+          "elapsed_steps": 30,
           "state": {
             "position": [
               15,
@@ -24856,6 +25618,7 @@
         },
         {
           "step": 31,
+          "elapsed_steps": 31,
           "state": {
             "position": [
               16,
@@ -24886,6 +25649,7 @@
         },
         {
           "step": 32,
+          "elapsed_steps": 32,
           "state": {
             "position": [
               15,
@@ -24916,6 +25680,7 @@
         },
         {
           "step": 33,
+          "elapsed_steps": 33,
           "state": {
             "position": [
               16,
@@ -24946,6 +25711,7 @@
         },
         {
           "step": 34,
+          "elapsed_steps": 34,
           "state": {
             "position": [
               16,
@@ -24976,6 +25742,7 @@
         },
         {
           "step": 35,
+          "elapsed_steps": 35,
           "state": {
             "position": [
               16,
@@ -25006,6 +25773,7 @@
         },
         {
           "step": 36,
+          "elapsed_steps": 36,
           "state": {
             "position": [
               17,
@@ -25036,6 +25804,7 @@
         },
         {
           "step": 37,
+          "elapsed_steps": 37,
           "state": {
             "position": [
               16,
@@ -25066,6 +25835,7 @@
         },
         {
           "step": 38,
+          "elapsed_steps": 38,
           "state": {
             "position": [
               15,
@@ -25096,6 +25866,7 @@
         },
         {
           "step": 39,
+          "elapsed_steps": 39,
           "state": {
             "position": [
               16,
@@ -25126,6 +25897,7 @@
         },
         {
           "step": 40,
+          "elapsed_steps": 40,
           "state": {
             "position": [
               16,
@@ -25156,6 +25928,7 @@
         },
         {
           "step": 41,
+          "elapsed_steps": 41,
           "state": {
             "position": [
               16,
@@ -25186,6 +25959,7 @@
         },
         {
           "step": 42,
+          "elapsed_steps": 42,
           "state": {
             "position": [
               16,
@@ -25216,6 +25990,7 @@
         },
         {
           "step": 43,
+          "elapsed_steps": 43,
           "state": {
             "position": [
               15,
@@ -25246,6 +26021,7 @@
         },
         {
           "step": 44,
+          "elapsed_steps": 44,
           "state": {
             "position": [
               14,
@@ -25276,6 +26052,7 @@
         },
         {
           "step": 45,
+          "elapsed_steps": 45,
           "state": {
             "position": [
               13,
@@ -25306,6 +26083,7 @@
         },
         {
           "step": 46,
+          "elapsed_steps": 46,
           "state": {
             "position": [
               13,
@@ -25336,6 +26114,7 @@
         },
         {
           "step": 47,
+          "elapsed_steps": 47,
           "state": {
             "position": [
               12,
@@ -25366,6 +26145,7 @@
         },
         {
           "step": 48,
+          "elapsed_steps": 48,
           "state": {
             "position": [
               12,
@@ -25396,6 +26176,7 @@
         },
         {
           "step": 49,
+          "elapsed_steps": 49,
           "state": {
             "position": [
               11,
@@ -25426,6 +26207,7 @@
         },
         {
           "step": 50,
+          "elapsed_steps": 50,
           "state": {
             "position": [
               12,
@@ -25456,6 +26238,7 @@
         },
         {
           "step": 51,
+          "elapsed_steps": 51,
           "state": {
             "position": [
               12,
@@ -25480,6 +26263,7 @@
         },
         {
           "step": 52,
+          "elapsed_steps": 52,
           "state": {
             "position": [
               12,

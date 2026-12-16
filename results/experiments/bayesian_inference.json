@@ -2,145 +2,177 @@
   "team_stamp": "Abeera Farhan (458060) | Maryam Fatima (486678) | Syeda Hania Batool (462945)",
   "sample_count": 2000,
   "causes": [
-    "vehicle_breakdown",
-    "road_closure"
+    "public_event",
+    "sensor_outage"
   ],
   "simulation_assumptions": {
     "weather_probability": 0.25,
     "rush_hour_probability": 0.35,
     "congestion_probability": "min(0.95, 0.08 + 0.20 * weather + 0.40 * rush_hour)",
     "risk_cause_probabilities": {
-      "vehicle_breakdown": 0.04,
-      "road_closure": 0.04,
-      "equipment_failure": 0.035,
-      "power_outage": 0.025
+      "public_event": 0.15,
+      "roadworks": 0.15,
+      "sensor_outage": 0.12,
+      "driver_fatigue": 0.12,
+      "vehicle_condition": 0.12
     },
-    "weather_effect": "Adds 0.15 to simulator slip probability, capped at 0.65.",
-    "traffic_wait_probability": "min(0.80, 0.02 + 0.12 * rush_hour + 0.35 * congestion)",
-    "delay_label": "Simulator status is not win, or elapsed steps exceed max(baseline + 10, ceil(1.35 * baseline))."
+    "cause_roles": {
+      "public_event": "congestion",
+      "roadworks": "congestion",
+      "sensor_outage": "delivery_delay",
+      "driver_fatigue": "delivery_delay",
+      "vehicle_condition": "delivery_delay"
+    },
+    "congestion_cause_effect": "a congestion-role cause adds 0.40 to P(congestion)",
+    "weather_effect": "Adds 0.08 to simulator slip probability.",
+    "traffic_wait_probability": "min(0.80, 0.02 + 0.20 * congestion + 0.10 * driver_fatigue)",
+    "sensor_outage_effect": "fog on (sees 2 cells) and 4 recalibration steps are added",
+    "vehicle_condition_effect": "8 extra steps",
+    "rival": "disabled in training runs, so delay measures lateness only",
+    "delay_label": "Run not finished, or elapsed steps > ceil(1.5 * baseline) + 12 (= 83)."
   },
   "exact_queries": {
     "queries": {
-      "delay_given_congestion": {
-        "variable": "delivery_delay",
-        "evidence": {
-          "congestion": true
-        },
-        "probability": 0.9825927044672911
-      },
-      "delay_given_bad_weather_and_rush_hour": {
+      "delay_given_rain_and_rush_hour": {
         "variable": "delivery_delay",
         "evidence": {
           "weather": true,
           "rush_hour": true
         },
-        "probability": 0.9753915463427263
+        "probability": 0.8422202766098871
       },
-      "delay_given_cause_and_congestion": {
+      "delay_given_clear_off_peak": {
         "variable": "delivery_delay",
         "evidence": {
-          "vehicle_breakdown": true,
-          "congestion": true
+          "weather": false,
+          "rush_hour": false
         },
-        "probability": 0.8495421900323799
+        "probability": 0.2643828602562831
       },
-      "delay_given_other_cause_and_congestion": {
+      "delay_given_congestion": {
         "variable": "delivery_delay",
         "evidence": {
-          "road_closure": true,
           "congestion": true
         },
-        "probability": 0.8132805362756156
+        "probability": 0.7261935777787439
+      },
+      "delay_given_public_event": {
+        "variable": "delivery_delay",
+        "evidence": {
+          "public_event": true
+        },
+        "probability": 0.5491394114826283
+      },
+      "delay_given_sensor_outage": {
+        "variable": "delivery_delay",
+        "evidence": {
+          "sensor_outage": true
+        },
+        "probability": 0.945335667002377
+      },
+      "delay_no_evidence": {
+        "variable": "delivery_delay",
+        "evidence": {},
+        "probability": 0.43214700566860703
       }
     },
-    "explaining_away": {
-      "target_cause": "vehicle_breakdown",
-      "explaining_cause": "road_closure",
-      "context": {
-        "weather": true,
-        "rush_hour": true,
-        "congestion": true
+    "explaining_away": [
+      {
+        "target_cause": "public_event",
+        "observed_effect": "congestion",
+        "explaining_cause": "rush_hour",
+        "prior": 0.14985014985014986,
+        "probability_target_given_effect": 0.29148341511424103,
+        "probability_target_given_effect_and_other_cause": 0.22988317645683753,
+        "explains_away": true,
+        "interpretation": "Seeing congestion raises P(public_event) from 0.150 to 0.291; also seeing rush hour explains the congestion and lowers it to 0.230."
       },
-      "probability_target_given_delay": 0.029034869812125896,
-      "probability_target_given_delay_and_other_cause": 0.02222222222222222,
-      "interpretation": "Conditioning on the other observed cause explains part of the delay, reducing the posterior probability of the target cause."
-    }
+      {
+        "target_cause": "sensor_outage",
+        "observed_effect": "delivery_delay",
+        "explaining_cause": "congestion",
+        "prior": 0.10739260739260739,
+        "probability_target_given_effect": 0.23492483069168216,
+        "probability_target_given_effect_and_other_cause": 0.1440879875541825,
+        "explains_away": true,
+        "interpretation": "Seeing delivery delay raises P(sensor_outage) from 0.107 to 0.235; also seeing congestion explains the delivery delay and lowers it to 0.144."
+      }
+    ]
   },
   "exact_vs_rejection_sampling": {
-    "delay_given_congestion": {
-      "query": "delivery_delay",
-      "evidence": {
-        "congestion": true
-      },
-      "exact_probability": 0.9825927044672911,
-      "sampling": {
-        "1000": {
-          "probability": 0.979933110367893,
-          "samples": 1000,
-          "accepted_samples": 299,
-          "event_count": 293,
-          "runtime_seconds": 0.005009099841117859,
-          "absolute_error": 0.0026595940993980882
-        },
-        "100000": {
-          "probability": 0.982198614650253,
-          "samples": 100000,
-          "accepted_samples": 27863,
-          "event_count": 27367,
-          "runtime_seconds": 0.4812063002027571,
-          "absolute_error": 0.0003940898170380347
-        }
-      }
-    },
-    "delay_given_bad_weather_and_rush_hour": {
+    "delay_given_rain_and_rush_hour": {
       "query": "delivery_delay",
       "evidence": {
         "weather": true,
         "rush_hour": true
       },
-      "exact_probability": 0.9753915463427263,
+      "exact_probability": 0.8422202766098871,
       "sampling": {
         "1000": {
-          "probability": 0.963855421686747,
+          "probability": 0.77,
           "samples": 1000,
-          "accepted_samples": 83,
-          "event_count": 80,
-          "runtime_seconds": 0.004345499910414219,
-          "absolute_error": 0.011536124655979307
+          "accepted_samples": 100,
+          "event_count": 77,
+          "runtime_seconds": 0.008880099980160594,
+          "absolute_error": 0.07222027660988706
         },
         "100000": {
-          "probability": 0.9763189778609979,
+          "probability": 0.8474670213945239,
           "samples": 100000,
-          "accepted_samples": 9079,
-          "event_count": 8864,
-          "runtime_seconds": 0.52305159997195,
-          "absolute_error": 0.0009274315182715709
+          "accepted_samples": 9021,
+          "event_count": 7645,
+          "runtime_seconds": 0.7568772000086028,
+          "absolute_error": 0.005246744784636825
         }
       }
     },
-    "delay_given_vehicle_breakdown_and_congestion": {
+    "delay_given_congestion": {
       "query": "delivery_delay",
       "evidence": {
-        "vehicle_breakdown": true,
         "congestion": true
       },
-      "exact_probability": 0.8495421900323799,
+      "exact_probability": 0.7261935777787439,
       "sampling": {
         "1000": {
-          "probability": 1.0,
+          "probability": 0.7160883280757098,
           "samples": 1000,
-          "accepted_samples": 7,
-          "event_count": 7,
-          "runtime_seconds": 0.006432400085031986,
-          "absolute_error": 0.15045780996762015
+          "accepted_samples": 317,
+          "event_count": 227,
+          "runtime_seconds": 0.009265200002118945,
+          "absolute_error": 0.01010524970303417
         },
         "100000": {
-          "probability": 0.875,
+          "probability": 0.7288809443091812,
           "samples": 100000,
-          "accepted_samples": 936,
-          "event_count": 819,
-          "runtime_seconds": 0.5332841002382338,
-          "absolute_error": 0.02545780996762015
+          "accepted_samples": 32447,
+          "event_count": 23650,
+          "runtime_seconds": 0.8563219000061508,
+          "absolute_error": 0.0026873665304372185
+        }
+      }
+    },
+    "delay_given_sensor_outage": {
+      "query": "delivery_delay",
+      "evidence": {
+        "sensor_outage": true
+      },
+      "exact_probability": 0.945335667002377,
+      "sampling": {
+        "1000": {
+          "probability": 0.9532710280373832,
+          "samples": 1000,
+          "accepted_samples": 107,
+          "event_count": 102,
+          "runtime_seconds": 0.007287500018719584,
+          "absolute_error": 0.007935361035006139
+        },
+        "100000": {
+          "probability": 0.9450242266120015,
+          "samples": 100000,
+          "accepted_samples": 10732,
+          "event_count": 10142,
+          "runtime_seconds": 0.7087040999904275,
+          "absolute_error": 0.00031144039037556137
         }
       }
     }

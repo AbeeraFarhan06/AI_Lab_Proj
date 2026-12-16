@@ -1,4 +1,6 @@
-"""CS-370 OEL instance generator. Usage: python oel_instance.py CMS_ID_1 CMS_ID_2 CMS_ID_3
+"""CS-370 OEL + semester-project instance generator.
+OEL:      python oel_instance.py CMS_ID_1 CMS_ID_2 CMS_ID_3
+Project:  python oel_instance.py --project CMS_ID_1 CMS_ID_2 CMS_ID_3   (prints the same OEL instance plus the project extension)
 
 Every plot, table, log and UI screen must print stamp(MEMBERS): the full name and CMS ID of each member."""
 import hashlib, json, sys
@@ -46,7 +48,41 @@ def make_instance(cms_ids):
             "adversary_search_depth": int(rng.integers(3, 7)),
             "twists": [str(t) for t in rng.choice(TWISTS, 2, replace=False)]}, grid
 
+BN_EXTRA_CAUSES = ["roadworks", "driver_fatigue", "vehicle_condition", "sensor_outage", "public_event"]
+SPECIAL_CLASSES = ["fragile", "cold_chain", "hazmat"]
+DISRUPTIONS = ["road_closure", "vehicle_breakdown", "rush_parcel", "depot_outage", "rival_swarm"]
+
+def make_project_extension(cms_ids):
+    """Project extension. Uses a different slice of the same hash, so the OEL instance is unchanged."""
+    key = "|".join(sorted(r.strip().upper() for r in cms_ids))
+    h = hashlib.sha256(key.encode()).hexdigest()
+    rng = np.random.default_rng(int(h[16:32], 16))
+    fleet = int(rng.integers(3, 6))
+    classes = [str(c) for c in rng.choice(SPECIAL_CLASSES, 2, replace=False)]
+    while True:   # every special class must be supported by at least one vehicle
+        caps = [["standard"] + [c for c in classes if rng.random() < 0.5] for _ in range(fleet)]
+        if all(any(c in v for v in caps) for c in classes):
+            break
+    horizon = int(rng.choice([8, 10, 12]))
+    slots = sorted(int(x) for x in rng.choice(np.arange(2, horizon - 1), 3, replace=False))
+    events = []
+    for slot, kind in zip(slots, rng.choice(DISRUPTIONS, 3, replace=False)):
+        kind = str(kind)
+        target = {"road_closure": int(rng.integers(0, 4)), "vehicle_breakdown": int(rng.integers(0, fleet)),
+                  "rush_parcel": int(rng.integers(3, 7)), "depot_outage": int(rng.integers(1, 3)),
+                  "rival_swarm": int(rng.integers(2, 5))}[kind]   # road segment idx / vehicle idx / #parcels / outage slots / #rival moves
+        events.append({"slot": slot, "type": kind, "target": target})
+    return {"fleet_size": fleet, "vehicle_capacity": int(rng.integers(4, 9)),
+            "vehicle_capabilities": caps, "special_parcel_classes": classes,
+            "parcels_per_day": int(rng.integers(30, 61)), "stress_test_parcels": int(rng.integers(100, 151)),
+            "horizon_slots": horizon, "time_window_width_slots": int(rng.integers(2, 5)),
+            "charging_bays": int(rng.integers(1, 3)), "bn_extra_causes": [str(c) for c in rng.choice(BN_EXTRA_CAUSES, 2, replace=False)],
+            "risk_lambda": round(float(rng.uniform(0.5, 2.0)), 2), "disruptions": events}
+
 if __name__ == "__main__":
-    inst, grid = make_instance(sys.argv[1:])
+    args = [a for a in sys.argv[1:] if a != "--project"]
+    inst, grid = make_instance(args)
     np.save(f"grid_{inst['instance_id']}.npy", grid)
+    if "--project" in sys.argv:
+        inst = {"oel_instance": inst, "project_extension": make_project_extension(args)}
     print(json.dumps(inst, indent=2))

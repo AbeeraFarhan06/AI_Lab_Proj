@@ -27,6 +27,9 @@ class DeliveryProblem:
     fragile_rules: FragileRules | None = None
     first_stop: int | None = None
     avoid_terrain: frozenset[int] = frozenset()
+    # Optional per-cell factor (>= 1) on entry costs, e.g. the Task 3
+    # risk-aware cost c * (1 + lambda * P(delay | cell)).
+    cell_multiplier: np.ndarray | None = None
     entry_costs: np.ndarray = field(init=False, repr=False)
     _stop_ids: dict[Position, int] = field(init=False, repr=False)
     _toll_fees: dict[Position, int] = field(init=False, repr=False)
@@ -37,6 +40,11 @@ class DeliveryProblem:
         grid = self.grid.copy()
         costs = validate_terrain_costs(self.terrain_costs).copy()
         entries = cost_map_numpy(grid, costs)
+        if self.cell_multiplier is not None:
+            factor = np.asarray(self.cell_multiplier, dtype=float)
+            if factor.shape != grid.shape or not np.all(np.isfinite(factor)) or np.any(factor < 1):
+                raise ValueError("cell_multiplier must match the grid and be finite and >= 1.")
+            entries = entries * factor
         for array in (grid, costs, entries):
             array.setflags(write=False)
         object.__setattr__(self, "grid", grid)

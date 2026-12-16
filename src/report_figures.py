@@ -47,13 +47,14 @@ def build_all_figures(search, game):
     save_figure(figure, "heuristic_comparison.png")
 
     figure, axis = styled_plot()
-    slots = np.arange(2)
+    depths = sorted({int(key.split("/")[0].split("_")[1]) for key in game["pruning"]})
+    slots = np.arange(len(depths))
     for offset, label, ordered, color in ((-0.19, "Input order", False, "#91a6bd"),
                                            (0.19, "Evaluation order", True, "#2a7280")):
-        rows = [game["pruning"][f"depth_{depth}/ordered_{ordered}"]["pruning_pct"] for depth in (2, 3)]
+        rows = [game["pruning"][f"depth_{depth}/ordered_{ordered}"]["pruning_pct"] for depth in depths]
         axis.bar(slots + offset, [row["mean"] for row in rows], width=0.36, label=label, color=color,
                  yerr=[0 if row["low"] is None else row["mean"] - row["low"] for row in rows], capsize=4)
-    axis.set_xticks(slots, ("Depth 2", "Depth 3"))
+    axis.set_xticks(slots, [f"Depth {depth}" for depth in depths])
     axis.set_ylabel("Visited nodes saved (%)")
     axis.set_title("Alpha-Beta pruning compared with Minimax", loc="left", weight="bold")
     axis.legend(frameon=False, loc="upper left")

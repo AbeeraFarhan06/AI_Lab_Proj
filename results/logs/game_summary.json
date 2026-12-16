@@ -572,6 +572,52 @@
     }
   },
   "pruning": {
+    "depth_1/ordered_False": {
+      "minimax_nodes": {
+        "n": 30,
+        "mean": 7.333333333333333,
+        "low": 6.644573709258818,
+        "high": 8.022092957407848,
+        "method": "Student t, 95%"
+      },
+      "alphabeta_nodes": {
+        "n": 30,
+        "mean": 7.333333333333333,
+        "low": 6.644573709258818,
+        "high": 8.022092957407848,
+        "method": "Student t, 95%"
+      },
+      "pruning_pct": {
+        "n": 30,
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "method": "Student t, 95%"
+      }
+    },
+    "depth_1/ordered_True": {
+      "minimax_nodes": {
+        "n": 30,
+        "mean": 7.333333333333333,
+        "low": 6.644573709258818,
+        "high": 8.022092957407848,
+        "method": "Student t, 95%"
+      },
+      "alphabeta_nodes": {
+        "n": 30,
+        "mean": 7.333333333333333,
+        "low": 6.644573709258818,
+        "high": 8.022092957407848,
+        "method": "Student t, 95%"
+      },
+      "pruning_pct": {
+        "n": 30,
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "method": "Student t, 95%"
+      }
+    },
     "depth_2/ordered_False": {
       "minimax_nodes": {
         "n": 30,
@@ -661,6 +707,98 @@
         "mean": 32.322328095514315,
         "low": 19.681880972804734,
         "high": 44.962775218223896,
+        "method": "Student t, 95%"
+      }
+    },
+    "depth_4/ordered_False": {
+      "minimax_nodes": {
+        "n": 30,
+        "mean": 225.1,
+        "low": 172.179405622937,
+        "high": 278.020594377063,
+        "method": "Student t, 95%"
+      },
+      "alphabeta_nodes": {
+        "n": 30,
+        "mean": 118.43333333333334,
+        "low": 90.69817009813502,
+        "high": 146.16849656853165,
+        "method": "Student t, 95%"
+      },
+      "pruning_pct": {
+        "n": 30,
+        "mean": 43.61079062602831,
+        "low": 38.11001412208833,
+        "high": 49.11156712996829,
+        "method": "Student t, 95%"
+      }
+    },
+    "depth_4/ordered_True": {
+      "minimax_nodes": {
+        "n": 30,
+        "mean": 225.1,
+        "low": 172.179405622937,
+        "high": 278.020594377063,
+        "method": "Student t, 95%"
+      },
+      "alphabeta_nodes": {
+        "n": 30,
+        "mean": 84.8,
+        "low": 70.50846768788223,
+        "high": 99.09153231211776,
+        "method": "Student t, 95%"
+      },
+      "pruning_pct": {
+        "n": 30,
+        "mean": 55.16635689023628,
+        "low": 49.06575227657639,
+        "high": 61.26696150389617,
+        "method": "Student t, 95%"
+      }
+    },
+    "depth_5/ordered_False": {
+      "minimax_nodes": {
+        "n": 30,
+        "mean": 981.8333333333334,
+        "low": 749.8632598664032,
+        "high": 1213.8034068002635,
+        "method": "Student t, 95%"
+      },
+      "alphabeta_nodes": {
+        "n": 30,
+        "mean": 415.8666666666667,
+        "low": 305.27153515879814,
+        "high": 526.4617981745353,
+        "method": "Student t, 95%"
+      },
+      "pruning_pct": {
+        "n": 30,
+        "mean": 56.549119078852776,
+        "low": 51.38603744923268,
+        "high": 61.71220070847287,
+        "method": "Student t, 95%"
+      }
+    },
+    "depth_5/ordered_True": {
+      "minimax_nodes": {
+        "n": 30,
+        "mean": 981.8333333333334,
+        "low": 749.8632598664032,
+        "high": 1213.8034068002635,
+        "method": "Student t, 95%"
+      },
+      "alphabeta_nodes": {
+        "n": 30,
+        "mean": 294.3666666666667,
+        "low": 217.90060944457497,
+        "high": 370.8327238887584,
+        "method": "Student t, 95%"
+      },
+      "pruning_pct": {
+        "n": 30,
+        "mean": 68.33227683995317,
+        "low": 64.0510439997825,
+        "high": 72.61350968012384,
         "method": "Student t, 95%"
       }
     }

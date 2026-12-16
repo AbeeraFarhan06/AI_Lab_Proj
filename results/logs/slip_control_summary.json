@@ -57,7 +57,8 @@
       "max_steps": 60,
       "planning_max_expansions": 12000,
       "planning_max_seconds": 3.0,
-      "protect_last_health": true
+      "protect_last_health": true,
+      "slip_aware_tactics": true
     }
   },
   "outcomes": {

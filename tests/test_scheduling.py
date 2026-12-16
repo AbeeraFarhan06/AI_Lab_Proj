@@ -314,3 +314,45 @@ def test_combined_vehicle_tour_requires_each_route_segment():
     result = solve_backtracking(problem)
 
     assert result["success"] is False
+
+
+def _toll_problem(budget):
+    return SchedulingProblem(
+        vehicles=(Vehicle("V0", 6, frozenset({"standard"})),),
+        parcels=(Parcel("P1", "standard", 1, "A", 0, 1), Parcel("P2", "standard", 1, "B", 0, 1)),
+        time_slots=2, depot_capacity_per_slot=1,
+        route_costs={(o, d): 1 for o in (DEPOT, "A", "B") for d in (DEPOT, "A", "B") if o != d},
+        slot_travel_budget=2.5,                       # one stop per trip only
+        segment_tolls={(DEPOT, "A"): 3, ("A", DEPOT): 3, (DEPOT, "B"): 2, ("B", DEPOT): 2},
+        toll_budget_per_vehicle=budget)
+
+
+def test_toll_budget_rule_f_is_respected():
+    assert solve_backtracking(_toll_problem(10))["success"] is True    # 6 + 4 tolls
+    assert solve_backtracking(_toll_problem(9))["success"] is False
+    assert solve_min_conflicts(_toll_problem(9), max_steps=200)["success"] is False
+
+
+def test_depot_outage_and_breakdown_remove_values():
+    problem = SchedulingProblem(
+        vehicles=(Vehicle("V0", 6, frozenset({"standard"})), Vehicle("V1", 6, frozenset({"standard"}))),
+        parcels=(Parcel("P1", "standard", 1, "A", 0, 2),),
+        time_slots=3, depot_capacity_per_slot=2,
+        depot_closed_slots=frozenset({0}), unavailable=frozenset({("V0", 1), ("V0", 2)}))
+    assert set(problem.domain(problem.parcels[0])) == {("V1", 1), ("V1", 2)}
+    assignment = solve_backtracking(problem)["assignment"]
+    assert assignment["P1"][0] == "V1" and assignment["P1"][1] >= 1
+    assert count_violations(problem, {"P1": ("V0", 0)}) >= 1
+
+
+def test_city_instance_daily_and_stress_are_solved():
+    from src.city_scheduler import city_problems, load_project_settings
+    from src.world import load_instance
+
+    instance, _, _ = load_instance()
+    daily, stress, _, _ = city_problems(load_project_settings(instance), instance)
+    assert len(daily.parcels) == 57 and len(stress.parcels) == 147
+    result = solve_backtracking(daily)
+    assert result["success"] and count_violations(daily, result["assignment"]) == 0
+    local = solve_min_conflicts(stress, max_steps=5000, seed=42)
+    assert local["success"] and count_violations(stress, local["assignment"]) == 0

@@ -3,14 +3,14 @@
   "variables": [
     "weather",
     "rush_hour",
+    "public_event",
+    "sensor_outage",
     "congestion",
-    "vehicle_breakdown",
-    "road_closure",
     "delivery_delay"
   ],
   "causes": [
-    "vehicle_breakdown",
-    "road_closure"
+    "public_event",
+    "sensor_outage"
   ],
   "edges": [
     [
@@ -22,11 +22,11 @@
       "congestion"
     ],
     [
-      "weather",
-      "delivery_delay"
+      "public_event",
+      "congestion"
     ],
     [
-      "rush_hour",
+      "weather",
       "delivery_delay"
     ],
     [
@@ -34,29 +34,24 @@
       "delivery_delay"
     ],
     [
-      "vehicle_breakdown",
-      "delivery_delay"
-    ],
-    [
-      "road_closure",
+      "sensor_outage",
       "delivery_delay"
     ]
   ],
   "parents": {
     "weather": [],
     "rush_hour": [],
+    "public_event": [],
+    "sensor_outage": [],
     "congestion": [
       "weather",
-      "rush_hour"
+      "rush_hour",
+      "public_event"
     ],
-    "vehicle_breakdown": [],
-    "road_closure": [],
     "delivery_delay": [
       "weather",
-      "rush_hour",
       "congestion",
-      "vehicle_breakdown",
-      "road_closure"
+      "sensor_outage"
     ]
   },
   "sample_count": 2000,
@@ -65,14 +60,26 @@
     "rush_hour_probability": 0.35,
     "congestion_probability": "min(0.95, 0.08 + 0.20 * weather + 0.40 * rush_hour)",
     "risk_cause_probabilities": {
-      "vehicle_breakdown": 0.04,
-      "road_closure": 0.04,
-      "equipment_failure": 0.035,
-      "power_outage": 0.025
+      "public_event": 0.15,
+      "roadworks": 0.15,
+      "sensor_outage": 0.12,
+      "driver_fatigue": 0.12,
+      "vehicle_condition": 0.12
     },
-    "weather_effect": "Adds 0.15 to simulator slip probability, capped at 0.65.",
-    "traffic_wait_probability": "min(0.80, 0.02 + 0.12 * rush_hour + 0.35 * congestion)",
-    "delay_label": "Simulator status is not win, or elapsed steps exceed max(baseline + 10, ceil(1.35 * baseline))."
+    "cause_roles": {
+      "public_event": "congestion",
+      "roadworks": "congestion",
+      "sensor_outage": "delivery_delay",
+      "driver_fatigue": "delivery_delay",
+      "vehicle_condition": "delivery_delay"
+    },
+    "congestion_cause_effect": "a congestion-role cause adds 0.40 to P(congestion)",
+    "weather_effect": "Adds 0.08 to simulator slip probability.",
+    "traffic_wait_probability": "min(0.80, 0.02 + 0.20 * congestion + 0.10 * driver_fatigue)",
+    "sensor_outage_effect": "fog on (sees 2 cells) and 4 recalibration steps are added",
+    "vehicle_condition_effect": "8 extra steps",
+    "rival": "disabled in training runs, so delay measures lateness only",
+    "delay_label": "Run not finished, or elapsed steps > ceil(1.5 * baseline) + 12 (= 83)."
   },
   "smoothing": "symmetric Laplace add-alpha",
   "alpha": 1.0,
@@ -97,315 +104,155 @@
         ]
       }
     },
+    "public_event": {
+      "": {
+        "P(false)": 0.8501498501498501,
+        "P(true)": 0.14985014985014986,
+        "counts": [
+          1701,
+          299
+        ]
+      }
+    },
+    "sensor_outage": {
+      "": {
+        "P(false)": 0.8926073926073926,
+        "P(true)": 0.10739260739260739,
+        "counts": [
+          1786,
+          214
+        ]
+      }
+    },
     "congestion": {
-      "0|0": {
-        "P(false)": 0.9241952232606438,
-        "P(true)": 0.07580477673935618,
+      "0|0|0": {
+        "P(false)": 0.9226118500604595,
+        "P(true)": 0.0773881499395405,
         "counts": [
-          889,
-          72
-        ]
-      },
-      "0|1": {
-        "P(false)": 0.4944029850746269,
-        "P(true)": 0.5055970149253731,
-        "counts": [
-          264,
-          270
-        ]
-      },
-      "1|0": {
-        "P(false)": 0.7116564417177914,
-        "P(true)": 0.2883435582822086,
-        "counts": [
-          231,
-          93
-        ]
-      },
-      "1|1": {
-        "P(false)": 0.3114754098360656,
-        "P(true)": 0.6885245901639344,
-        "counts": [
-          56,
-          125
-        ]
-      }
-    },
-    "vehicle_breakdown": {
-      "": {
-        "P(false)": 0.967032967032967,
-        "P(true)": 0.03296703296703297,
-        "counts": [
-          1935,
-          65
-        ]
-      }
-    },
-    "road_closure": {
-      "": {
-        "P(false)": 0.968031968031968,
-        "P(true)": 0.03196803196803197,
-        "counts": [
-          1937,
+          762,
           63
+        ]
+      },
+      "0|0|1": {
+        "P(false)": 0.5289855072463768,
+        "P(true)": 0.47101449275362317,
+        "counts": [
+          72,
+          64
+        ]
+      },
+      "0|1|0": {
+        "P(false)": 0.5570469798657718,
+        "P(true)": 0.4429530201342282,
+        "counts": [
+          248,
+          197
+        ]
+      },
+      "0|1|1": {
+        "P(false)": 0.14285714285714285,
+        "P(true)": 0.8571428571428571,
+        "counts": [
+          12,
+          77
+        ]
+      },
+      "1|0|0": {
+        "P(false)": 0.6842105263157895,
+        "P(true)": 0.3157894736842105,
+        "counts": [
+          194,
+          89
+        ]
+      },
+      "1|0|1": {
+        "P(false)": 0.3953488372093023,
+        "P(true)": 0.6046511627906976,
+        "counts": [
+          16,
+          25
+        ]
+      },
+      "1|1|0": {
+        "P(false)": 0.2733333333333333,
+        "P(true)": 0.7266666666666667,
+        "counts": [
+          40,
+          108
+        ]
+      },
+      "1|1|1": {
+        "P(false)": 0.08571428571428572,
+        "P(true)": 0.9142857142857143,
+        "counts": [
+          2,
+          31
         ]
       }
     },
     "delivery_delay": {
-      "0|0|0|0|0": {
-        "P(false)": 0.19110576923076922,
-        "P(true)": 0.8088942307692307,
+      "0|0|0": {
+        "P(false)": 0.876278118609407,
+        "P(true)": 0.12372188139059305,
         "counts": [
-          158,
-          672
+          856,
+          120
         ]
       },
-      "0|0|0|0|1": {
-        "P(false)": 0.21875,
-        "P(true)": 0.78125,
+      "0|0|1": {
+        "P(false)": 0.075,
+        "P(true)": 0.925,
         "counts": [
-          6,
-          24
+          8,
+          110
         ]
       },
-      "0|0|0|1|0": {
-        "P(false)": 0.034482758620689655,
-        "P(true)": 0.9655172413793104,
+      "0|1|0": {
+        "P(false)": 0.4341736694677871,
+        "P(true)": 0.5658263305322129,
+        "counts": [
+          154,
+          201
+        ]
+      },
+      "0|1|1": {
+        "P(false)": 0.020833333333333332,
+        "P(true)": 0.9791666666666666,
         "counts": [
           0,
-          27
+          46
         ]
       },
-      "0|0|0|1|1": {
-        "P(false)": 0.25,
-        "P(true)": 0.75,
+      "1|0|0": {
+        "P(false)": 0.4051724137931034,
+        "P(true)": 0.5948275862068966,
+        "counts": [
+          93,
+          137
+        ]
+      },
+      "1|0|1": {
+        "P(false)": 0.041666666666666664,
+        "P(true)": 0.9583333333333334,
         "counts": [
           0,
-          2
+          22
         ]
       },
-      "0|0|1|0|0": {
-        "P(false)": 0.014084507042253521,
-        "P(true)": 0.9859154929577465,
+      "1|1|0": {
+        "P(false)": 0.09691629955947137,
+        "P(true)": 0.9030837004405287,
+        "counts": [
+          21,
+          204
+        ]
+      },
+      "1|1|1": {
+        "P(false)": 0.03333333333333333,
+        "P(true)": 0.9666666666666667,
         "counts": [
           0,
-          69
-        ]
-      },
-      "0|0|1|0|1": {
-        "P(false)": 0.3333333333333333,
-        "P(true)": 0.6666666666666666,
-        "counts": [
-          0,
-          1
-        ]
-      },
-      "0|0|1|1|0": {
-        "P(false)": 0.25,
-        "P(true)": 0.75,
-        "counts": [
-          0,
-          2
-        ]
-      },
-      "0|0|1|1|1": {
-        "P(false)": 0.5,
-        "P(true)": 0.5,
-        "counts": [
-          0,
-          0
-        ]
-      },
-      "0|1|0|0|0": {
-        "P(false)": 0.01968503937007874,
-        "P(true)": 0.9803149606299213,
-        "counts": [
-          4,
-          248
-        ]
-      },
-      "0|1|0|0|1": {
-        "P(false)": 0.125,
-        "P(true)": 0.875,
-        "counts": [
-          0,
-          6
-        ]
-      },
-      "0|1|0|1|0": {
-        "P(false)": 0.125,
-        "P(true)": 0.875,
-        "counts": [
-          0,
-          6
-        ]
-      },
-      "0|1|0|1|1": {
-        "P(false)": 0.5,
-        "P(true)": 0.5,
-        "counts": [
-          0,
-          0
-        ]
-      },
-      "0|1|1|0|0": {
-        "P(false)": 0.003937007874015748,
-        "P(true)": 0.9960629921259843,
-        "counts": [
-          0,
-          252
-        ]
-      },
-      "0|1|1|0|1": {
-        "P(false)": 0.1111111111111111,
-        "P(true)": 0.8888888888888888,
-        "counts": [
-          0,
-          7
-        ]
-      },
-      "0|1|1|1|0": {
-        "P(false)": 0.07692307692307693,
-        "P(true)": 0.9230769230769231,
-        "counts": [
-          0,
-          11
-        ]
-      },
-      "0|1|1|1|1": {
-        "P(false)": 0.5,
-        "P(true)": 0.5,
-        "counts": [
-          0,
-          0
-        ]
-      },
-      "1|0|0|0|0": {
-        "P(false)": 0.0045871559633027525,
-        "P(true)": 0.9954128440366973,
-        "counts": [
-          0,
-          216
-        ]
-      },
-      "1|0|0|0|1": {
-        "P(false)": 0.09090909090909091,
-        "P(true)": 0.9090909090909091,
-        "counts": [
-          0,
-          9
-        ]
-      },
-      "1|0|0|1|0": {
-        "P(false)": 0.125,
-        "P(true)": 0.875,
-        "counts": [
-          0,
-          6
-        ]
-      },
-      "1|0|0|1|1": {
-        "P(false)": 0.5,
-        "P(true)": 0.5,
-        "counts": [
-          0,
-          0
-        ]
-      },
-      "1|0|1|0|0": {
-        "P(false)": 0.011363636363636364,
-        "P(true)": 0.9886363636363636,
-        "counts": [
-          0,
-          86
-        ]
-      },
-      "1|0|1|0|1": {
-        "P(false)": 0.14285714285714285,
-        "P(true)": 0.8571428571428571,
-        "counts": [
-          0,
-          5
-        ]
-      },
-      "1|0|1|1|0": {
-        "P(false)": 0.25,
-        "P(true)": 0.75,
-        "counts": [
-          0,
-          2
-        ]
-      },
-      "1|0|1|1|1": {
-        "P(false)": 0.5,
-        "P(true)": 0.5,
-        "counts": [
-          0,
-          0
-        ]
-      },
-      "1|1|0|0|0": {
-        "P(false)": 0.018518518518518517,
-        "P(true)": 0.9814814814814815,
-        "counts": [
-          0,
-          52
-        ]
-      },
-      "1|1|0|0|1": {
-        "P(false)": 0.3333333333333333,
-        "P(true)": 0.6666666666666666,
-        "counts": [
-          0,
-          1
-        ]
-      },
-      "1|1|0|1|0": {
-        "P(false)": 0.2,
-        "P(true)": 0.8,
-        "counts": [
-          0,
-          3
-        ]
-      },
-      "1|1|0|1|1": {
-        "P(false)": 0.5,
-        "P(true)": 0.5,
-        "counts": [
-          0,
-          0
-        ]
-      },
-      "1|1|1|0|0": {
-        "P(false)": 0.008403361344537815,
-        "P(true)": 0.9915966386554622,
-        "counts": [
-          0,
-          117
-        ]
-      },
-      "1|1|1|0|1": {
-        "P(false)": 0.25,
-        "P(true)": 0.75,
-        "counts": [
-          0,
-          2
-        ]
-      },
-      "1|1|1|1|0": {
-        "P(false)": 0.125,
-        "P(true)": 0.875,
-        "counts": [
-          0,
-          6
-        ]
-      },
-      "1|1|1|1|1": {
-        "P(false)": 0.5,
-        "P(true)": 0.5,
-        "counts": [
-          0,
-          0
+          28
         ]
       }
     }

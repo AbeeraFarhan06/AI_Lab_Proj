@@ -4,30 +4,66 @@
   "days": 10,
   "base_seed": 458060,
   "rival_enabled": true,
-  "stress_test_size": 22,
+  "stress_test_size": 147,
   "configurations": {
     "C0": {
       "days": 10,
-      "on_time_rate": {
-        "count": 2,
-        "n": 10,
-        "rate": 0.2,
-        "low": 0.05668215145437519,
-        "high": 0.5098375284633583,
+      "parcel_on_time_rate": {
+        "count": 532,
+        "n": 570,
+        "rate": 0.9333333333333333,
+        "low": 0.9098182013853329,
+        "high": 0.9510467507832034,
         "method": "Wilson score, 95%"
+      },
+      "daily_parcel_on_time": {
+        "n": 10,
+        "mean": 0.9333333333333333,
+        "low": 0.9057103928059173,
+        "high": 0.9609562738607494,
+        "method": "Student t, 95%"
+      },
+      "on_time_rate": {
+        "count": 1,
+        "n": 10,
+        "rate": 0.1,
+        "low": 0.017876213095072896,
+        "high": 0.4041500267952385,
+        "method": "Wilson score, 95%"
+      },
+      "parcels_delivered": {
+        "n": 10,
+        "mean": 57.0,
+        "low": 57.0,
+        "high": 57.0,
+        "method": "Student t, 95%"
+      },
+      "constraint_violations": {
+        "n": 10,
+        "mean": 12.9,
+        "low": 11.49131388829065,
+        "high": 14.308686111709351,
+        "method": "Student t, 95%"
       },
       "total_route_cost": {
         "n": 10,
-        "mean": 407.5,
-        "low": 320.7143355056518,
-        "high": 494.2856644943482,
+        "mean": 7729.3,
+        "low": 7322.416231325714,
+        "high": 8136.1837686742865,
         "method": "Student t, 95%"
       },
       "rival_interceptions": {
         "n": 10,
-        "mean": 0.6,
-        "low": 0.23059128221082004,
-        "high": 0.9694087177891799,
+        "mean": 8.7,
+        "low": 6.647370229671045,
+        "high": 10.752629770328953,
+        "method": "Student t, 95%"
+      },
+      "trips": {
+        "n": 10,
+        "mean": 24.7,
+        "low": 23.267300463561135,
+        "high": 26.132699536438864,
         "method": "Student t, 95%"
       },
       "schedule_success_rate": null,
@@ -37,38 +73,81 @@
         "low": 0.0,
         "high": 0.0,
         "method": "Student t, 95%"
+      },
+      "mean_repairs": {
+        "n": 10,
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "method": "Student t, 95%"
       }
     },
     "C1": {
       "days": 10,
-      "on_time_rate": {
-        "count": 0,
-        "n": 10,
-        "rate": 0.0,
-        "low": 0,
-        "high": 0.2775327998628892,
+      "parcel_on_time_rate": {
+        "count": 543,
+        "n": 570,
+        "rate": 0.9526315789473684,
+        "low": 0.9319590137786745,
+        "high": 0.9672440536686225,
         "method": "Wilson score, 95%"
+      },
+      "daily_parcel_on_time": {
+        "n": 10,
+        "mean": 0.9526315789473685,
+        "low": 0.9176059717614968,
+        "high": 0.9876571861332402,
+        "method": "Student t, 95%"
+      },
+      "on_time_rate": {
+        "count": 3,
+        "n": 10,
+        "rate": 0.3,
+        "low": 0.10779126740630099,
+        "high": 0.6032218525388546,
+        "method": "Wilson score, 95%"
+      },
+      "parcels_delivered": {
+        "n": 10,
+        "mean": 56.8,
+        "low": 56.347568567440355,
+        "high": 57.25243143255964,
+        "method": "Student t, 95%"
+      },
+      "constraint_violations": {
+        "n": 10,
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "method": "Student t, 95%"
       },
       "total_route_cost": {
         "n": 10,
-        "mean": 1464.3,
-        "low": 1222.7210907778792,
-        "high": 1705.8789092221207,
+        "mean": 2813.6,
+        "low": 2372.3950363430563,
+        "high": 3254.8049636569435,
         "method": "Student t, 95%"
       },
       "rival_interceptions": {
         "n": 10,
-        "mean": 1.2,
-        "low": 0.4611825644216402,
-        "high": 1.9388174355783598,
+        "mean": 3.5,
+        "low": 2.0204423760830474,
+        "high": 4.979557623916953,
+        "method": "Student t, 95%"
+      },
+      "trips": {
+        "n": 10,
+        "mean": 17.3,
+        "low": 15.867300463561138,
+        "high": 18.732699536438865,
         "method": "Student t, 95%"
       },
       "schedule_success_rate": {
-        "count": 10,
+        "count": 7,
         "n": 10,
-        "rate": 1.0,
-        "low": 0.7224672001371107,
-        "high": 0.9999999999999999,
+        "rate": 0.7,
+        "low": 0.39677814746114537,
+        "high": 0.8922087325936989,
         "method": "Wilson score, 95%"
       },
       "mean_reschedules": {
@@ -76,39 +155,82 @@
         "mean": 3.0,
         "low": 3.0,
         "high": 3.0,
+        "method": "Student t, 95%"
+      },
+      "mean_repairs": {
+        "n": 10,
+        "mean": 2.4,
+        "low": 1.3229977685174041,
+        "high": 3.4770022314825955,
         "method": "Student t, 95%"
       }
     },
     "C2": {
       "days": 10,
-      "on_time_rate": {
-        "count": 0,
-        "n": 10,
-        "rate": 0.0,
-        "low": 0,
-        "high": 0.2775327998628892,
+      "parcel_on_time_rate": {
+        "count": 556,
+        "n": 570,
+        "rate": 0.9754385964912281,
+        "low": 0.9591978362216755,
+        "high": 0.9853139129187025,
         "method": "Wilson score, 95%"
+      },
+      "daily_parcel_on_time": {
+        "n": 10,
+        "mean": 0.9754385964912281,
+        "low": 0.9547742546811759,
+        "high": 0.9961029383012803,
+        "method": "Student t, 95%"
+      },
+      "on_time_rate": {
+        "count": 4,
+        "n": 10,
+        "rate": 0.4,
+        "low": 0.16818032970623614,
+        "high": 0.6873262302663417,
+        "method": "Wilson score, 95%"
+      },
+      "parcels_delivered": {
+        "n": 10,
+        "mean": 57.0,
+        "low": 57.0,
+        "high": 57.0,
+        "method": "Student t, 95%"
+      },
+      "constraint_violations": {
+        "n": 10,
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "method": "Student t, 95%"
       },
       "total_route_cost": {
         "n": 10,
-        "mean": 2539.0578310469155,
-        "low": 2082.574534274312,
-        "high": 2995.541127819519,
+        "mean": 2624.3,
+        "low": 2164.5141158134593,
+        "high": 3084.085884186541,
         "method": "Student t, 95%"
       },
       "rival_interceptions": {
         "n": 10,
-        "mean": 1.7,
-        "low": 0.5790205366867636,
-        "high": 2.820979463313236,
+        "mean": 3.6,
+        "low": 2.4714377255696687,
+        "high": 4.728562274430331,
+        "method": "Student t, 95%"
+      },
+      "trips": {
+        "n": 10,
+        "mean": 16.9,
+        "low": 15.863349356759066,
+        "high": 17.93665064324093,
         "method": "Student t, 95%"
       },
       "schedule_success_rate": {
-        "count": 10,
+        "count": 9,
         "n": 10,
-        "rate": 1.0,
-        "low": 0.7224672001371107,
-        "high": 0.9999999999999999,
+        "rate": 0.9,
+        "low": 0.5958499732047615,
+        "high": 0.9821237869049271,
         "method": "Wilson score, 95%"
       },
       "mean_reschedules": {
@@ -116,6 +238,13 @@
         "mean": 3.0,
         "low": 3.0,
         "high": 3.0,
+        "method": "Student t, 95%"
+      },
+      "mean_repairs": {
+        "n": 10,
+        "mean": 2.4,
+        "low": 1.3229977685174041,
+        "high": 3.4770022314825955,
         "method": "Student t, 95%"
       }
     }
@@ -124,61 +253,108 @@
     {
       "instance": "daily",
       "method": "backtracking_mrv_forward_checking",
-      "parcel_count": 11,
+      "parcel_count": 57,
+      "runs": 1,
       "success": true,
-      "assignments_tried": 11,
-      "runtime_seconds": 0.008010299876332283,
-      "steps": null,
-      "violations": null,
-      "initializer": "none"
+      "success_runs": 1,
+      "assignments_tried": 57,
+      "nodes_expanded": 57,
+      "backtracks": 0,
+      "runtime_seconds": 0.44418079999741167,
+      "violations": 0,
+      "steps": null
     },
     {
       "instance": "daily",
       "method": "min_conflicts",
-      "parcel_count": 11,
+      "parcel_count": 57,
+      "runs": 10,
       "success": true,
-      "assignments_tried": 185,
-      "runtime_seconds": 0.010259300004690886,
-      "steps": 0,
-      "violations": 0,
-      "initializer": "cold start: randomized constrained-greedy starts plus min-conflicts repair"
+      "success_runs": 10,
+      "assignments_tried": 956.0,
+      "nodes_expanded": null,
+      "backtracks": null,
+      "runtime_seconds": 0.07041793999960647,
+      "violations": 0.0,
+      "steps": 0.0,
+      "restarts": 0.0
     },
     {
-      "instance": "stress_22",
+      "instance": "daily",
+      "method": "min_conflicts_random_start",
+      "parcel_count": 57,
+      "runs": 10,
+      "success": true,
+      "success_runs": 10,
+      "assignments_tried": 3872.0,
+      "nodes_expanded": null,
+      "backtracks": null,
+      "runtime_seconds": 0.542928290006239,
+      "violations": 0.0,
+      "steps": 256.3,
+      "restarts": 0.0
+    },
+    {
+      "instance": "stress_147",
       "method": "backtracking_mrv_forward_checking",
-      "parcel_count": 22,
+      "parcel_count": 147,
+      "runs": 1,
       "success": true,
-      "assignments_tried": 55,
-      "runtime_seconds": 0.05714259995147586,
-      "steps": null,
-      "violations": null,
-      "initializer": "none"
+      "success_runs": 1,
+      "assignments_tried": 147,
+      "nodes_expanded": 147,
+      "backtracks": 0,
+      "runtime_seconds": 2.4158947999821976,
+      "violations": 0,
+      "steps": null
     },
     {
-      "instance": "stress_22",
+      "instance": "stress_147",
       "method": "min_conflicts",
-      "parcel_count": 22,
+      "parcel_count": 147,
+      "runs": 10,
       "success": true,
-      "assignments_tried": 2220,
-      "runtime_seconds": 0.26349240029230714,
-      "steps": 0,
-      "violations": 0,
-      "initializer": "cold start: randomized constrained-greedy starts plus min-conflicts repair"
+      "success_runs": 10,
+      "assignments_tried": 8546.8,
+      "nodes_expanded": null,
+      "backtracks": null,
+      "runtime_seconds": 1.0900582699949155,
+      "violations": 0.0,
+      "steps": 327.3,
+      "restarts": 0.3
+    },
+    {
+      "instance": "stress_147",
+      "method": "min_conflicts_random_start",
+      "parcel_count": 147,
+      "runs": 10,
+      "success": false,
+      "success_runs": 0,
+      "assignments_tried": 81408.0,
+      "nodes_expanded": null,
+      "backtracks": null,
+      "runtime_seconds": 7.097250429994892,
+      "violations": 7.2,
+      "steps": 5000.0,
+      "restarts": 0.0
     }
   ],
   "risk_route_comparison": {
     "evidence": {
-      "weather": true,
+      "weather": false,
       "rush_hour": true,
-      "congestion": true,
-      "vehicle_breakdown": false,
-      "road_closure": false
+      "sensor_outage": false,
+      "public_event (east area)": true
     },
-    "delay_probability": 0.9915966386554622,
+    "event_area": "east",
+    "delay_probability": 0.5026685520834101,
+    "delay_probability_outside_area": 0.31955338235265285,
+    "risk_factor": 1.91,
     "baseline_status": "success",
     "risk_status": "success",
     "baseline_cost": 183.0,
-    "risk_cost": 366.97480672268915,
+    "risk_cost": 307.84558984214584,
+    "risk_route_real_cost": 184.0,
     "baseline_positions": [
       [
         4,
@@ -403,123 +579,59 @@
         0
       ],
       [
-        4,
-        0
-      ],
-      [
-        5,
-        0
-      ],
-      [
-        6,
-        0
-      ],
-      [
-        6,
+        3,
         1
       ],
       [
-        6,
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
         2
       ],
       [
-        6,
+        1,
         3
       ],
       [
-        6,
+        1,
         4
       ],
       [
-        7,
-        4
-      ],
-      [
-        7,
+        1,
         5
       ],
       [
-        8,
+        0,
         5
       ],
       [
-        9,
-        5
-      ],
-      [
-        10,
-        5
-      ],
-      [
-        11,
-        5
-      ],
-      [
-        10,
-        5
-      ],
-      [
-        10,
+        0,
         6
       ],
       [
-        10,
+        0,
         7
       ],
       [
-        10,
+        0,
         8
       ],
       [
-        10,
+        0,
         9
       ],
       [
-        9,
-        9
-      ],
-      [
-        9,
+        0,
         10
       ],
       [
-        9,
-        11
-      ],
-      [
-        9,
-        12
-      ],
-      [
-        8,
-        12
-      ],
-      [
-        7,
-        12
-      ],
-      [
-        6,
-        12
-      ],
-      [
-        5,
-        12
-      ],
-      [
-        4,
-        12
-      ],
-      [
-        3,
-        12
-      ],
-      [
-        2,
-        12
-      ],
-      [
-        2,
+        0,
         11
       ],
       [
@@ -545,42 +657,163 @@
       [
         1,
         16
+      ],
+      [
+        2,
+        16
+      ],
+      [
+        3,
+        16
+      ],
+      [
+        3,
+        15
+      ],
+      [
+        4,
+        15
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        6,
+        15
+      ],
+      [
+        7,
+        15
+      ],
+      [
+        7,
+        14
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        10,
+        9
+      ],
+      [
+        10,
+        8
+      ],
+      [
+        10,
+        7
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        11,
+        5
       ]
     ],
     "route_changed": true
   },
+  "disruptions": [
+    {
+      "id": "D1",
+      "slot": 3,
+      "type": "rival_swarm",
+      "target": 3
+    },
+    {
+      "id": "D2",
+      "slot": 5,
+      "type": "depot_outage",
+      "target": 1
+    },
+    {
+      "id": "D3",
+      "slot": 9,
+      "type": "vehicle_breakdown",
+      "target": 0
+    }
+  ],
   "assumptions": {
-    "C0": "OEL planner only; all city stops in one route.",
-    "C1": "C0 plus generated CSP schedule solved by MRV and forward checking.",
-    "C2": "C1 plus exact Bayesian delay probability and risk-adjusted terrain costs.",
-    "rival_enabled": true,
-    "disruptions": [
-      {
-        "id": "D1",
-        "type": "power_outage"
-      },
-      {
-        "id": "D2",
-        "type": "weather_change"
-      },
-      {
-        "id": "D3",
-        "type": "vehicle_breakdown"
-      }
-    ],
-    "slot_travel_budget_cost": 150.0,
-    "risk_exposure_by_terrain": [
-      4.0,
-      0.8,
-      1.1,
-      1.2
-    ],
-    "time_windows": "Generated parcels have varied slot windows, enforced by CSP scheduling. On-time requires all planned routes to complete and the final schedule to remain feasible. The 150-unit weighted-cost budget is a planning proxy, not a simulator clock-time threshold.",
-    "event_model": "All three configured disruptions trigger a fresh schedule solve each C1/C2 day; weather, traffic, and breakdown are represented in evidence and event log.",
-    "stress_test": "22 parcels, generated by project_instance.py as the larger stress set; min-conflicts uses randomized constrained-greedy cold starts and then repairs conflicts for at most 5000 local-search steps."
+    "C0": "OEL planner only; no CSP: each free vehicle loads the first ready parcels it can carry.",
+    "C1": "C0 planner plus the CSP schedule (backtracking + MRV + forward checking), rescheduled at each disruption and after failed trips.",
+    "C2": "C1 plus risk-aware costs c * (1 + lambda * P(delay | cell)) from the Bayesian network.",
+    "steps_per_slot": 80,
+    "day_condition_rates": {
+      "weather": 0.25,
+      "rush_hour": 0.35,
+      "vehicle_issue": 0.12,
+      "public_event": 0.5
+    },
+    "areas": {
+      "north": [
+        0,
+        3,
+        0,
+        17
+      ],
+      "east": [
+        2,
+        9,
+        14,
+        16
+      ],
+      "centre": [
+        4,
+        8,
+        5,
+        12
+      ],
+      "south": [
+        8,
+        12,
+        0,
+        12
+      ],
+      "west": [
+        0,
+        12,
+        0,
+        4
+      ]
+    },
+    "rival_swarm": "rival gets `target` extra moves toward the route at the start of each trip in that slot",
+    "depot_outage": "no departures for `target` slots",
+    "vehicle_breakdown": "vehicle V<target> unavailable for the rest of the day"
   },
   "caveats": [
-    "Generated parcel compatibility and weights are classroom assumptions in city_scheduler.py.",
-    "The report's confidence intervals describe seeded simulated days, not real delivery performance."
+    "Parcels, day conditions and cause effects are our documented simulation assumptions.",
+    "Confidence intervals describe seeded simulated days, not real delivery performance."
   ]
 }

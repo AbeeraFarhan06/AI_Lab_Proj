@@ -17,6 +17,13 @@ POLICIES = {
 }
 
 
+def forecast_only_policy(policy, algorithm):
+    """Route detours are A*-only; give other planners the forecast policy with the same horizon."""
+    if policy in POLICIES and POLICIES[policy][1] and algorithm != "astar":
+        return "two_turn" if POLICIES[policy][0] == 2 else "one_turn"
+    return policy
+
+
 @dataclass(frozen=True, slots=True)
 class TacticalChoice:
     action: Action | None

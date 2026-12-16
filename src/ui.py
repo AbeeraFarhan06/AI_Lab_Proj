@@ -1,4 +1,4 @@
-"""Autonomous Delivery Lab desktop dashboard and simulation replay."""
+"""Smart City Delivery Control Tower dashboard and simulation replay."""
 import json
 import csv
 from math import exp
@@ -15,7 +15,7 @@ from src.config import load_rules, make_problem
 from src.demo import prepare_demo_plan, run_demo
 from src.heuristics import distance
 from src.search import HEURISTIC_ALGORITHMS, plan_route
-from src.slip_tactics import POLICIES
+from src.slip_tactics import POLICIES, forecast_only_policy
 
 BG = "#100922"
 PANEL = "#201633"
@@ -168,7 +168,7 @@ class DeliveryUI:
         self.metric_labels = {}
         self.outcome_labels = {}
 
-        root.title("Autonomous Delivery Lab | City ba0a4959")
+        root.title("Smart City Delivery Control Tower | City ba0a4959")
         width = min(1380, root.winfo_screenwidth() - 36)
         height = min(850, root.winfo_screenheight() - 78)
         root.geometry(f"{width}x{height}+10+10")
@@ -240,9 +240,9 @@ class DeliveryUI:
         header.create_oval(1, mid - 20, 42, mid + 20, fill=PURPLE, outline="")
         header.create_polygon(22, mid - 12, 34, mid + 7, 22, mid + 3, 10, mid + 7, fill=INK, outline="")
         header.create_oval(19, mid - 6, 25, mid, fill=TRAIL, outline="")
-        header.create_text(53, title_height / 2, text="Autonomous Delivery Lab", fill=INK,
+        header.create_text(53, title_height / 2, text="Smart City Delivery Control Tower", fill=INK,
                            font=title_font, anchor="w")
-        header.create_text(53, height - subtitle_height / 2, text="CS-370 / ROUTE PLANNING & SIMULATION",
+        header.create_text(53, height - subtitle_height / 2, text="CS-370 / ROUTING · RIVAL · FLEET CSP · RISK · DISPATCHER",
                            fill=MUTED, font=subtitle_font, anchor="w")
         badge = panel(header, padx=10, pady=6)
         self.seed_badge = label(badge, "", mono=True, color=TRAIL)
@@ -356,7 +356,7 @@ class DeliveryUI:
                      highlightthickness=1, font=(MONO, 10)).grid(
                          row=row * 2 + 1, column=col, sticky="ew", padx=2, pady=(1, 3), ipady=2)
 
-        self.section(left, "TWISTS")
+        self.section(left, "OEL TWISTS (ONE VEHICLE)")
         switches = tk.Frame(left, bg=PLANNER_PANEL)
         switches.pack(fill="x")
         for index, (key, title) in enumerate((("fog", "Fog"), ("tolls", "Tolls"),
@@ -464,10 +464,10 @@ class DeliveryUI:
         if snapshot:
             configurations = snapshot.get("configurations", {})
             c2 = configurations.get("C2", {})
-            on_time = c2.get("on_time_rate", {}).get("rate")
+            on_time = (c2.get("parcel_on_time_rate") or c2.get("on_time_rate") or {}).get("rate")
             schedule_rate = c2.get("schedule_success_rate", {}).get("rate")
             risk_query = snapshot.get("risk_route_comparison", {}).get("delay_probability")
-            description = (f"C2 schedule {schedule_rate:.0%} · on time {on_time:.0%}\n"
+            description = (f"C2 schedule {schedule_rate:.0%} · parcels on time {on_time:.0%}\n"
                            f"Delay risk {risk_query:.1%} · {snapshot.get('days', 0)} seeded days"
                            if on_time is not None and schedule_rate is not None and risk_query is not None
                            else "Saved project metrics are incomplete.")
@@ -485,6 +485,8 @@ class DeliveryUI:
         self.project_run_button.pack(fill="x", pady=(4, 0))
         self.button(project_card, "Project control details", self.open_project_snapshot).pack(
             fill="x", pady=(6, 0))
+        self.button(project_card, "Fleet day view (map, trips, risk)", self.open_fleet_day,
+                    primary=True).pack(fill="x", pady=(6, 0))
 
         replay_panel = panel(right)
         replay_panel.pack(fill="both", expand=True, pady=(8, 0))
@@ -529,8 +531,13 @@ class DeliveryUI:
         window.geometry(f"{width}x{height}")
         window.minsize(650, 560)
 
+        # The command box is packed first at the bottom so it stays visible
+        # without scrolling, whatever the window height.
+        composer_holder = tk.Frame(window, bg=BG)
+        composer_holder.pack(side="bottom", fill="x", padx=24, pady=(0, 12))
+        composer_holder.columnconfigure(0, weight=1)
         shell = tk.Frame(window, bg=BG)
-        shell.pack(fill="both", expand=True, padx=10, pady=10)
+        shell.pack(fill="both", expand=True, padx=10, pady=(10, 0))
         page_canvas = tk.Canvas(shell, bg=BG, highlightthickness=0)
         page_scroll = ttk.Scrollbar(shell, orient="vertical", command=page_canvas.yview)
         page_canvas.configure(yscrollcommand=page_scroll.set)
@@ -576,21 +583,14 @@ class DeliveryUI:
         outcome_frame = tk.Frame(card, bg="#251633")
         outcome_frame.grid(row=8, column=0, sticky="ew", pady=(0, 10))
         outcome_frame.columnconfigure(0, weight=1)
-        outcome_value = tk.Text(outcome_frame, height=3, wrap="word", state="disabled",
-                                bg="#251633", fg=TRAIL, relief="flat", padx=0, pady=2,
-                                font=(FONT, 14, "bold"), insertbackground=INK)
-        outcome_scroll = ttk.Scrollbar(outcome_frame, orient="vertical",
-                                       command=outcome_value.yview)
-        outcome_value.configure(yscrollcommand=outcome_scroll.set)
+        # A label that grows with its text: the window's own scrollbar is the
+        # only one, so the outcome is never hidden inside a second scroll box.
+        outcome_value = tk.Label(outcome_frame, text="", bg="#251633", fg=TRAIL, anchor="w",
+                                 justify="left", wraplength=880, font=(FONT, 14, "bold"))
         outcome_value.grid(row=0, column=0, sticky="ew")
-        outcome_scroll.grid(row=0, column=1, sticky="ns")
 
         def set_outcome(text, color=TRAIL):
-            outcome_value.configure(state="normal", fg=color)
-            outcome_value.delete("1.0", "end")
-            outcome_value.insert("1.0", text)
-            outcome_value.configure(state="disabled")
-            outcome_value.yview_moveto(0)
+            outcome_value.configure(text=text, fg=color)
 
         set_outcome("No delivery run has completed yet.")
         result_value = report_field(9, "Tool result", "The executed result will appear here.",
@@ -607,8 +607,8 @@ class DeliveryUI:
         label(card, team_stamp(), size=9, color=MUTED, mono=True,
               bg="#251633").grid(row=13, column=0, pady=(8, 0))
 
-        composer = panel(content, bg=PLANNER_PANEL, padx=10, pady=9)
-        composer.grid(row=1, column=0, sticky="ew", pady=(12, 0))
+        composer = panel(composer_holder, bg=PLANNER_PANEL, padx=10, pady=9)
+        composer.grid(row=0, column=0, sticky="ew")
         composer.columnconfigure(0, weight=1)
         label(composer, "COMMAND", size=9, color=MUTED, bold=True,
               bg=PLANNER_PANEL).grid(row=0, column=0, sticky="w", pady=(0, 5))
@@ -618,7 +618,7 @@ class DeliveryUI:
         entry.grid(row=1, column=0, sticky="ew", padx=(0, 10))
         send_button = self.button(composer, "Run command", lambda: send(), primary=True)
         send_button.grid(row=1, column=1, sticky="ns")
-        status = label(composer, "Ready ? enter a route, simulation, schedule, or risk request",
+        status = label(composer, "Ready — type a route, simulation, schedule, or risk request and press Enter",
                        color=TRAIL, anchor="w", bg=PLANNER_PANEL)
         status.grid(row=2, column=0, columnspan=2, sticky="ew", pady=(6, 0))
         responses = queue.Queue()
@@ -656,18 +656,18 @@ class DeliveryUI:
                 return "break"
             entry.delete("1.0", "end")
             request_value.configure(text=prompt, fg=INK)
-            tool_value.configure(text="Selecting?", fg=ROUTE)
+            tool_value.configure(text="Selecting…", fg=ROUTE)
             arguments_value.configure(text="Waiting for validated tool arguments.", fg=MUTED)
             set_outcome("Delivery outcome is being calculated.", TRAIL)
             result_value.configure(text="The selected project action is running.", fg=TRAIL)
             validation_value.configure(text="Argument validation: in progress", fg=TRAIL)
-            status.configure(text="Selecting the matching project action, validating, and executing?", fg=TRAIL)
+            status.configure(text="Selecting the matching project action, validating, and executing…", fg=TRAIL)
             send_button.configure(state="disabled")
 
             def worker():
                 try:
                     from src.llm.dispatcher import dispatch_request
-                    responses.put(dispatch_request(prompt, defaults=defaults))
+                    responses.put(dispatch_request(prompt))
                 except Exception as error:
                     responses.put({"success": False, "error": f"{type(error).__name__}: {error}"})
 
@@ -700,76 +700,87 @@ class DeliveryUI:
             arguments_value.configure(text=json.dumps(tool_entry.get("arguments", {}), ensure_ascii=False),
                                        fg=MUTED)
             if not tool_entry.get("valid", False):
-                set_outcome("No delivery outcome - arguments were rejected.", RIVAL)
                 response_text = tool_entry.get("validation_error", result.get("error", "Arguments rejected."))
-            elif tool_name == "plan_route" and isinstance(tool_result.get("result"), dict):
-                route = tool_result["result"]
-                self.show_assistant_route(tool_entry.get("arguments", {}), route)
-                set_outcome(f"ROUTE {str(route.get('status', 'unknown')).upper()}",
-                            GREEN if route.get("status") == "success" else RIVAL)
-                response_text = result.get("response") or json.dumps({
-                    "status": route.get("status"), "total_cost": route.get("total_cost"),
-                    "nodes_expanded": route.get("nodes_expanded")}, indent=2)
-            elif tool_name == "simulate":
-                if tool_result.get("tool_execution_success"):
-                    self.show_assistant_episode(tool_entry.get("arguments", {}), tool_result)
-                    episode = tool_result.get("result", {})
-                    outcome = str(episode.get("status", "unknown")).upper()
-                    reason = str(episode.get("reason", "")).replace("_", " ")
-                    delivered = episode.get("delivered_stops", [])
-                    delivered_text = ", ".join(f"P{stop}" for stop in delivered) or "none"
-                    set_outcome(
-                        f"{outcome} - {reason}\n"
-                        f"Parcels delivered: {len(delivered)}/{len(self.problem.delivery_stops)} "
-                        f"({delivered_text})",
-                        GREEN if outcome == "WIN" else RIVAL)
-                    response_text = (
-                        f"{result.get('response', '')}\n"
-                        f"RUN  {episode.get('steps', 0)} steps | {episode.get('slips', 0)} slips | "
-                        f"cost {episode.get('movement_cost', 0):.1f} | "
-                        f"tolls {episode.get('toll_used', 0)} | "
-                        f"replans {episode.get('planning_calls', 0)}\n"
-                        "The main dashboard has been updated and replay is running."
-                    )
-                else:
-                    set_outcome("Simulation did not complete.", RIVAL)
-                    response_text = tool_result.get("error", result.get("response", "Simulation failed."))
+                set_outcome("Not run - the command has an invalid value.\nWhy: " + response_text, RIVAL)
+            elif tool_name == "plan_route" and tool_result.get("positions"):
+                self.show_assistant_route(tool_entry.get("arguments", {}), tool_result)
+                set_outcome(f"ROUTE {str(tool_result.get('status', 'unknown')).upper()} - stops "
+                            f"{tool_result.get('visit_order')}",
+                            GREEN if tool_result.get("success") else RIVAL)
+                response_text = result.get("response", "")
+            elif tool_name == "simulate" and tool_result.get("success"):
+                set_outcome(f"{tool_result['parcels_on_time']}/{tool_result['parcels_total']} parcels on "
+                            f"time ({tool_result['configuration']}, {tool_result['days']} day(s))",
+                            GREEN if tool_result["on_time_rate"] >= 0.9 else RIVAL)
+                lines = [result.get("response", "")]
+                for day in tool_result.get("days_detail", []):
+                    events = ", ".join(f"slot {d['slot']} {d['event'].replace('_', ' ')}"
+                                       for d in day.get("disruptions", []))
+                    lines.append(f"Day {day['day']}: {day['parcels_on_time']}/{day['parcels_total']} on time,"
+                                 f" cost {day['route_cost']:.0f}, interceptions {day['rival_interceptions']},"
+                                 f" event area {day['event_area'] or 'none'} | {events}")
+                response_text = "\n".join(lines)
+            elif tool_name == "reschedule" and tool_result.get("success") is not None:
+                set_outcome("SCHEDULE " + ("FOUND" if tool_result.get("success") else "NOT FOUND"),
+                            GREEN if tool_result.get("success") else RIVAL)
+                trips = "; ".join(f"slot {t['slot']} {t['vehicle_id']}: {t['parcels']}"
+                                  for t in tool_result.get("trips_by_slot", [])[:24])
+                response_text = result.get("response", "") + ("\nTrips: " + trips if trips else "")
             else:
-                set_outcome("No delivery outcome for this request.", MUTED)
+                if tool_name == "query_risk" and tool_result.get("success"):
+                    # Show the risk itself here so it is visible without scrolling.
+                    text = f"P(delay) = {tool_result['percentage']:.1f}%"
+                    if tool_result.get("area_risk"):
+                        area = tool_result["area_risk"]
+                        text = (f"{tool_result['area'].title()} area: {area['without_event']:.1%} delay risk, "
+                                f"{area['with_public_event']:.1%} with a public event")
+                    set_outcome(text, ROUTE)
+                else:
+                    set_outcome("No delivery outcome.", MUTED)
                 response_text = result.get("response") or json.dumps(
                     tool_result, indent=2, ensure_ascii=False, default=str)
             result_value.configure(text=response_text, fg=GREEN if result.get("success") else RIVAL)
             valid = tool_entry.get("valid", False) and result.get("success", False)
+            removed = tool_entry.get("ungrounded_values_removed") or {}
+            removed_text = (f"\nRemoved {len(removed)} value(s) the request never stated: "
+                            + ", ".join(sorted(removed)) if removed else "")
+            if tool_entry.get("llm_tool") and tool_entry.get("llm_tool") != tool_name:
+                removed_text += (f"\nLLM first chose {tool_entry['llm_tool']} (rejected: "
+                                 f"{tool_entry.get('first_attempt_error')}), then {tool_name}.")
+            if tool_entry.get("tool_disagreement"):
+                removed_text += f"\nCheck: the request reads like {tool_entry.get('rule_tool')}."
             validation_value.configure(
                 text=("Argument validation: passed  |  Result returned by selected tool"
                       if valid else "Argument validation passed; tool reported a failure"
-                      if tool_entry.get("valid", False) else "Argument validation: failed"),
+                      if tool_entry.get("valid", False) else "Argument validation: failed")
+                     + removed_text,
                 fg=GREEN if valid else RIVAL)
 
+        entry.bind("<Return>", send)
         entry.bind("<Control-Return>", send)
         entry.focus_set()
 
     def show_assistant_route(self, arguments, route_result):
-        """Show an AI-selected route in the dashboard map and route metrics."""
-        from src.demo import prepare_demo_plan
-        from src.search import plan_route
+        """Show the route returned by the plan_route tool on the dashboard map."""
+        from types import SimpleNamespace
 
-        algorithm = arguments.get("algorithm", "astar")
-        heuristic = arguments.get("heuristic", "custom")
-        weight = arguments.get("weight", 1.7)
-        problem, rules, belief, limits = prepare_demo_plan()
+        from src.demo import prepare_demo_plan
+
+        problem, _, _, _ = prepare_demo_plan()
         self.problem = problem
-        self.plan = plan_route(belief, algorithm=algorithm, heuristic=heuristic,
-                               weight=weight, limits=limits, measure_memory=False)
+        self.plan = SimpleNamespace(
+            states=[SimpleNamespace(position=tuple(cell)) for cell in route_result["positions"]],
+            nodes_expanded=route_result.get("nodes_expanded") or 0,
+            total_cost=route_result.get("travel_cost"))
         self.episode = None
         self.frame_index.set(0)
         self.slider.configure(to=0, state="disabled")
         self.play_button.configure(state="disabled")
-        expanded = route_result.get("nodes_expanded")
+        risk = "risk-aware" if route_result.get("risk_aware") else "plain costs"
         self.run_status.configure(text=f"ROUTE · {route_result.get('status', 'unknown').upper()}")
-        self.run_details.configure(text=(f"Planned by Ask Delivery AI · {algorithm}\n"
-                                         f"Route cost {route_result.get('total_cost', '—')} · "
-                                         f"{expanded if expanded is not None else '—'} nodes"))
+        self.run_details.configure(text=(f"Planned by Ask Delivery AI · A* ({risk})\n"
+                                         f"Stops {route_result.get('visit_order')} · travel cost "
+                                         f"{route_result.get('travel_cost', 0):.0f}"))
         self.draw()
 
     def show_assistant_episode(self, arguments, tool_result):
@@ -801,6 +812,7 @@ class DeliveryUI:
         rules["rival"]["move_period"] = arguments.get(
             "rival_period", rules["rival"]["move_period"])
         if arguments.get("policy") in POLICIES:
+            arguments["policy"] = forecast_only_policy(arguments["policy"], arguments.get("algorithm", "astar"))
             horizon, detours = POLICIES[arguments["policy"]]
             rules["simulation"]["tactical_horizon"] = horizon
             rules["simulation"]["threat_detours"] = detours
@@ -918,7 +930,9 @@ class DeliveryUI:
             box = tk.Frame(configuration_frame, bg="#342447", padx=12, pady=10,
                            highlightbackground="#50376d", highlightthickness=1)
             box.grid(row=0, column=index, sticky="nsew", padx=(0 if index == 0 else 6, 0))
-            rate = summary.get("on_time_rate") or {}
+            rate = summary.get("parcel_on_time_rate") or summary.get("on_time_rate") or {}
+            day_rate = summary.get("on_time_rate") or {}
+            violations = summary.get("constraint_violations") or {}
             cost = summary.get("total_route_cost") or {}
             intercepted = summary.get("rival_interceptions") or {}
             scheduled = summary.get("schedule_success_rate") or {}
@@ -931,8 +945,11 @@ class DeliveryUI:
                              if scheduled else "not scheduled")
             label(box, str(name), size=12, color=ROUTE if name == "C2" else INK,
                   bold=True, bg="#342447").pack(anchor="w", pady=(0, 5))
-            label(box, f"On time  {rate_text}\nRoute cost  {cost_text}\n"
+            label(box, f"Parcels on time  {rate_text}\n"
+                       f"Days fully on time  {metric_value(day_rate, 'rate'):.0%}\n"
+                       f"Route cost  {cost_text}\n"
                        f"Interceptions  {metric_value(intercepted, 'mean'):.2f}\n"
+                       f"CSP rule violations  {metric_value(violations, 'mean'):.1f}\n"
                        f"Schedule success  {schedule_text}",
                   size=9, color=INK, bg="#342447", justify="left", anchor="w").pack(fill="x")
 
@@ -951,7 +968,12 @@ class DeliveryUI:
         if latest:
             trial_status = latest.get("route_status", "not recorded")
             trial_reason = str(latest.get("route_reason", "")).replace("_", " ")
-            trial_text = (f"Latest {latest_name} trial, day {latest.get('day', '?')}   |   "
+            try:
+                day_label = (f"day {int(latest['day']) - int(snapshot.get('base_seed')) + 1} "
+                             f"(seed {latest['day']})")
+            except (KeyError, TypeError, ValueError):
+                day_label = f"seed {latest.get('day', '?')}"
+            trial_text = (f"Latest {latest_name} trial, {day_label}   |   "
                           f"route {trial_status} ({trial_reason})   |   "
                           f"cost {metric_value(latest, 'route_cost'):.1f}   |   "
                           f"interceptions {latest.get('rival_interceptions', '?')}   |   "
@@ -973,7 +995,8 @@ class DeliveryUI:
 
         groups = {}
         for item in schedule:
-            key = (int(item.get("time_slot", 0)) + 1, item.get("vehicle_id", "?"))
+            # Slots are numbered 0-11, as in the instance's disruption slots.
+            key = (int(item.get("time_slot", 0)), item.get("vehicle_id", "?"))
             groups.setdefault(key, []).append(item)
         if groups:
             table_frame = tk.Frame(content, bg="#251633")
@@ -995,7 +1018,7 @@ class DeliveryUI:
             for index, ((slot, vehicle), items) in enumerate(sorted(groups.items())):
                 table.insert("", "end", values=(slot, vehicle,
                              ", ".join(item.get("parcel_id", "") for item in items),
-                             ", ".join(sorted({item.get("destination", "") for item in items}))),
+                             ", ".join(sorted({"S" + str(item.get("destination", ""))[1:] for item in items}))),
                              tags=("even" if index % 2 == 0 else "odd",))
         else:
             label(content, "No parcel assignments were produced for this run.", color=MUTED,
@@ -1031,7 +1054,7 @@ class DeliveryUI:
                                 highlightbackground="#50376d", highlightthickness=1)
                 card.grid(row=row, column=column, sticky="nsew",
                           padx=(0 if column == 0 else 6, 0), pady=(0, 6))
-                label(card, f"Epoch {event.get('epoch', index + 1)}", size=10, color=MUTED,
+                label(card, f"Slot {event.get('slot', event.get('epoch', index + 1))}", size=10, color=MUTED,
                       bold=True, bg="#342447").pack(anchor="w")
                 label(card, event_name, size=10, color=INK, bg="#342447").pack(anchor="w", pady=3)
                 label(card, "Reschedule: PASS" if success else "Reschedule: FAIL",
@@ -1044,6 +1067,11 @@ class DeliveryUI:
 
         label(content, team_stamp(), color=MUTED, size=9, mono=True,
               bg="#251633").grid(row=12, column=0, pady=(20, 0))
+
+    def open_fleet_day(self):
+        """Task 4 view: one simulated day of all vehicles on the map."""
+        from src.fleet_view import open_fleet_day
+        open_fleet_day(self.root)
 
     def run_project_evaluation(self):
         if self.project_running:
@@ -1142,7 +1170,11 @@ class DeliveryUI:
         self.run_status.configure(text="Planning and simulating…")
         self.run_details.configure(text="")
         algorithm, heuristic = self.algorithm.get(), self.heuristic.get()
-        horizon, detours = POLICIES[self.selected_policy()]
+        policy = forecast_only_policy(self.selected_policy(), algorithm)
+        if policy != self.selected_policy():
+            # Route detours are A*-only; show the forecast-only policy actually used.
+            self.policy.set(POLICY_LABELS[policy])
+        horizon, detours = POLICIES[policy]
         run_config = {
             "algorithm": algorithm,
             "slip": slip,
@@ -1320,7 +1352,7 @@ class DeliveryUI:
         x = (width + ruler - cols * cell) / 2
         y = (height + header - legend + ruler - rows * cell) / 2
         right, bottom = x + cols * cell, y + rows * cell
-        c.create_text(12, 13, text=f"CITY {rows} × {cols}  /  REPLAY", anchor="w", fill=MUTED,
+        c.create_text(12, 13, text=f"CITY {rows} × {cols}  /  OEL REPLAY · ONE VEHICLE, STOPS 1-5", anchor="w", fill=MUTED,
                       font=(MONO, 10, "bold"))
         trace = self.episode["trace"] if self.episode else []
         index = min(self.frame_index.get(), len(trace))
@@ -1396,13 +1428,13 @@ class DeliveryUI:
             title, value, color = "PARCEL HEALTH", "Off", MUTED
         else:
             health = frame["state"]["fragile_health"] if frame else fragile.initial_health
-            title = f"P{fragile.stop_id} HEALTH"
+            title = f"STOP {fragile.stop_id} PARCEL"
             value = f"{health}/{fragile.initial_health}"
             color = RIVAL if health <= fragile.damage_per_entry else ROUTE
             if fragile.stop_id in delivered:
-                title, color = f"P{fragile.stop_id} DELIVERED", GREEN
+                title, color = f"STOP {fragile.stop_id} DELIVERED", GREEN
             elif health == 0:
-                title = f"P{fragile.stop_id} BROKEN"
+                title = f"STOP {fragile.stop_id} BROKEN"
         self.health_heading.configure(text=title)
         self.metric_labels["health"].configure(text=value, fg=color)
 

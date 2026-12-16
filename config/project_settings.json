@@ -1,5 +1,6 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "source": "oel_instance.py --project (make_project_extension)",
   "instance_id": "ba0a4959",
   "team": [
     {
@@ -18,43 +19,154 @@
   "project": {
     "fleet": {
       "vehicle_count": 5,
-      "vehicle_capacity": 13,
-      "charging_bays": 1
+      "vehicle_capacity": 6,
+      "vehicle_capabilities": [
+        [
+          "standard"
+        ],
+        [
+          "standard",
+          "cold_chain"
+        ],
+        [
+          "standard",
+          "hazmat",
+          "cold_chain"
+        ],
+        [
+          "standard",
+          "hazmat",
+          "cold_chain"
+        ],
+        [
+          "standard",
+          "hazmat"
+        ]
+      ],
+      "charging_bays": 1,
+      "depot_departures_per_slot": 3
     },
     "parcels": {
       "classes": [
         "standard",
-        "fragile",
-        "cold_chain",
-        "hazmat"
+        "hazmat",
+        "cold_chain"
       ],
-      "parcels_per_day": 11,
-      "stress_test_size": 22
+      "special_classes": [
+        "hazmat",
+        "cold_chain"
+      ],
+      "parcels_per_day": 57,
+      "stress_test_size": 147,
+      "time_window_width_slots": 4,
+      "weight": 1,
+      "class_mix": {
+        "standard": 0.6,
+        "special_each": 0.2
+      }
     },
     "schedule": {
-      "time_slots": 7
+      "time_slots": 12,
+      "slot_travel_budget": 150.0
+    },
+    "tolls": {
+      "vehicle_daily_budget": 32
     },
     "risk": {
       "additional_causes": [
-        "vehicle_breakdown",
-        "road_closure"
+        "public_event",
+        "sensor_outage"
       ],
-      "risk_factor": 0.53
+      "risk_factor": 1.91
     },
     "disruptions": [
       {
         "id": "D1",
-        "type": "power_outage"
+        "slot": 3,
+        "type": "rival_swarm",
+        "target": 3
       },
       {
         "id": "D2",
-        "type": "weather_change"
+        "slot": 5,
+        "type": "depot_outage",
+        "target": 1
       },
       {
         "id": "D3",
-        "type": "vehicle_breakdown"
+        "slot": 9,
+        "type": "vehicle_breakdown",
+        "target": 0
       }
     ]
+  },
+  "official_extension": {
+    "fleet_size": 5,
+    "vehicle_capacity": 6,
+    "vehicle_capabilities": [
+      [
+        "standard"
+      ],
+      [
+        "standard",
+        "cold_chain"
+      ],
+      [
+        "standard",
+        "hazmat",
+        "cold_chain"
+      ],
+      [
+        "standard",
+        "hazmat",
+        "cold_chain"
+      ],
+      [
+        "standard",
+        "hazmat"
+      ]
+    ],
+    "special_parcel_classes": [
+      "hazmat",
+      "cold_chain"
+    ],
+    "parcels_per_day": 57,
+    "stress_test_parcels": 147,
+    "horizon_slots": 12,
+    "time_window_width_slots": 4,
+    "charging_bays": 1,
+    "bn_extra_causes": [
+      "public_event",
+      "sensor_outage"
+    ],
+    "risk_lambda": 1.91,
+    "disruptions": [
+      {
+        "slot": 3,
+        "type": "rival_swarm",
+        "target": 3
+      },
+      {
+        "slot": 5,
+        "type": "depot_outage",
+        "target": 1
+      },
+      {
+        "slot": 9,
+        "type": "vehicle_breakdown",
+        "target": 0
+      }
+    ]
+  },
+  "design_assumptions": {
+    "depot_departures_per_slot": 3,
+    "slot_travel_budget": 150.0,
+    "vehicle_daily_toll_budget": 32,
+    "parcel_weight": 1,
+    "class_mix": {
+      "standard": 0.6,
+      "special_each": 0.2
+    }
   },
   "generation_seed": 13405607890440476270
 }

@@ -1,10 +1,15 @@
 """Learn and query a delivery-delay Bayesian network from seeded simulations.
 
-The binary variables are weather, rush hour, congestion, the two risk causes
-selected in project_settings.json, and delivery delay. Training observations
-come from the project's delivery simulator. Scenario-generation rates and the
-deadline used to label a delayed delivery are documented assumptions, not
-measurements of a real city.
+Binary variables: weather, rush hour, congestion, the two extra causes of the
+instance (``bn_extra_causes``; ours are public_event and sensor_outage) and
+delivery delay. Each extra cause acts either on congestion (a public event or
+roadworks fill the streets) or directly on the delivery (a sensor outage,
+driver fatigue or a vehicle in poor condition slows the vehicle itself).
+
+Every training row is one run of our delivery simulator (rival off, so the
+label measures lateness, not interception). A run is *delayed* when it takes
+more simulator steps than the deadline. Scenario rates, cause effects and the
+deadline are documented assumptions, not measurements of a real city.
 """
 
 from __future__ import annotations
@@ -50,11 +55,27 @@ CONGESTION_BASE_RATE = 0.08
 CONGESTION_WEATHER_EFFECT = 0.20
 CONGESTION_RUSH_EFFECT = 0.40
 CAUSE_BASE_RATES = {
-    "vehicle_breakdown": 0.04,
-    "road_closure": 0.04,
-    "equipment_failure": 0.035,
-    "power_outage": 0.025,
+    "public_event": 0.15,
+    "roadworks": 0.15,
+    "sensor_outage": 0.12,
+    "driver_fatigue": 0.12,
+    "vehicle_condition": 0.12,
 }
+# Where each extra cause enters the network (all five causes the instructor's
+# generator can assign, so a changed instance still works).
+CAUSE_ROLE = {
+    "public_event": CONGESTION,
+    "roadworks": CONGESTION,
+    "sensor_outage": DELIVERY_DELAY,
+    "driver_fatigue": DELIVERY_DELAY,
+    "vehicle_condition": DELIVERY_DELAY,
+}
+CONGESTION_CAUSE_EFFECT = 0.40
+# The deadline: a run is late when it needs more than this many steps more
+# than the planned route: 1.5 x the 47-step baseline + 12 = 83 steps, about
+# the 90th percentile of clear, off-peak runs (slips alone make runs longer).
+DEADLINE_FACTOR = 1.5
+DEADLINE_SLACK = 12
 LAPLACE_ALPHA = 1.0
 SIMULATION_ASSUMPTIONS = {
     "weather_probability": WEATHER_RATE,
@@ -63,14 +84,14 @@ SIMULATION_ASSUMPTIONS = {
         "min(0.95, 0.08 + 0.20 * weather + 0.40 * rush_hour)"
     ),
     "risk_cause_probabilities": CAUSE_BASE_RATES,
-    "weather_effect": "Adds 0.15 to simulator slip probability, capped at 0.65.",
-    "traffic_wait_probability": (
-        "min(0.80, 0.02 + 0.12 * rush_hour + 0.35 * congestion)"
-    ),
-    "delay_label": (
-        "Simulator status is not win, or elapsed steps exceed max(baseline + 10, "
-        "ceil(1.35 * baseline))."
-    ),
+    "cause_roles": CAUSE_ROLE,
+    "congestion_cause_effect": "a congestion-role cause adds 0.40 to P(congestion)",
+    "weather_effect": "Adds 0.08 to simulator slip probability.",
+    "traffic_wait_probability": "min(0.80, 0.02 + 0.20 * congestion + 0.10 * driver_fatigue)",
+    "sensor_outage_effect": "fog on (sees 2 cells) and 4 recalibration steps are added",
+    "vehicle_condition_effect": "8 extra steps",
+    "rival": "disabled in training runs, so delay measures lateness only",
+    "delay_label": "Run not finished, or elapsed steps > ceil(1.5 * baseline) + 12 (= 83).",
 }
 
 
@@ -98,22 +119,27 @@ def risk_causes(settings=None):
 
 
 def variables_for(causes):
-    return (WEATHER, RUSH_HOUR, CONGESTION, *causes, DELIVERY_DELAY)
+    """Variables in topological order (causes come before congestion)."""
+    return (WEATHER, RUSH_HOUR, *causes, CONGESTION, DELIVERY_DELAY)
+
+
+def cause_role(cause):
+    return CAUSE_ROLE.get(cause, DELIVERY_DELAY)
 
 
 def graph_edges(causes):
-    """Return the acyclic causal graph, in stable parent-ordering order."""
+    """Return the acyclic causal graph, in stable parent-ordering order.
+
+    weather -> congestion <- rush hour;  congestion -> delay <- weather;
+    each extra cause -> congestion or -> delay (``CAUSE_ROLE``).
+    """
     if len(causes) != 2 or len(set(causes)) != 2:
         raise ValueError("Exactly two distinct risk causes are required.")
-    return (
-        (WEATHER, CONGESTION),
-        (RUSH_HOUR, CONGESTION),
-        (WEATHER, DELIVERY_DELAY),
-        (RUSH_HOUR, DELIVERY_DELAY),
-        (CONGESTION, DELIVERY_DELAY),
-        (causes[0], DELIVERY_DELAY),
-        (causes[1], DELIVERY_DELAY),
-    )
+    edges = [(WEATHER, CONGESTION), (RUSH_HOUR, CONGESTION)]
+    edges += [(cause, CONGESTION) for cause in causes if cause_role(cause) == CONGESTION]
+    edges += [(WEATHER, DELIVERY_DELAY), (CONGESTION, DELIVERY_DELAY)]
+    edges += [(cause, DELIVERY_DELAY) for cause in causes if cause_role(cause) == DELIVERY_DELAY]
+    return tuple(edges)
 
 
 def parents_for(causes):
@@ -285,7 +311,7 @@ def rejection_sampling(fitted, variable, evidence=None, *, samples=1000, seed=42
 
     rng = random.Random(seed)
     parents = fitted.parents
-    topological = [WEATHER, RUSH_HOUR, CONGESTION, *fitted.causes, DELIVERY_DELAY]
+    topological = list(fitted.variables)
     accepted = 0
     event_count = 0
     started = perf_counter()
@@ -310,45 +336,54 @@ def rejection_sampling(fitted, variable, evidence=None, *, samples=1000, seed=42
     }
 
 
+def _posterior(fitted, target, evidence):
+    """P(target = True | evidence) by exact inference."""
+    return exact_probability(fitted, target, evidence, event_value=True)
+
+
 def explaining_away_queries(fitted):
-    """Compare cause-a probability with and without observing cause-b."""
-    cause_a, cause_b = fitted.causes
-    # Query variable cannot be part of evidence: move delay to the query and
-    # condition on a positive delay by using joint conditional probabilities.
-    # P(A | D, W, R, C) = P(A,D | W,R,C) / P(D | W,R,C).
-    context = {WEATHER: True, RUSH_HOUR: True, CONGESTION: True}
-    numerator = exact_joint_probability(
-        fitted, {cause_a: True, DELIVERY_DELAY: True}, context
-    )
-    denominator = exact_probability(
-        fitted, DELIVERY_DELAY, context, event_value=True
-    )
-    with_a_unknown = numerator / denominator if denominator else None
-    numerator_with_b = exact_joint_probability(
-        fitted,
-        {cause_a: True, DELIVERY_DELAY: True, cause_b: True},
-        context,
-    )
-    denominator_with_b = exact_joint_probability(
-        fitted, {DELIVERY_DELAY: True, cause_b: True}, context
-    )
-    with_b_observed = (
-        numerator_with_b / denominator_with_b if denominator_with_b else None
-    )
-    return {
-        "target_cause": cause_a,
-        "explaining_cause": cause_b,
-        "context": context,
-        "probability_target_given_delay": with_a_unknown,
-        "probability_target_given_delay_and_other_cause": with_b_observed,
-        "interpretation": (
-            "Conditioning on the other observed cause explains part of the "
-            "delay, reducing the posterior probability of the target cause."
-            if with_a_unknown is not None and with_b_observed is not None
-            and with_b_observed < with_a_unknown
-            else "Compare the two posterior probabilities for this fitted data."
-        ),
-    }
+    """Explaining away between two parents of the same child.
+
+    For each extra cause C with child X (delay or congestion) and another
+    parent O of X: compare P(C | X) with P(C | X, O). Observing O explains X,
+    so the posterior of C drops although C and O are independent a priori.
+    """
+    results = []
+    for cause in fitted.causes:
+        child = cause_role(cause)
+        other = CONGESTION if child == DELIVERY_DELAY else RUSH_HOUR
+        prior = _posterior(fitted, cause, {})
+        given_child = _posterior(fitted, cause, {child: True})
+        given_both = _posterior(fitted, cause, {child: True, other: True})
+        results.append({
+            "target_cause": cause,
+            "observed_effect": child,
+            "explaining_cause": other,
+            "prior": prior,
+            "probability_target_given_effect": given_child,
+            "probability_target_given_effect_and_other_cause": given_both,
+            "explains_away": given_both < given_child,
+            "interpretation": (
+                f"Seeing {child.replace('_', ' ')} raises P({cause}) from {prior:.3f} to "
+                f"{given_child:.3f}; also seeing {other.replace('_', ' ')} explains the "
+                f"{child.replace('_', ' ')} and lowers it to {given_both:.3f}."),
+        })
+    return results
+
+
+QUERY_SPECS = {
+    "delay_given_rain_and_rush_hour": {WEATHER: True, RUSH_HOUR: True},
+    "delay_given_clear_off_peak": {WEATHER: False, RUSH_HOUR: False},
+    "delay_given_congestion": {CONGESTION: True},
+}
+
+
+def query_specs(fitted):
+    specs = dict(QUERY_SPECS)
+    for cause in fitted.causes:
+        # Congestion left unobserved: the network fills in the missing value.
+        specs[f"delay_given_{cause}"] = {cause: True}
+    return specs
 
 
 def exact_joint_probability(fitted, assignments, evidence=None):
@@ -387,37 +422,13 @@ def _factor_probability(factor, assignment):
 
 
 def standard_queries(fitted):
-    """Run three assignment-aligned risk queries and an explaining-away query."""
-    cause_a, cause_b = fitted.causes
-    queries = {
-        "delay_given_congestion": {
-            "variable": DELIVERY_DELAY,
-            "evidence": {CONGESTION: True},
-        },
-        "delay_given_bad_weather_and_rush_hour": {
-            "variable": DELIVERY_DELAY,
-            "evidence": {WEATHER: True, RUSH_HOUR: True},
-        },
-        "delay_given_cause_and_congestion": {
-            "variable": DELIVERY_DELAY,
-            "evidence": {cause_a: True, CONGESTION: True},
-        },
-        "delay_given_other_cause_and_congestion": {
-            "variable": DELIVERY_DELAY,
-            "evidence": {cause_b: True, CONGESTION: True},
-        },
-    }
+    """Exact delay queries plus the explaining-away queries."""
     results = {}
-    for name, query in queries.items():
-        results[name] = {
-            **query,
-            "probability": exact_probability(
-                fitted,
-                query["variable"],
-                query["evidence"],
-                event_value=True,
-            ),
-        }
+    for name, evidence in query_specs(fitted).items():
+        results[name] = {"variable": DELIVERY_DELAY, "evidence": evidence,
+                         "probability": exact_probability(fitted, DELIVERY_DELAY, evidence, True)}
+    results["delay_no_evidence"] = {"variable": DELIVERY_DELAY, "evidence": {},
+                                    "probability": exact_probability(fitted, DELIVERY_DELAY, {}, True)}
     return {"queries": results, "explaining_away": explaining_away_queries(fitted)}
 
 
@@ -436,6 +447,7 @@ def _make_risk_simulation_context():
     )
     rules = deepcopy(load_rules())
     rules["fog"]["enabled"] = False
+    rules["fog"]["radius"] = 2
     rules["rival"]["enabled"] = False
     rules["fragile"]["enabled"] = False
     rules["tolls"]["enabled"] = False
@@ -466,47 +478,35 @@ def simulate_risk_observation(seed, causes, context=None):
 
     weather = rng.random() < WEATHER_RATE
     rush_hour = rng.random() < RUSH_HOUR_RATE
+    event_flags = {cause: rng.random() < _cause_rate(cause) for cause in causes}
+    congestion_push = sum(CONGESTION_CAUSE_EFFECT for cause, on in event_flags.items()
+                          if on and cause_role(cause) == CONGESTION)
     p_congestion = min(
         0.95,
         CONGESTION_BASE_RATE
         + CONGESTION_WEATHER_EFFECT * int(weather)
-        + CONGESTION_RUSH_EFFECT * int(rush_hour),
+        + CONGESTION_RUSH_EFFECT * int(rush_hour)
+        + congestion_push,
     )
     congestion = rng.random() < p_congestion
-    event_flags = {
-        cause: rng.random() < _cause_rate(cause)
-        for cause in causes
-    }
 
     rules = deepcopy(base_rules)
     rules["slip"]["probability"] = min(
         0.65,
-        rules["slip"]["probability"] + 0.15 * int(weather),
+        rules["slip"]["probability"] + 0.08 * int(weather),
     )
     traffic_wait_probability = min(
         0.80,
-        0.02 + 0.12 * int(rush_hour) + 0.35 * int(congestion),
+        0.02 + 0.20 * int(congestion) + 0.10 * int(event_flags.get("driver_fatigue", False)),
     )
-    initial_delay_steps = sum(
-        10 if cause in ("vehicle_breakdown", "equipment_failure")
-        else 8 if cause == "power_outage"
-        else 0
-        for cause, occurred in event_flags.items() if occurred
-    )
-
+    initial_delay_steps = 0
+    if event_flags.get("sensor_outage", False):
+        rules["fog"]["enabled"] = True      # sees only cells within 2 steps
+        initial_delay_steps += 4            # recalibration
+    if event_flags.get("vehicle_condition", False):
+        initial_delay_steps += 8
     problem = base_problem
-    if event_flags.get("road_closure", False):
-        closed_cell = rng.choice(closures)
-        closed_grid = np.array(base_grid, copy=True)
-        closed_grid[closed_cell] = -1
-        problem = DeliveryProblem(
-            grid=closed_grid,
-            terrain_costs=terrain_costs,
-            start=base_problem.start,
-            delivery_stops=base_problem.delivery_stops,
-        )
-    else:
-        closed_cell = None
+    closed_cell = None
 
     episode_seed = rng.randrange(0, 2**32)
     episode = simulate_episode(
@@ -520,7 +520,7 @@ def simulate_risk_observation(seed, causes, context=None):
         traffic_wait_probability=traffic_wait_probability,
         initial_delay_steps=initial_delay_steps,
     )
-    deadline = max(baseline_steps + 10, math.ceil(baseline_steps * 1.35))
+    deadline = math.ceil(baseline_steps * DEADLINE_FACTOR) + DEADLINE_SLACK
     delayed = episode["status"] != "win" or episode["elapsed_steps"] > deadline
     row = {
         WEATHER: weather,
@@ -637,19 +637,12 @@ def _evidence_matches(sample, evidence):
 
 def evaluate_exact_vs_sampling(fitted, sample_sizes=(1000, 100000), seed=42):
     """Compare exact pgmpy queries with the custom rejection sampler."""
-    query_specs = {
-        "delay_given_congestion": {CONGESTION: True},
-        "delay_given_bad_weather_and_rush_hour": {
-            WEATHER: True,
-            RUSH_HOUR: True,
-        },
-        f"delay_given_{fitted.causes[0]}_and_congestion": {
-            fitted.causes[0]: True,
-            CONGESTION: True,
-        },
-    }
+    specs = query_specs(fitted)
+    query_specs_ = {name: specs[name] for name in
+                    ("delay_given_rain_and_rush_hour", "delay_given_congestion",
+                     f"delay_given_{fitted.causes[1]}")}
     results = {}
-    for number, (name, evidence) in enumerate(query_specs.items()):
+    for number, (name, evidence) in enumerate(query_specs_.items()):
         exact = exact_probability(fitted, DELIVERY_DELAY, evidence, True)
         results[name] = {
             "query": DELIVERY_DELAY,
@@ -681,30 +674,22 @@ def draw_network(fitted, output_path=GRAPH_PATH):
     import matplotlib.pyplot as plt
 
     figure, axis = plt.subplots(figsize=(10, 5.8))
-    positions = {
-        WEATHER: (0.08, 0.78),
-        RUSH_HOUR: (0.08, 0.25),
-        CONGESTION: (0.43, 0.78),
-        fitted.causes[0]: (0.43, 0.35),
-        fitted.causes[1]: (0.43, 0.08),
-        DELIVERY_DELAY: (0.84, 0.48),
-    }
-    labels = {
-        WEATHER: "Weather",
-        RUSH_HOUR: "Rush hour",
-        CONGESTION: "Congestion",
-        fitted.causes[0]: fitted.causes[0].replace("_", " ").title(),
-        fitted.causes[1]: fitted.causes[1].replace("_", " ").title(),
-        DELIVERY_DELAY: "Delivery delay",
-    }
+    to_congestion = [c for c in fitted.causes if cause_role(c) == CONGESTION]
+    to_delay = [c for c in fitted.causes if cause_role(c) == DELIVERY_DELAY]
+    positions = {WEATHER: (0.10, 0.82), RUSH_HOUR: (0.10, 0.50),
+                 CONGESTION: (0.48, 0.50), DELIVERY_DELAY: (0.88, 0.50)}
+    for index, cause in enumerate(to_congestion):
+        positions[cause] = (0.10, 0.18) if index == 0 else (0.30, 0.95)
+    for index, cause in enumerate(to_delay):
+        positions[cause] = (0.48, 0.12) if index == 0 else (0.70, 0.90)
+    labels = {variable: variable.replace("_", " ").capitalize() for variable in positions}
     for parent, child in graph_edges(fitted.causes):
-        x1, y1 = positions[parent]
-        x2, y2 = positions[child]
+        bend = -0.30 if (parent, child) == (WEATHER, DELIVERY_DELAY) else 0.0
         axis.annotate(
-            "", xy=(x2 - 0.085, y2), xytext=(x1 + 0.085, y1),
-            arrowprops={"arrowstyle": "->", "color": "#526174", "lw": 1.5,
-                        "shrinkA": 8, "shrinkB": 8,
-                        "connectionstyle": "arc3,rad=0.05"},
+            "", xy=positions[child], xytext=positions[parent],
+            arrowprops={"arrowstyle": "-|>", "color": "#526174", "lw": 1.5,
+                        "shrinkA": 30, "shrinkB": 46, "mutation_scale": 14,
+                        "connectionstyle": f"arc3,rad={bend}"},
         )
     for variable, (x, y) in positions.items():
         axis.text(

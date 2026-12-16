@@ -29,16 +29,16 @@
       },
       "runtime_seconds": {
         "n": 30,
-        "mean": 0.0696262533320502,
-        "low": 0.04559752285735444,
-        "high": 0.09365498380674597,
+        "mean": 0.11775803666484232,
+        "low": 0.06914657258300796,
+        "high": 0.16636950074667667,
         "method": "Student t, 95%"
       },
       "peak_memory_bytes": {
         "n": 30,
-        "mean": 113966.13333333333,
-        "low": 86754.22506637254,
-        "high": 141178.04160029412,
+        "mean": 113805.86666666667,
+        "low": 86687.30563582655,
+        "high": 140924.4276975068,
         "method": "Student t, 95%"
       },
       "total_cost": {
@@ -98,16 +98,16 @@
       },
       "runtime_seconds": {
         "n": 30,
-        "mean": 0.06386595666602564,
-        "low": 0.04261601908713354,
-        "high": 0.08511589424491774,
+        "mean": 0.11048464333386315,
+        "low": 0.06421344970357545,
+        "high": 0.15675583696415085,
         "method": "Student t, 95%"
       },
       "peak_memory_bytes": {
         "n": 30,
-        "mean": 111025.6,
-        "low": 80052.03304564346,
-        "high": 141999.16695435654,
+        "mean": 110388.8,
+        "low": 79610.82420723324,
+        "high": 141166.77579276677,
         "method": "Student t, 95%"
       },
       "total_cost": {
@@ -168,16 +168,16 @@
       },
       "runtime_seconds": {
         "n": 30,
-        "mean": 0.3065396033324456,
-        "low": 0.18919534598102328,
-        "high": 0.42388386068386796,
+        "mean": 0.5201465200002228,
+        "low": 0.2945212444045352,
+        "high": 0.7457717955959103,
         "method": "Student t, 95%"
       },
       "peak_memory_bytes": {
         "n": 30,
-        "mean": 28929.066666666666,
-        "low": 26460.68712901838,
-        "high": 31397.44620431495,
+        "mean": 28920.266666666666,
+        "low": 26451.1224792738,
+        "high": 31389.410854059533,
         "method": "Student t, 95%"
       },
       "total_cost": {
@@ -238,16 +238,16 @@
       },
       "runtime_seconds": {
         "n": 30,
-        "mean": 0.5969035100017208,
-        "low": 0.5093134302535232,
-        "high": 0.6844935897499185,
+        "mean": 1.012361733331151,
+        "low": 0.7933342867897066,
+        "high": 1.2313891798725953,
         "method": "Student t, 95%"
       },
       "peak_memory_bytes": {
         "n": 30,
-        "mean": 16300.0,
-        "low": 15833.272758781613,
-        "high": 16766.727241218385,
+        "mean": 16289.866666666667,
+        "low": 15822.541868686329,
+        "high": 16757.191464647007,
         "method": "Student t, 95%"
       },
       "total_cost": {
@@ -307,16 +307,16 @@
       },
       "runtime_seconds": {
         "n": 30,
-        "mean": 0.004664083333530774,
-        "low": 0.004168831785459687,
-        "high": 0.00515933488160186,
+        "mean": 0.007487703331086474,
+        "low": 0.005840779896739725,
+        "high": 0.009134626765433224,
         "method": "Student t, 95%"
       },
       "peak_memory_bytes": {
         "n": 30,
-        "mean": 19041.333333333332,
-        "low": 18180.63652948574,
-        "high": 19902.030137180926,
+        "mean": 19023.466666666667,
+        "low": 18161.763741291128,
+        "high": 19885.169592042206,
         "method": "Student t, 95%"
       },
       "total_cost": {
@@ -376,16 +376,16 @@
       },
       "runtime_seconds": {
         "n": 30,
-        "mean": 0.0527832900028443,
-        "low": 0.03418689290609972,
-        "high": 0.07137968709958888,
+        "mean": 0.08571112666880557,
+        "low": 0.05186359801369307,
+        "high": 0.11955865532391806,
         "method": "Student t, 95%"
       },
       "peak_memory_bytes": {
         "n": 30,
-        "mean": 91589.06666666667,
-        "low": 64625.68488336497,
-        "high": 118552.44844996836,
+        "mean": 91623.46666666666,
+        "low": 64606.01417292242,
+        "high": 118640.91916041091,
         "method": "Student t, 95%"
       },
       "total_cost": {
@@ -445,16 +445,16 @@
       },
       "runtime_seconds": {
         "n": 30,
-        "mean": 0.044401286665621834,
-        "low": 0.027247118460867806,
-        "high": 0.061555454870375864,
+        "mean": 0.07075035333497605,
+        "low": 0.040727475674859015,
+        "high": 0.10077323099509308,
         "method": "Student t, 95%"
       },
       "peak_memory_bytes": {
         "n": 30,
-        "mean": 78622.93333333333,
-        "low": 55882.02078246873,
-        "high": 101363.84588419794,
+        "mean": 78412.26666666666,
+        "low": 55838.92699205607,
+        "high": 100985.60634127725,
         "method": "Student t, 95%"
       },
       "total_cost": {
@@ -514,16 +514,16 @@
       },
       "runtime_seconds": {
         "n": 30,
-        "mean": 0.03162264666946915,
-        "low": 0.0194808393044478,
-        "high": 0.0437644540344905,
+        "mean": 0.05231142666986367,
+        "low": 0.02912799280027779,
+        "high": 0.07549486053944955,
         "method": "Student t, 95%"
       },
       "peak_memory_bytes": {
         "n": 30,
-        "mean": 62855.73333333333,
-        "low": 44189.010788766594,
-        "high": 81522.45587790007,
+        "mean": 62849.6,
+        "low": 44184.500710486245,
+        "high": 81514.69928951375,
         "method": "Student t, 95%"
       },
       "total_cost": {
@@ -583,16 +583,16 @@
       },
       "runtime_seconds": {
         "n": 30,
-        "mean": 0.004890376667996558,
-        "low": 0.00382261322182852,
-        "high": 0.005958140114164597,
+        "mean": 0.0074799100024392825,
+        "low": 0.0053345105950713045,
+        "high": 0.00962530940980726,
         "method": "Student t, 95%"
       },
       "peak_memory_bytes": {
         "n": 30,
-        "mean": 21414.666666666668,
-        "low": 18709.92506962542,
-        "high": 24119.408263707915,
+        "mean": 21361.333333333332,
+        "low": 18656.709602229967,
+        "high": 24065.957064436698,
         "method": "Student t, 95%"
       },
       "total_cost": {
@@ -652,16 +652,16 @@
       },
       "runtime_seconds": {
         "n": 30,
-        "mean": 0.005766303332832953,
-        "low": 0.005042548809549031,
-        "high": 0.006490057856116874,
+        "mean": 0.009681180002129015,
+        "low": 0.007258030790319293,
+        "high": 0.012104329213938737,
         "method": "Student t, 95%"
       },
       "peak_memory_bytes": {
         "n": 30,
-        "mean": 21271.466666666667,
-        "low": 19306.07798799348,
-        "high": 23236.855345339853,
+        "mean": 21268.533333333333,
+        "low": 19302.57597314336,
+        "high": 23234.490693523305,
         "method": "Student t, 95%"
       },
       "total_cost": {
@@ -721,16 +721,16 @@
       },
       "runtime_seconds": {
         "n": 30,
-        "mean": 0.004668736672222925,
-        "low": 0.004227757092667795,
-        "high": 0.005109716251778054,
+        "mean": 0.00821291666458516,
+        "low": 0.006321370350111812,
+        "high": 0.01010446297905851,
         "method": "Student t, 95%"
       },
       "peak_memory_bytes": {
         "n": 30,
-        "mean": 19089.6,
-        "low": 18206.398892474466,
-        "high": 19972.80110752553,
+        "mean": 19086.933333333334,
+        "low": 18203.51612456552,
+        "high": 19970.350542101147,
         "method": "Student t, 95%"
       },
       "total_cost": {
@@ -791,16 +791,16 @@
       },
       "runtime_seconds": {
         "n": 30,
-        "mean": 0.5854213233328968,
-        "low": 0.5024466661350214,
-        "high": 0.6683959805307721,
+        "mean": 1.027347389998613,
+        "low": 0.7978616167857441,
+        "high": 1.2568331632114818,
         "method": "Student t, 95%"
       },
       "peak_memory_bytes": {
         "n": 30,
-        "mean": 16317.866666666667,
-        "low": 15843.119286135368,
-        "high": 16792.614047197963,
+        "mean": 16303.733333333334,
+        "low": 15828.13855915865,
+        "high": 16779.328107508016,
         "method": "Student t, 95%"
       },
       "total_cost": {
@@ -861,16 +861,16 @@
       },
       "runtime_seconds": {
         "n": 30,
-        "mean": 0.005447230001057808,
-        "low": 0.004656889983491551,
-        "high": 0.006237570018624065,
+        "mean": 0.00887043666637813,
+        "low": 0.006792124079918503,
+        "high": 0.010948749252837758,
         "method": "Student t, 95%"
       },
       "peak_memory_bytes": {
         "n": 30,
-        "mean": 21168.533333333333,
-        "low": 19295.269180144755,
-        "high": 23041.79748652191,
+        "mean": 21168.0,
+        "low": 19294.012551075994,
+        "high": 23041.987448924006,
         "method": "Student t, 95%"
       },
       "total_cost": {
@@ -914,8 +914,8 @@
       "nodes_expanded": 12000,
       "nodes_generated": 75767,
       "path_cycles_skipped": 0,
-      "runtime_seconds": 3.77994179999223,
-      "peak_memory_bytes": 5066720,
+      "runtime_seconds": 8.027762600017013,
+      "peak_memory_bytes": 5005344,
       "memory_measured": true,
       "iterations": [],
       "solution_depth": null,
@@ -931,8 +931,8 @@
       "nodes_expanded": 12000,
       "nodes_generated": 76427,
       "path_cycles_skipped": 0,
-      "runtime_seconds": 4.215216399985366,
-      "peak_memory_bytes": 5320600,
+      "runtime_seconds": 9.022743000008631,
+      "peak_memory_bytes": 5409864,
       "memory_measured": true,
       "iterations": [],
       "solution_depth": null,
@@ -948,8 +948,8 @@
       "nodes_expanded": 12000,
       "nodes_generated": 76101,
       "path_cycles_skipped": 17481,
-      "runtime_seconds": 2.9254236000124365,
-      "peak_memory_bytes": 121720,
+      "runtime_seconds": 5.586145600012969,
+      "peak_memory_bytes": 126504,
       "memory_measured": true,
       "iterations": [
         {
@@ -971,8 +971,8 @@
       "nodes_expanded": 12000,
       "nodes_generated": 79521,
       "path_cycles_skipped": 3518,
-      "runtime_seconds": 2.918762199988123,
-      "peak_memory_bytes": 15816,
+      "runtime_seconds": 5.595196500013117,
+      "peak_memory_bytes": 17016,
       "memory_measured": true,
       "iterations": [
         {
@@ -1024,8 +1024,8 @@
       "nodes_expanded": 47,
       "nodes_generated": 241,
       "path_cycles_skipped": 0,
-      "runtime_seconds": 0.0722175000119023,
-      "peak_memory_bytes": 208416,
+      "runtime_seconds": 0.1413235999934841,
+      "peak_memory_bytes": 208488,
       "memory_measured": true,
       "iterations": [],
       "solution_depth": 47,
@@ -1041,8 +1041,8 @@
       "nodes_expanded": 12000,
       "nodes_generated": 76865,
       "path_cycles_skipped": 0,
-      "runtime_seconds": 4.854590000002645,
-      "peak_memory_bytes": 5279440,
+      "runtime_seconds": 8.90060110000195,
+      "peak_memory_bytes": 5279800,
       "memory_measured": true,
       "iterations": [],
       "solution_depth": null,
@@ -1058,7 +1058,7 @@
       "nodes_expanded": 12000,
       "nodes_generated": 77048,
       "path_cycles_skipped": 0,
-      "runtime_seconds": 4.802194599993527,
+      "runtime_seconds": 8.441015799995512,
       "peak_memory_bytes": 5324000,
       "memory_measured": true,
       "iterations": [],
@@ -1075,8 +1075,8 @@
       "nodes_expanded": 12000,
       "nodes_generated": 76166,
       "path_cycles_skipped": 0,
-      "runtime_seconds": 4.494326900021406,
-      "peak_memory_bytes": 5700424,
+      "runtime_seconds": 8.538635200005956,
+      "peak_memory_bytes": 5628704,
       "memory_measured": true,
       "iterations": [],
       "solution_depth": null,
@@ -1092,8 +1092,8 @@
       "nodes_expanded": 306,
       "nodes_generated": 1943,
       "path_cycles_skipped": 0,
-      "runtime_seconds": 0.13947349999216385,
-      "peak_memory_bytes": 279656,
+      "runtime_seconds": 0.2692496000090614,
+      "peak_memory_bytes": 279328,
       "memory_measured": true,
       "iterations": [],
       "solution_depth": 47,
@@ -1109,7 +1109,7 @@
       "nodes_expanded": 237,
       "nodes_generated": 1489,
       "path_cycles_skipped": 0,
-      "runtime_seconds": 0.25155159999849275,
+      "runtime_seconds": 0.2695992000226397,
       "peak_memory_bytes": 253184,
       "memory_measured": true,
       "iterations": [],
@@ -1126,7 +1126,7 @@
       "nodes_expanded": 47,
       "nodes_generated": 241,
       "path_cycles_skipped": 0,
-      "runtime_seconds": 0.09201190000749193,
+      "runtime_seconds": 0.15611849998822436,
       "peak_memory_bytes": 208248,
       "memory_measured": true,
       "iterations": [],
@@ -1180,7 +1180,7 @@
         "nodes_expanded": 16,
         "nodes_generated": 85,
         "path_cycles_skipped": 0,
-        "runtime_seconds": 0.00697539999964647,
+        "runtime_seconds": 0.006544799980474636,
         "peak_memory_bytes": 27672,
         "memory_measured": true,
         "iterations": [],
@@ -1197,7 +1197,7 @@
         "nodes_expanded": 11,
         "nodes_generated": 66,
         "path_cycles_skipped": 0,
-        "runtime_seconds": 0.004969700006768107,
+        "runtime_seconds": 0.004663300001993775,
         "peak_memory_bytes": 22536,
         "memory_measured": true,
         "iterations": [],
@@ -1493,7 +1493,7 @@
         "nodes_expanded": 16,
         "nodes_generated": 85,
         "path_cycles_skipped": 0,
-        "runtime_seconds": 0.007272899994859472,
+        "runtime_seconds": 0.018490699992980808,
         "peak_memory_bytes": 27512,
         "memory_measured": true,
         "iterations": [],
@@ -1686,7 +1686,7 @@
         "nodes_expanded": 11,
         "nodes_generated": 66,
         "path_cycles_skipped": 0,
-        "runtime_seconds": 0.009209899988491088,
+        "runtime_seconds": 0.019169899984262884,
         "peak_memory_bytes": 22536,
         "memory_measured": true,
         "iterations": [],
@@ -1706,7 +1706,7 @@
         "nodes_expanded": 20,
         "nodes_generated": 149,
         "path_cycles_skipped": 0,
-        "runtime_seconds": 0.010717700002714992,
+        "runtime_seconds": 0.008240900002419949,
         "peak_memory_bytes": 36488,
         "memory_measured": true,
         "iterations": [],
@@ -1723,7 +1723,7 @@
         "nodes_expanded": 9,
         "nodes_generated": 63,
         "path_cycles_skipped": 0,
-        "runtime_seconds": 0.005691300000762567,
+        "runtime_seconds": 0.004673099989304319,
         "peak_memory_bytes": 23488,
         "memory_measured": true,
         "iterations": [],
@@ -1744,7 +1744,7 @@
         "nodes_expanded": 9,
         "nodes_generated": 53,
         "path_cycles_skipped": 0,
-        "runtime_seconds": 0.005290200002491474,
+        "runtime_seconds": 0.009678900009021163,
         "peak_memory_bytes": 19384,
         "memory_measured": true,
         "iterations": [],
@@ -1761,7 +1761,7 @@
         "nodes_expanded": 7,
         "nodes_generated": 43,
         "path_cycles_skipped": 0,
-        "runtime_seconds": 0.00405370001681149,
+        "runtime_seconds": 0.00836380000691861,
         "peak_memory_bytes": 18232,
         "memory_measured": true,
         "iterations": [],
@@ -1782,7 +1782,7 @@
         "nodes_expanded": 19,
         "nodes_generated": 93,
         "path_cycles_skipped": 0,
-        "runtime_seconds": 0.00869270000839606,
+        "runtime_seconds": 0.008097800018731505,
         "peak_memory_bytes": 29304,
         "memory_measured": true,
         "iterations": [],
@@ -1799,7 +1799,7 @@
         "nodes_expanded": 9,
         "nodes_generated": 57,
         "path_cycles_skipped": 0,
-        "runtime_seconds": 0.004650000017136335,
+        "runtime_seconds": 0.0055865000176709145,
         "peak_memory_bytes": 23520,
         "memory_measured": true,
         "iterations": [],
@@ -1820,7 +1820,7 @@
         "nodes_expanded": 13,
         "nodes_generated": 80,
         "path_cycles_skipped": 0,
-        "runtime_seconds": 0.006946899986360222,
+        "runtime_seconds": 0.01106019999133423,
         "peak_memory_bytes": 24912,
         "memory_measured": true,
         "iterations": [],
@@ -1837,7 +1837,7 @@
         "nodes_expanded": 9,
         "nodes_generated": 38,
         "path_cycles_skipped": 0,
-        "runtime_seconds": 0.00483449999592267,
+        "runtime_seconds": 0.007083300006343052,
         "peak_memory_bytes": 20120,
         "memory_measured": true,
         "iterations": [],

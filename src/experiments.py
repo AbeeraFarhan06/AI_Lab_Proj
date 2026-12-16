@@ -143,6 +143,10 @@ def search_experiments(count):
     })
 
 
+# Nodes searched by Minimax and Alpha-Beta at each depth (instance depth is 3).
+PRUNING_DEPTHS = (1, 2, 3, 4, 5)
+
+
 def game_experiments(count):
     base_rules = load_rules()
     tune_rules = deepcopy(base_rules)
@@ -188,7 +192,7 @@ def game_experiments(count):
         root = GameState(problem.initial_state(), rng.choice(candidates), round_index=index % period)
         game = ReducedGame(problem, problem.start, problem.delivery_stops[0], radius=radius,
                            weights=winner["weights"], move_period=period)
-        for depth in (2, 3):
+        for depth in PRUNING_DEPTHS:
             plain = choose_competitive_action(game, root, "minimax", depth, ordered=False)
             for ordered in (False, True):
                 pruned = choose_competitive_action(game, root, "alphabeta", depth, ordered=ordered)
@@ -264,7 +268,7 @@ def game_experiments(count):
         "pruning": {f"depth_{depth}/ordered_{ordered}": {
             key: mean_ci95([row[key] for row in pruning_rows if row["depth"] == depth and row["ordered"] == ordered])
             for key in ("minimax_nodes", "alphabeta_nodes", "pruning_pct")}
-            for depth, ordered in product((2, 3), (False, True))},
+            for depth, ordered in product(PRUNING_DEPTHS, (False, True))},
     })
 
 

@@ -1,15 +1,15 @@
+"""Build the Task 2 CSP from the project instance and the OEL city.
 
-"""Connect the generated project settings, OEL city, and CSP scheduler.
-
-Travel estimates are UCS cost units, not physical minutes. The project models
-the slot duration as a weighted-cost budget and requires each closed tour to
-fit that budget before a vehicle can begin work in a later slot.
-
-Parcel records are reproducible demonstration data generated from the
-project seed. They are not instructor-supplied parcel records.
-
-For this initial integration, charging_bays is used as the per-slot
-depot departure limit. This is a documented modelling assumption.
+* Vehicles and their capabilities come straight from the instance
+  (``vehicle_capabilities``); capacity is ``vehicle_capacity``.
+* Travel costs between the depot and the stops come from the OEL planner's
+  ``cost(a, b)`` (``src.oel_api``), as the brief asks for constraint (d).
+* Tolls: the toll gates of our OEL twist lie on the cheapest paths out of the
+  depot; the toll of each directed segment is the sum of gate fees on that
+  path. Rule (f) limits each vehicle's daily toll.
+* Parcels are our reproducible generated data (the instance gives only how
+  many): class mix 60% standard / 20% per special class, one capacity unit
+  each, a random stop, and a window of ``time_window_width_slots`` slots.
 """
 
 from __future__ import annotations
@@ -19,326 +19,178 @@ import random
 from collections import defaultdict
 
 from src.branding import team_stamp
-from src.delivery import DeliveryProblem
-from src.project_instance import (
-    PROJECT_SETTINGS_PATH,
-    validate_project_settings,
-)
-from src.scheduling import (
-    DEPOT,
-    Vehicle,
-    Parcel,
-    SchedulingProblem,
-    solve_backtracking,
-    solve_min_conflicts,
-)
-from src.search import plan_route
+from src.config import load_rules
+from src.project_instance import PROJECT_SETTINGS_PATH, validate_project_settings
+from src.scheduling import (DEPOT, Parcel, SchedulingProblem, Vehicle,
+                            solve_backtracking, solve_min_conflicts)
 from src.world import load_instance
 
 
-# This budget applies to the full closed tour, including the return to depot.
-MAX_ROUTE_COST = 150.0
-# Weighted OEL route-cost units serve as each slot's travel-time proxy.
-MAX_SLOT_TRAVEL_COST = 150.0
-
-
-def fragile_hazmat_separation(problem, assignment):
-    """Group twist: keep fragile and hazmat cargo on separate trips."""
-    parcels = {parcel.parcel_id: parcel for parcel in problem.parcels}
-    by_vehicle_slot = {}
-    for parcel_id, value in assignment.items():
-        by_vehicle_slot.setdefault(value, set()).add(parcels[parcel_id].parcel_class)
-    return all(not ({"fragile", "hazmat"} <= parcel_classes)
-               for parcel_classes in by_vehicle_slot.values())
-
-
 def load_project_settings(instance):
-    """Load and validate settings linked to the current OEL city."""
     with PROJECT_SETTINGS_PATH.open(encoding="utf-8") as source:
         settings = json.load(source)
-
     validate_project_settings(settings, instance)
     return settings
 
 
-def calculate_city_route_costs(instance, grid, terrain_costs):
-    """Calculate directed UCS costs between the depot and all city stops."""
+def _locations(instance):
     locations = {DEPOT: tuple(instance["start"])}
-    locations.update({
-        f"P{number}": tuple(destination)
-        for number, destination in enumerate(
-            instance["delivery_stops"], start=1
-        )
-    })
-    route_costs = {}
-    route_details = {}
+    locations.update({f"P{number}": tuple(stop)
+                      for number, stop in enumerate(instance["delivery_stops"], start=1)})
+    return locations
 
+
+def calculate_city_route_costs(instance, grid=None, terrain_costs=None):
+    """Directed depot/stop travel costs from the OEL ``cost(a, b)`` function.
+
+    ``grid`` and ``terrain_costs`` are accepted for backward compatibility; the
+    OEL API reads the same city files.
+    """
+    from src.oel_api import cost, plan
+
+    locations = _locations(instance)
+    route_costs, details = {}, {}
     for origin_label, origin in locations.items():
         for destination_label, destination in locations.items():
             if origin_label == destination_label:
                 continue
-
-            route_problem = DeliveryProblem(
-                grid,
-                terrain_costs,
-                origin,
-                (destination,),
-            )
-
-            result = plan_route(
-                route_problem,
-                algorithm="ucs",
-                heuristic="zero",
-            )
-
+            value = cost(origin, destination)
             key = (origin_label, destination_label)
-            details = {
-                "origin": origin,
-                "destination": destination,
-                "status": result.status,
-                "nodes_expanded": result.nodes_expanded,
-                "runtime_seconds": result.runtime_seconds,
-            }
-            if result.status == "success":
-                route_cost = float(result.total_cost)
-                route_costs[key] = route_cost
-                details["cost"] = route_cost
-            route_details[key] = details
+            details[key] = {"origin": origin, "destination": destination,
+                            "status": "success" if value != float("inf") else "unreachable",
+                            "nodes_expanded": None, "runtime_seconds": 0.0}
+            if value != float("inf"):
+                route_costs[key] = float(value)
+                details[key]["cost"] = float(value)
+                details[key]["cells"] = plan(origin, [destination], algorithm="ucs",
+                                             heuristic="zero")
+    return route_costs, details
 
-    return route_costs, route_details
+
+def calculate_segment_tolls(route_details, rules=None):
+    """Toll paid on each directed segment: gate fees on its cheapest path."""
+    rules = load_rules() if rules is None else rules
+    gates = {tuple(gate["position"]): float(gate["fee"])
+             for gate in rules.get("tolls", {}).get("gates", [])}
+    tolls = {}
+    for key, details in route_details.items():
+        cells = details.get("cells") or []
+        tolls[key] = sum(gates.get(tuple(cell), 0.0) for cell in cells[1:])
+    return tolls
 
 
 def build_vehicles(project):
-    """Build a demonstration fleet using generated fleet parameters."""
-    fleet_settings = project["fleet"]
-    parcel_classes = frozenset(project["parcels"]["classes"])
-
-    vehicle_count = fleet_settings["vehicle_count"]
-    capacity = fleet_settings["vehicle_capacity"]
-
-    # Compatibility patterns are illustrative design choices.
-    compatibility_patterns = (
-        {"standard", "fragile"},
-        {"standard", "cold_chain"},
-        {"standard", "hazmat"},
-        {"standard", "fragile", "cold_chain"},
-        set(parcel_classes),
-    )
-
-    vehicles = []
-
-    for number in range(vehicle_count):
-        pattern = compatibility_patterns[
-            number % len(compatibility_patterns)
-        ]
-
-        compatible = frozenset(pattern.intersection(parcel_classes))
-
-        # Ensure every parcel class can be carried by at least one vehicle.
-        if number == vehicle_count - 1:
-            compatible = parcel_classes
-
-        vehicles.append(
-            Vehicle(
-                vehicle_id=f"V{number + 1}",
-                capacity=capacity,
-                compatible_classes=compatible,
-            )
-        )
-
-    return tuple(vehicles)
+    """Fleet from the instance: V0..V{n-1} with the given capabilities."""
+    fleet = project["fleet"]
+    capabilities = fleet.get("vehicle_capabilities")
+    if capabilities is None:          # older settings files: every vehicle carries every class
+        capabilities = [project["parcels"]["classes"]] * fleet["vehicle_count"]
+    return tuple(Vehicle(vehicle_id=f"V{index}", capacity=fleet["vehicle_capacity"],
+                         compatible_classes=frozenset(classes))
+                 for index, classes in enumerate(capabilities))
 
 
-def build_parcels(project, delivery_stops, seed):
-    """Generate reproducible illustrative parcels from project settings."""
-    parcel_settings = project["parcels"]
-    time_slots = project["schedule"]["time_slots"]
-
-    parcel_classes = parcel_settings["classes"]
-    parcel_count = parcel_settings["parcels_per_day"]
-
+def build_parcels(project, delivery_stops, seed, count=None, prefix="PKG"):
+    """Generate reproducible parcels (our data; the instance gives the count)."""
+    parcels_cfg = project["parcels"]
+    slots = project["schedule"]["time_slots"]
+    width = min(slots, parcels_cfg.get("time_window_width_slots", slots))
+    specials = parcels_cfg.get("special_classes",
+                               [c for c in parcels_cfg["classes"] if c != "standard"])
+    mix = parcels_cfg.get("class_mix", {"standard": 0.6, "special_each": 0.2})
+    count = parcels_cfg["parcels_per_day"] if count is None else count
+    weight = float(parcels_cfg.get("weight", 1))
     rng = random.Random(seed ^ 0x5A17)
-
     parcels = []
-
-    for number in range(parcel_count):
-        parcel_class = parcel_classes[number % len(parcel_classes)]
-        destination_number = (number % len(delivery_stops)) + 1
-
-        weight = float(rng.randint(1, 3))
-        earliest_slot = number % min(3, time_slots)
-        window_width = max(2, time_slots - 3)
-        latest_slot = min(time_slots - 1, earliest_slot + window_width)
-
-        parcels.append(
-            Parcel(
-                parcel_id=f"PKG{number + 1:02d}",
-                parcel_class=parcel_class,
-                weight=weight,
-                destination=f"P{destination_number}",
-                earliest_slot=earliest_slot,
-                latest_slot=latest_slot,
-            )
-        )
-
+    for number in range(count):
+        draw = rng.random()
+        if draw < mix["standard"] or not specials:
+            parcel_class = "standard"
+        else:
+            parcel_class = specials[min(len(specials) - 1,
+                                        int((draw - mix["standard"]) / mix["special_each"]))]
+        earliest = rng.randint(0, slots - width)
+        parcels.append(Parcel(parcel_id=f"{prefix}{number + 1:03d}", parcel_class=parcel_class,
+                              weight=weight,
+                              destination=f"P{rng.randint(1, len(delivery_stops))}",
+                              earliest_slot=earliest, latest_slot=earliest + width - 1))
     return tuple(parcels)
 
 
-def build_project_problem(project, route_costs, seed):
-    """Build the CSP using generated fleet and parcel settings."""
+def build_project_problem(project, route_costs, seed, segment_tolls=None, parcel_count=None):
+    """The daily CSP (or a larger one with ``parcel_count``)."""
     vehicles = build_vehicles(project)
-
-    parcels = build_parcels(
-        project,
-        project.get("_delivery_stops", []),
-        seed,
-    )
-
+    parcels = build_parcels(project, project.get("_delivery_stops", []), seed,
+                            count=parcel_count)
     return SchedulingProblem(
         vehicles=vehicles,
         parcels=parcels,
         time_slots=project["schedule"]["time_slots"],
-        depot_capacity_per_slot=project["fleet"]["charging_bays"],
+        depot_capacity_per_slot=project["fleet"].get("depot_departures_per_slot",
+                                                     project["fleet"]["charging_bays"]),
         route_costs=route_costs,
-        max_route_cost=MAX_ROUTE_COST,
-        slot_travel_budget=MAX_SLOT_TRAVEL_COST,
-        extra_constraint=fragile_hazmat_separation,
+        slot_travel_budget=project["schedule"].get("slot_travel_budget", 150.0),
+        segment_tolls=segment_tolls or {},
+        toll_budget_per_vehicle=project.get("tolls", {}).get("vehicle_daily_budget", float("inf")),
     )
+
+
+def city_problems(settings, instance, seed=None):
+    """(daily CSP, stress CSP, route_costs, segment_tolls) for the instance."""
+    route_costs, details = calculate_city_route_costs(instance)
+    tolls = calculate_segment_tolls(details)
+    project = dict(settings["project"])
+    project["_delivery_stops"] = instance["delivery_stops"]
+    seed = settings["generation_seed"] if seed is None else seed
+    daily = build_project_problem(project, route_costs, seed, tolls)
+    stress = build_project_problem(project, route_costs, seed + 1, tolls,
+                                   parcel_count=project["parcels"]["stress_test_size"])
+    return daily, stress, route_costs, tolls
+
+
+CONSTRAINT_TABLE = [
+    ("(a) Time window", "earliest_slot(p) <= slot(p) <= latest_slot(p)", "domain"),
+    ("(b) Compatibility", "class(p) in capabilities(vehicle(p))", "domain"),
+    ("(c) Capacity", "sum of weights on (v, s) <= capacity (6)", "group"),
+    ("(d) Travel time", "cheapest closed depot tour of (v, s), via OEL cost(a, b), <= 150", "group"),
+    ("(e) Depot", "vehicles leaving in slot s <= 3 (0 during a depot outage)", "slot"),
+    ("(f) Toll budget (twist)", "tolls of all trips of v in the day <= 32", "vehicle"),
+]
 
 
 def print_schedule(problem, result, title):
     print(f"\n{title}")
     print("Success:", result["success"])
-
     if not result["success"]:
         print("No complete valid schedule was found.")
         return
-
     parcel_by_id = {parcel.parcel_id: parcel for parcel in problem.parcels}
     grouped = defaultdict(list)
-
     for parcel_id, (vehicle_id, slot) in result["assignment"].items():
         grouped[(slot, vehicle_id)].append(parcel_id)
-
-    for slot in sorted({slot for slot, _ in grouped}):
-        print(f"\nTime slot {slot + 1}:")
-
-        for assigned_slot, vehicle_id in sorted(grouped):
-            if assigned_slot != slot:
-                continue
-            parcel_ids = sorted(grouped[(assigned_slot, vehicle_id)])
-            parcels = [parcel_by_id[parcel_id] for parcel_id in parcel_ids]
-            destinations = [parcel.destination for parcel in parcels]
-            tour = problem.best_vehicle_tour(destinations)
-            total_load = sum(parcel.weight for parcel in parcels)
-            print(
-                f"  {vehicle_id}: parcels={parcel_ids}, "
-                f"destinations={destinations}, load={total_load:g}"
-            )
-            if not problem.route_costs:
-                print("    Route estimate unavailable.")
-            elif tour is None:
-                print("    No complete route exists for this vehicle tour.")
-            else:
-                route, route_cost = tour
-                print(
-                    f"    Route: {' -> '.join(route)}; "
-                    f"route cost={route_cost:.2f}"
-                )
-
-    print("\nPerformance:")
-    for key, value in result.items():
-        if key != "assignment":
-            print(f"  {key}: {value}")
+    for slot, vehicle_id in sorted(grouped):
+        parcels = [parcel_by_id[item] for item in sorted(grouped[(slot, vehicle_id)])]
+        stops = sorted({parcel.destination for parcel in parcels})
+        tour, cost, toll = problem.tour_info(stops)
+        print(f"  slot {slot:2d} {vehicle_id}: {len(parcels)} parcels -> "
+              f"{' -> '.join(tour)}  cost={cost:.0f} toll={toll:.0f}")
+    print({key: value for key, value in result.items() if key != "assignment"})
 
 
 def main():
     print(team_stamp())
-    print("\nAUTONOMOUS DELIVERY - CITY/CSP INTEGRATION")
-
-    instance, grid, terrain_costs = load_instance()
+    instance, _, _ = load_instance()
     settings = load_project_settings(instance)
-    project = settings["project"]
-
-    print("City instance:", instance["instance_id"])
-    print("Grid dimensions:", grid.shape)
-    print("Depot:", tuple(instance["start"]))
-    print("Delivery stops:", instance["delivery_stops"])
-
-    vehicles = build_vehicles(project)
-
-    route_costs, route_details = calculate_city_route_costs(
-        instance,
-        grid,
-        terrain_costs,
-    )
-
-    print("\nUCS directed route-segment costs:")
-
-    for (origin_label, destination_label), details in route_details.items():
-        cost_text = (
-            f"{details['cost']:.2f}"
-            if "cost" in details else "unreachable"
-        )
-        print(
-            f"  {origin_label} -> {destination_label}: "
-            f"cost={cost_text}, expanded={details['nodes_expanded']}, "
-            f"runtime={details['runtime_seconds']:.6f}s"
-        )
-
-    # Pass the actual city stop labels into the parcel generator.
-    project_for_scheduler = dict(project)
-    project_for_scheduler["_delivery_stops"] = instance["delivery_stops"]
-
-    parcels = build_parcels(
-        project_for_scheduler,
-        instance["delivery_stops"],
-        settings["generation_seed"],
-    )
-
-    problem = SchedulingProblem(
-        vehicles=vehicles,
-        parcels=parcels,
-        time_slots=project["schedule"]["time_slots"],
-        depot_capacity_per_slot=project["fleet"]["charging_bays"],
-        route_costs=route_costs,
-        max_route_cost=MAX_ROUTE_COST,
-        slot_travel_budget=MAX_SLOT_TRAVEL_COST,
-        extra_constraint=fragile_hazmat_separation,
-    )
-
-    print("\nGENERATED CSP CONFIGURATION")
-    print("Generation seed:", settings["generation_seed"])
-    print("Vehicles:", len(problem.vehicles))
-    print("Vehicle capacity:", problem.vehicles[0].capacity)
-    print("Parcels:", len(problem.parcels))
-    print("Parcel classes:", project["parcels"]["classes"])
-    print("Time slots:", problem.time_slots)
-    print("Depot departures allowed per slot:",
-          problem.depot_capacity_per_slot)
-    print("Maximum illustrative UCS route cost:", MAX_ROUTE_COST)
-
-    backtracking_result = solve_backtracking(problem)
-
-    print_schedule(
-        problem,
-        backtracking_result,
-        "BACKTRACKING + MRV + FORWARD CHECKING",
-    )
-
-    min_conflicts_result = solve_min_conflicts(
-        problem,
-        max_steps=10000,
-        seed=42,
-    )
-
-    print_schedule(
-        problem,
-        min_conflicts_result,
-        "MIN-CONFLICTS",
-    )
+    daily, stress, route_costs, tolls = city_problems(settings, instance)
+    print("Vehicles:", [(v.vehicle_id, sorted(v.compatible_classes)) for v in daily.vehicles])
+    print("Daily parcels:", len(daily.parcels), " stress parcels:", len(stress.parcels))
+    print("Constraints:")
+    for row in CONSTRAINT_TABLE:
+        print("  ", " | ".join(row))
+    print_schedule(daily, solve_backtracking(daily), "DAILY: BACKTRACKING + MRV + FORWARD CHECKING")
+    print_schedule(stress, solve_min_conflicts(stress, max_steps=5000, seed=42),
+                   "STRESS: MIN-CONFLICTS")
 
 
 if __name__ == "__main__":
     main()
-

@@ -1,4 +1,24 @@
-"""Local Qwen dispatcher for the smart-city delivery control tower."""
+"""LLM dispatcher for the control tower (Task 4, step 2).
+
+Flow for one request
+1. The local LLM (Qwen 3 4B through Ollama) reads the request and the four
+   tool descriptions and returns JSON: {"tool": ..., "arguments": {...}}.
+2. ``validate_tool_arguments`` checks the tool name, argument names, types
+   and allowed values. An invalid call is sent back to the LLM once with the
+   error; if it is still invalid, nothing runs.
+3. ``ground_arguments`` removes values the request never stated (the LLM
+   *invented* them); the tool then uses its default. Every removed value is
+   logged.
+4. A rule-based reading of the request gives a second opinion on the tool.
+   It does not override the LLM; a disagreement is logged as a warning.
+5. The tool runs and the answer is written from the tool's own numbers
+   (template), so the reply cannot contain a number the tool did not return.
+
+If Ollama is not reachable, a rule-based parser stands in and every answer is
+labelled ``[Offline rule-based mode]``.
+"""
+
+from __future__ import annotations
 
 import json
 import math
@@ -6,519 +26,440 @@ import re
 
 import ollama
 
-from src.heuristics import NAMES as HEURISTIC_NAMES
-from src.llm.tools import (
-    RISK_CAUSES,
-    plan_route,
-    query_risk,
-    reschedule,
-    simulate,
-)
-from src.search import ALGORITHMS
-from src.slip_tactics import POLICIES
+from src.llm.tools import (CONFIGURATIONS, EVENTS, RISK_CAUSES, SLOTS, STOP_IDS,
+                           TOOL_DESCRIPTIONS, TOOL_FUNCTIONS, VEHICLES)
+from src.risk_map import AREAS
 
 MODEL = "qwen3:4b"
-TOOL_FUNCTIONS = {
-    "plan_route": plan_route,
-    "simulate": simulate,
-    "reschedule": reschedule,
-    "query_risk": query_risk,
-}
+RISK_VARIABLES = ("weather", "rush_hour", "congestion", *RISK_CAUSES, "delivery_delay")
+
 TOOL_ARGUMENT_RULES = {
-    "plan_route": {"required": {"algorithm"}, "optional": {"heuristic", "weight"}},
-    "simulate": {
-        "required": set(),
-        "optional": {
-            "algorithm", "heuristic", "seed", "max_steps", "first_stop", "slip",
-            "rival_period", "stop_change", "planning_max_expansions",
-            "planning_max_seconds", "fog", "tolls", "fragile", "fragile_stop_id",
-            "rival", "policy",
-        },
-    },
-    "reschedule": {
-        "required": set(),
-        "optional": {"algorithm", "seed", "max_steps"},
-    },
-    "query_risk": {"required": set(), "optional": {"variable", "evidence"}},
+    "plan_route": {"stops", "first_stop", "risk_aware", "event_area", "weather", "rush_hour"},
+    "simulate": {"configuration", "days", "seed", "rival"},
+    "reschedule": {"algorithm", "event", "slot", "vehicle", "seed", "max_steps"},
+    "query_risk": {"variable", "evidence", "area"},
 }
 
 
-def _chat_json(prompt, num_predict=128):
-    response = None
-    for attempt in range(2):
-        try:
-            response = ollama.chat(
-                model=MODEL,
-                messages=[{"role": "user", "content": prompt}],
-                think=False,
-                format="json",
-                options={
-                    "temperature": 0,
-                    "num_predict": num_predict,
-                    "repeat_penalty": 1.1 if attempt else 1.0,
-                },
-            )
-            break
-        except Exception:
-            if attempt:
-                raise
-    return json.loads(response.message.content or "{}")
+class LLMUnavailable(RuntimeError):
+    """The local Ollama server or the model cannot be reached."""
 
 
-def _classify_request(user_request):
-    request = user_request.strip()
-    if re.search(r"\b(reschedul\w*|reassign|assign parcels|fleet schedule|vehicle time slots?)\b", request, re.I):
-        return "reschedule"
-    if re.search(r"\b(route|path|way to|find a way)\b", request, re.I) and re.search(
-        r"\b(plan|find|route|path|shortest|cheapest)\b", request, re.I
-    ) and not re.search(r"\b(run|simulate|deliver|execute)\b", request, re.I):
-        return "plan_route"
-    if re.search(r"\b(deliver|delivery|run|simulate|execute|complete the run)\b", request, re.I) and re.search(
-        r"\bP\s*[1-5]\b", user_request, re.I
-    ) and re.search(r"\b(first|before|prioriti[sz]e|priority)\b", user_request, re.I):
-        return "simulate"
-    if re.search(r"\b(probability|chance|likelihood|risk|how likely)\b", request, re.I):
-        return "query_risk"
-    if re.search(r"\b(run|simulate|deliver|delivery|execute|complete)\b", request, re.I):
-        return "simulate"
+def ollama_available():
+    try:
+        ollama.show(MODEL)
+        return True
+    except Exception:
+        return False
+
+
+def _is_unavailable(exc):
+    text = str(exc).lower()
+    return (isinstance(exc, (ConnectionError, OSError))
+            or getattr(exc, "status_code", None) == 404
+            or "connect" in text or ("not found" in text and "model" in text))
+
+
+def _chat_json(prompt):
+    try:
+        response = ollama.chat(model=MODEL, messages=[{"role": "user", "content": prompt}],
+                               think=False, format="json",
+                               options={"temperature": 0, "num_predict": 256})
+    except Exception as exc:
+        if _is_unavailable(exc):
+            raise LLMUnavailable(f"{type(exc).__name__}: {exc}") from exc
+        raise
+    content = response.message.content or "{}"
+    try:
+        payload = json.loads(content)
+    except json.JSONDecodeError:
+        return {"_unparsed": content}
+    return payload if isinstance(payload, dict) else {"_unparsed": content}
+
+
+def _prompt(request, correction=None):
+    tools = "\n".join(f"- {name}: {text}" for name, text in TOOL_DESCRIPTIONS.items())
     prompt = (
-        "Select exactly one project function based on the user's requested task. Function meanings: "
-        "plan_route finds a delivery path; simulate runs a complete delivery episode; "
-        "reschedule assigns parcels to vehicles/time slots using backtracking or min_conflicts; "
-        "query_risk calculates a Bayesian probability. An algorithm name does not determine the "
-        "function by itself: A-star for finding a path means plan_route, A-star for running an "
-        "episode means simulate, and min-conflicts/backtracking for parcel assignments means "
-        "reschedule. Examples: 'Find a path using UCS' -> plan_route; 'Run a delivery episode "
-        "using A-star' -> simulate; 'Assign parcels to vehicles with min-conflicts' -> reschedule; "
-        "'Chance of delay given congestion?' -> query_risk. "
-        "Requests to deliver a particular parcel/stop first (for example P2) are simulate, "
-        "and the stop ID should be supplied as first_stop. Return JSON with key function only. User request: " + user_request.strip()
+        "You are the dispatcher of a delivery control tower. Choose exactly one tool for the "
+        "user's request and fill in its arguments.\n"
+        f"Tools:\n{tools}\n"
+        "Rules: include only arguments the request states or clearly implies; leave out "
+        "everything else (the tool has defaults). Return JSON only: "
+        '{"tool": "<name>", "arguments": {...}}.\n'
+        f"Request: {request.strip()}"
     )
-    payload = _chat_json(prompt, num_predict=64)
-    selected = payload.get("function", payload.get("name", payload.get("tool")))
-    if selected in TOOL_FUNCTIONS:
-        return selected
-    if re.search(r"\b(schedule|assign parcels|reassign)\b", request, re.I):
-        return "reschedule"
-    if re.search(r"\b(route|path|way)\b", request, re.I):
-        return "plan_route"
-    if re.search(r"\b(deliver|delivery|run|simulate|execute)\b", request, re.I):
-        return "simulate"
-    if re.search(r"\b(risk|probability|chance|likelihood)\b", request, re.I):
-        return "query_risk"
-    return selected
-
-
-def _argument_prompt(name, user_request, correction=None, defaults=None):
-    if name == "plan_route":
-        instructions = (
-            f"plan_route args: algorithm one of {', '.join(ALGORITHMS)}; "
-            f"heuristic one of {', '.join(HEURISTIC_NAMES)}; optional weight > 1. "
-            "Defaults are astar, custom, and weight 1.7."
-        )
-    elif name == "simulate":
-        instructions = (
-            f"simulate args: algorithm one of {', '.join(ALGORITHMS)}; "
-            f"heuristic one of {', '.join(HEURISTIC_NAMES)}; optional nonnegative seed "
-            "and max_steps 1-500; optional first_stop is a parcel ID from 1 to 5 that must "
-            "be delivered before the others; slip is a probability from 0 to 1; rival_period, "
-            "planning_max_expansions, and planning_max_seconds are positive limits; stop_change "
-            "is [stop_id,row,column]; fog, tolls, fragile, and rival are booleans; "
-            "fragile_stop_id is 1 to 5; policy is one of "
-            f"{', '.join(POLICIES)}. If provided, preserve any current dashboard defaults "
-            "unless the user asks to change them."
-        )
-    elif name == "reschedule":
-        instructions = (
-            "reschedule args: algorithm backtracking or min_conflicts; optional "
-            "nonnegative seed and max_steps 1-100000. Default algorithm is backtracking."
-        )
-    else:
-        instructions = (
-            f"query_risk args: variable weather, rush_hour, congestion, "
-            f"{', '.join(RISK_CAUSES)}, or delivery_delay; evidence is an object "
-            "mapping observed variables to true or false. Default variable is delivery_delay."
-        )
-    prompt = (
-        f"Return JSON only with key arguments for function {name}. {instructions} "
-        "Only include values stated or implied by the request; do not add fields from "
-        "other functions. User request: " + user_request.strip()
-    )
-    if name == "simulate" and isinstance(defaults, dict):
-        prompt += (" Current dashboard settings are "
-                   + json.dumps(defaults, ensure_ascii=False, default=str)
-                   + ". Return only settings changed or requested by the user; leave "
-                     "all unspecified settings out of the arguments.")
     if correction:
-        prompt += f" Correction: {correction}"
+        prompt += f"\nYour previous answer was rejected: {correction} Correct it."
     return prompt
 
 
-def _simulation_request_overrides(user_request):
-    """Reliably read explicit dashboard changes from a delivery command."""
-    request = user_request.lower()
-    values = {}
-
-    for key, words in {
-        "fog": "fog",
-        "tolls": "tolls?",
-        "fragile": r"fragile(?: parcel)?",
-        # The dashboard labels this switch "Interceptor", while users often
-        # say intercept/interception in a command.
-        "rival": r"intercept(?:or|ion)?|rival",
-    }.items():
-        name = words
-        explicit = re.search(
-            rf"(?:\b(?:turn|switch|set|keep|enable|disable)\b.{{0,18}})?\b{name}\b"
-            rf".{{0,18}}\b(on|off|enabled?|disabled?|true|false)\b|"
-            rf"\b(no|without|disable|turn off|switch off)\b.{{0,80}}\b{name}\b|"
-            rf"\b(enable|turn on|switch on)\b.{{0,12}}\b{name}\b",
-            request,
-        )
-        if explicit:
-            text = explicit.group(0)
-            values[key] = not bool(re.search(r"\b(off|disabled?|false|no|without)\b", text))
-        elif re.search(rf"\b{name}\b", request):
-            # A bare mention in an instruction such as "deliver with fog" or
-            # "enable the interceptor" means turn the option on unless the
-            # command explicitly disables or removes it.
-            nearby = request[max(0, request.find(re.search(rf"\b{name}\b", request).group(0)) - 18):]
-            values[key] = not bool(re.search(
-                rf"\b(?:no|without|disable|turn off|switch off|remove|avoid)\b.{{0,80}}\b{name}\b",
-                nearby,
-            ))
-
-    match = re.search(
-        r"\bslip(?: probability| rate)?\s*(?:to|of|=|at)?\s*"
-        r"(\d+(?:\.\d+)?)\s*(%|percent)?(?![\w.])",
-        request,
-    )
-    if match:
-        slip = float(match.group(1))
-        values["slip"] = slip / 100 if match.group(2) else slip
-    for key, pattern in (
-        ("seed", r"\bseed\s*(?:to|=)?\s*(\d[\d,]*)\b"),
-        ("rival_period", r"\b(?:rival|intercept(?:or|ion)?)(?: move)? (?:interval|period)\s*(?:to|=)?\s*(\d[\d,]*)\b"),
-        ("planning_max_expansions", r"\b(?:max states|maximum states|search states|expansion limit)\s*(?:to|=)?\s*(\d[\d,]*)\b"),
-        ("planning_max_seconds", r"\b(?:search time|planning time|time limit)\s*(?:to|=)?\s*(\d+(?:\.\d+)?)\s*(?:seconds?|secs?|s)?\b"),
-        ("max_steps", r"\b(?:max(?:imum)? steps?|step limit)\s*(?:to|=)?\s*(\d[\d,]*)\b"),
-    ):
-        match = re.search(pattern, request)
-        if match:
-            raw = match.group(1)
-            values[key] = float(raw) if key == "planning_max_seconds" else int(raw.replace(",", ""))
-
-    target = re.search(r"\bP\s*([1-5])\b.{0,50}\b(first|before|prioriti[sz]e|priority)\b|"
-                       r"\b(first|before|prioriti[sz]e|priority)\b.{0,50}\bP\s*([1-5])\b",
-                       user_request, re.I)
-    if target:
-        values["first_stop"] = int(target.group(1) or target.group(4))
-
-    fragile_stop = re.search(r"\bfragile(?: parcel)?(?: stop)?\s*(?:to|at|=)?\s*P?([1-5])\b", request)
-    if fragile_stop:
-        values["fragile_stop_id"] = int(fragile_stop.group(1))
-        if re.search(r"\b(make|mark|set|enable|turn on)\b.{0,30}\bfragile\b", request):
-            values["fragile"] = True
-    fragile_before_id = re.search(
-        r"\bp\s*([1-5])\b.{0,25}\bfragile\b|\bfragile\b.{0,25}\bp\s*([1-5])\b",
-        request,
-    )
-    if fragile_before_id and re.search(r"\b(make|mark|set|enable|turn on)\b", request):
-        values["fragile_stop_id"] = int(fragile_before_id.group(1) or fragile_before_id.group(2))
-        values["fragile"] = True
-
-    move = re.search(r"\b(?:move|change|set)\s+(?:delivery\s+)?stop\s*([1-5])\s*(?:to|at)\s*\(?\s*(\d+)\s*,\s*(\d+)\s*\)?", request)
-    if move:
-        values["stop_change"] = [int(move.group(i)) for i in (1, 2, 3)]
-
-    for policy, patterns in {
-        "combined": (r"two[- ]turn.{0,30}detour", r"two turns.{0,30}detour"),
-        "escape": (r"escape when stalled", r"detour when stalled", r"stalled.*detour"),
-        "detour": (r"one[- ]turn.{0,30}detour", r"detour(?:s)? enabled", r"use detours"),
-        "two_turn": (r"two[- ]turn forecast", r"two turn forecast", r"2[- ]turn forecast"),
-        "one_turn": (r"one[- ]turn forecast", r"one turn forecast", r"forecast only"),
-    }.items():
-        if any(re.search(pattern, request) for pattern in patterns):
-            values["policy"] = policy
-            break
-
-    algorithms = (
-        ("weighted_astar", r"weighted\s*a\s*\*|weighted a-star"),
-        ("astar", r"a\s*\*|a-star|astar"),
-        ("bfs", r"\bbfs\b|breadth[- ]first"),
-        ("ucs", r"\bucs\b|uniform[- ]cost"),
-        ("ids", r"\bids\b|iterative deepening"),
-        ("dls", r"\bdls\b|depth[- ]limited"),
-        ("greedy", r"\bgreedy\b"),
-    )
-    for algorithm, pattern in algorithms:
-        if re.search(pattern, request):
-            values["algorithm"] = algorithm
-            break
-    if re.search(r"\bcustom\b.{0,24}\bno (?:fragile )?protection\b", request):
-        values["heuristic"] = "custom_no_protection"
-    for heuristic in HEURISTIC_NAMES:
-        if "heuristic" in values:
-            break
-        if re.search(rf"\b{re.escape(heuristic.replace('_', ' '))}\b", request):
-            values["heuristic"] = heuristic
-            break
-    return values
-
-
-def _extract_arguments(name, user_request, correction=None, defaults=None):
-    payload = _chat_json(_argument_prompt(name, user_request, correction, defaults), num_predict=384)
-    if isinstance(payload, dict):
-        # Models may return the common function-calling envelope even though
-        # this dispatcher asks for a plain {"arguments": {...}} object.
-        arguments = payload.get("arguments", payload.get("args", payload))
-    else:
-        arguments = payload
-    if not isinstance(arguments, dict):
-        return arguments
-    if name == "simulate" and isinstance(arguments, dict):
-        allowed = TOOL_ARGUMENT_RULES["simulate"]["required"] | TOOL_ARGUMENT_RULES["simulate"]["optional"]
-        # Small local models sometimes echo prompt context alongside the tool
-        # fields. Keep only the simulator's declared arguments before validation.
-        arguments = {key: value for key, value in arguments.items()
-                     if key in allowed and value is not None}
-        overrides = _simulation_request_overrides(user_request)
-        arguments.update(overrides)
-        if isinstance(defaults, dict):
-            # Preserve the visible dashboard values unless the request names
-            # that setting. This prevents Qwen's generic defaults from
-            # replacing a user's selected settings.
-            mentioned = {
-                "algorithm": r"\b(?:algorithm|astar|a\s*\*|a-star|bfs|breadth[- ]first|ucs|uniform[- ]cost|"
-                             r"ids|iterative deepening|dls|depth[- ]limited|greedy|weighted a)\b",
-                "heuristic": r"\b(?:heuristic|custom|manhattan|farthest|mst|zero)\b",
-                "seed": r"\bseed\b",
-                "max_steps": r"\b(?:max(?:imum)? steps?|step limit)\b",
-            }
-            for key in ("slip", "rival_period", "stop_change", "planning_max_expansions",
-                        "planning_max_seconds", "fog", "tolls", "fragile", "fragile_stop_id",
-                        "rival", "policy", "first_stop"):
-                mentioned[key] = {
-                    "slip": r"\bslip\b",
-                    "rival_period": r"\b(?:rival|intercept(?:or|ion)?)\b.{0,25}\b(?:interval|period|every)\b",
-                    "stop_change": r"\b(?:move|change|relocate|set)\b.{0,20}\bstop\b",
-                    "planning_max_expansions": r"\b(?:max states|maximum states|search states|expansion limit)\b",
-                    "planning_max_seconds": r"\b(?:search time|planning time|time limit)\b",
-                    "fog": r"\bfog\b",
-                    "tolls": r"\btolls?\b",
-                    "fragile": r"\bfragile\b",
-                    "fragile_stop_id": r"\bfragile\b.{0,20}\b(?:stop|parcel|p[1-5])\b|\bp[1-5]\b.{0,20}\bfragile\b",
-                    "rival": r"\b(?:rival|intercept(?:or|ion)?)\b",
-                    "policy": r"\b(?:policy|strategy|forecast|detour|stalled|one[- ]turn|two[- ]turn)\b",
-                    "first_stop": r"\bp[1-5]\b.{0,25}\b(?:first|before|prioriti[sz]e)\b|"
-                                 r"\b(?:first|before|prioriti[sz]e)\b.{0,25}\bp[1-5]\b",
-                }[key]
-            arguments = {key: value for key, value in arguments.items()
-                         if key not in defaults or key in overrides
-                         or re.search(mentioned.get(key, r"(?!)"), user_request, re.I)}
-    return arguments if isinstance(arguments, dict) else arguments
-
-
+# --------------------------------------------------------------- validation
 def validate_tool_arguments(name, arguments):
-    """Validate function name, argument shape, supported options and values."""
+    """(True, None) or (False, reason). Runs before any tool executes."""
     if name not in TOOL_FUNCTIONS:
-        return False, f"Unknown tool: {name}"
+        return False, f"Unknown tool: {name!r}."
     if not isinstance(arguments, dict):
         return False, "Tool arguments must be an object."
-
-    rules = TOOL_ARGUMENT_RULES[name]
-    supplied = set(arguments)
-    missing = rules["required"] - supplied
-    unexpected = supplied - rules["required"] - rules["optional"]
-    if missing:
-        return False, f"Missing required arguments: {sorted(missing)}"
+    unexpected = set(arguments) - TOOL_ARGUMENT_RULES[name]
     if unexpected:
-        return False, f"Unexpected arguments: {sorted(unexpected)}"
+        return False, f"Unexpected arguments for {name}: {sorted(unexpected)}."
 
-    if "algorithm" in arguments:
-        algorithm = arguments["algorithm"]
-        allowed = {"backtracking", "min_conflicts"} if name == "reschedule" else set(ALGORITHMS)
-        if not isinstance(algorithm, str) or algorithm not in allowed:
-            return False, f"Invalid algorithm. Choose from: {', '.join(sorted(allowed))}."
-    if "heuristic" in arguments:
-        heuristic = arguments["heuristic"]
-        if not isinstance(heuristic, str) or heuristic not in HEURISTIC_NAMES:
-            return False, f"Invalid heuristic. Choose from: {', '.join(HEURISTIC_NAMES)}."
-    if "weight" in arguments:
-        weight = arguments["weight"]
-        if not isinstance(weight, (int, float)) or isinstance(weight, bool) \
-                or not math.isfinite(weight) or weight <= 1:
-            return False, "weight must be finite and greater than 1."
-    if "seed" in arguments:
-        seed = arguments["seed"]
-        if type(seed) is not int or seed < 0:
-            return False, "seed must be a nonnegative integer."
-    if "max_steps" in arguments:
-        maximum = 100000 if name == "reschedule" else 500
-        limit = arguments["max_steps"]
-        if type(limit) is not int or not 1 <= limit <= maximum:
-            return False, f"max_steps must be between 1 and {maximum}."
+    def boolean(key):
+        return key not in arguments or type(arguments[key]) is bool
 
-    if "first_stop" in arguments:
-        stop = arguments["first_stop"]
-        if name != "simulate" or type(stop) is not int or not 1 <= stop <= 5:
-            return False, "first_stop must be a parcel ID from 1 to 5."
+    def stop(value):
+        return type(value) is int and value in STOP_IDS
 
-    if name == "simulate":
-        probability = arguments.get("slip")
-        if probability is not None and (not isinstance(probability, (int, float))
-                or isinstance(probability, bool) or not math.isfinite(probability)
-                or not 0 <= probability <= 1):
-            return False, "slip must be a finite probability from 0 to 1."
-        for key in ("rival_period", "planning_max_expansions"):
-            value = arguments.get(key)
-            if value is not None and (type(value) is not int or value < 1):
-                return False, f"{key} must be a positive integer."
-        seconds = arguments.get("planning_max_seconds")
-        if seconds is not None and (not isinstance(seconds, (int, float))
-                or isinstance(seconds, bool) or not math.isfinite(seconds) or seconds <= 0):
-            return False, "planning_max_seconds must be positive and finite."
-        for key in ("fog", "tolls", "fragile", "rival"):
-            if key in arguments and type(arguments[key]) is not bool:
+    if name == "plan_route":
+        stops = arguments.get("stops")
+        if stops is not None and (not isinstance(stops, list) or not stops
+                                  or not all(stop(s) for s in stops)):
+            return False, "stops must be a list of stop IDs from 1 to 5."
+        if "first_stop" in arguments and not stop(arguments["first_stop"]):
+            return False, "first_stop must be a stop ID from 1 to 5."
+        if "event_area" in arguments and arguments["event_area"] not in AREAS:
+            return False, f"event_area must be one of {', '.join(AREAS)}."
+        for key in ("risk_aware", "weather", "rush_hour"):
+            if not boolean(key):
                 return False, f"{key} must be true or false."
-        if "fragile_stop_id" in arguments:
-            stop = arguments["fragile_stop_id"]
-            if type(stop) is not int or not 1 <= stop <= 5:
-                return False, "fragile_stop_id must be a parcel ID from 1 to 5."
-        if arguments.get("stop_change") is not None:
-            stop = arguments["stop_change"]
-            if (not isinstance(stop, (list, tuple)) or len(stop) != 3
-                    or any(type(value) is not int for value in stop)
-                    or not 1 <= stop[0] <= 5 or not 0 <= stop[1] < 28
-                    or not 0 <= stop[2] < 28):
-                return False, "stop_change must be [stop_id, row, column] within the 28x28 city."
-        if "policy" in arguments and arguments["policy"] not in POLICIES:
-            return False, f"policy must be one of {', '.join(POLICIES)}."
-
-    if name == "query_risk":
-        variables = {"weather", "rush_hour", "congestion", *RISK_CAUSES, "delivery_delay"}
+    elif name == "simulate":
+        if "configuration" in arguments and arguments["configuration"] not in CONFIGURATIONS:
+            return False, "configuration must be C0, C1 or C2."
+        if "days" in arguments and (type(arguments["days"]) is not int
+                                    or not 1 <= arguments["days"] <= 10):
+            return False, "days must be an integer from 1 to 10."
+        if "seed" in arguments and (type(arguments["seed"]) is not int or arguments["seed"] < 0):
+            return False, "seed must be a nonnegative integer."
+        if not boolean("rival"):
+            return False, "rival must be true or false."
+    elif name == "reschedule":
+        if arguments.get("algorithm", "backtracking") not in ("backtracking", "min_conflicts"):
+            return False, "algorithm must be backtracking or min_conflicts."
+        if arguments.get("event", "none") not in EVENTS:
+            return False, f"event must be one of {', '.join(EVENTS)}."
+        if "slot" in arguments and (type(arguments["slot"]) is not int
+                                    or not 0 <= arguments["slot"] < SLOTS):
+            return False, f"slot must be an integer from 0 to {SLOTS - 1}."
+        if "vehicle" in arguments and (type(arguments["vehicle"]) is not int
+                                       or not 0 <= arguments["vehicle"] < VEHICLES):
+            return False, f"vehicle must be an integer from 0 to {VEHICLES - 1}."
+        if "seed" in arguments and (type(arguments["seed"]) is not int or arguments["seed"] < 0):
+            return False, "seed must be a nonnegative integer."
+        if "max_steps" in arguments and (type(arguments["max_steps"]) is not int
+                                         or not 1 <= arguments["max_steps"] <= 100000):
+            return False, "max_steps must be an integer from 1 to 100000."
+    else:
         variable = arguments.get("variable", "delivery_delay")
-        if not isinstance(variable, str) or variable not in variables:
-            return False, f"variable must be one of {sorted(variables)}."
+        if variable not in RISK_VARIABLES:
+            return False, f"variable must be one of {', '.join(RISK_VARIABLES)}."
         evidence = arguments.get("evidence", {})
         if not isinstance(evidence, dict):
-            return False, "evidence must be an object of Boolean observations."
-        if variable in evidence:
-            return False, "The query variable cannot also be evidence."
-        unknown = set(evidence) - variables
+            return False, "evidence must be an object of true/false observations."
+        unknown = set(evidence) - set(RISK_VARIABLES)
         if unknown:
             return False, f"Unknown evidence variables: {sorted(unknown)}."
+        if variable in evidence:
+            return False, "The query variable cannot also be evidence."
         if any(type(value) is not bool for value in evidence.values()):
             return False, "Evidence values must be true or false."
+        if "area" in arguments and arguments["area"] not in AREAS:
+            return False, f"area must be one of {', '.join(AREAS)}."
     return True, None
 
 
-def _result_is_valid(name, result):
-    if name == "simulate":
-        return result.get("tool_execution_success") is True
+# ---------------------------------------------------------------- grounding
+_AREA_WORDS = {area: rf"\b{area}\w*\b" for area in AREAS}
+_AREA_WORDS["centre"] = r"\b(cent(?:re|er)|central|middle)\b"
+_STOP = r"\b(?:stops?|parcels?|p)\s*#?\s*([1-9])\b"
+_STOP_LIST = r"\b(?:stops?|parcels?)\s*#?\s*([1-9](?:\s*(?:,|and|&|or)\s*[1-9])*)"
+
+
+def _stop_numbers(text):
+    """Stop IDs named in the text, e.g. 'stops 2 and 3' -> {2, 3}."""
+    found = {int(n) for n in re.findall(_STOP, text, re.I)}
+    for group in re.findall(_STOP_LIST, text, re.I):
+        found |= {int(n) for n in re.findall(r"[1-9]", group)}
+    return found
+_EVIDENCE = {
+    "weather": (r"\b(rain\w*|storm\w*|bad weather|snow\w*|wet|weather)\b",
+                r"\b(clear|sunny|dry|good weather|no rain)\b"),
+    "rush_hour": (r"\brush[- ]?hours?\b|\bpeak\b", r"\boff[- ]peak\b|\bno rush\b|\bnot rush"),
+    "congestion": (r"\b(congest\w*|traffic jams?|heavy traffic|traffic)\b",
+                   r"\b(no congestion|light traffic|no traffic|not congested)\b"),
+    "public_event": (r"\b(public event|event|concert|festival|match|crowd\w*|parade)\b",
+                     r"\bno (public )?event\b"),
+    "sensor_outage": (r"\bsensors?\b.{0,20}\b(out\w*|down|fail\w*|broke\w*)\b|\bsensor outage\b",
+                      r"\bsensors? (?:are |is )?(?:fine|ok|working)\b"),
+    "roadworks": (r"\broad ?works?\b|\bconstruction\b", r"\bno road ?works\b"),
+    "driver_fatigue": (r"\b(tired|fatigue\w*|sleepy)\b", r"\bnot tired\b"),
+    "vehicle_condition": (r"\b(poor condition|worn|old vehicle|vehicle condition)\b", r"\bgood condition\b"),
+    "delivery_delay": (r"\b(delay\w*|late)\b", r"\b(no delay|on time|not delayed)\b"),
+}
+_EVENT_WORDS = {
+    "vehicle_breakdown": r"\b(break ?downs?|broke(?:n)? down|breaks down|out of service|broken)\b",
+    "depot_outage": r"\bdepot\b.{0,25}\b(outage|closed|shut|down|power)\b|\bdepot outage\b",
+    "rival_swarm": r"\b(swarm|rivals?)\b",
+}
+
+
+def _mentions(pattern, text):
+    return re.search(pattern, text, re.I) is not None
+
+
+def _stated(name, key, value, request):
+    """Whether the request states (or clearly implies) this argument value."""
+    text = request.lower()
+    numbers = {int(n) for n in re.findall(r"\b\d+\b", text)}
     if name == "plan_route":
-        return bool(result.get("result", {}).get("status"))
-    if name == "reschedule":
-        return "success" in result and "error" not in result
-    return result.get("success") is True
-
-
-def _format_response(name, result):
-    if name == "plan_route":
-        route = result.get("result", {})
-        algorithm = route.get("algorithm", "planner")
-        if route.get("status") == "success":
-            return (
-                f"{algorithm} found a route costing {route.get('total_cost')}. "
-                f"Expanded {route.get('nodes_expanded')} nodes."
-            )
-        return f"The route planner ended with status {route.get('status')}; no route was reported."
+        if key == "stops":
+            return set(value) <= _stop_numbers(text) or _mentions(r"\ball\b", text)
+        if key == "first_stop":
+            return (_mentions(rf"\b(?:stop|parcel|p)\s*#?\s*{value}\b.{{0,30}}\b(first|before|priorit)", text)
+                    or _mentions(rf"\b(first|before|priorit\w*)\b.{{0,30}}\b(?:stop|parcel|p)\s*#?\s*{value}\b", text))
+        if key == "risk_aware":
+            return _mentions(r"\b(risk\w*|safe\w*|avoid\w*|delay\w*)\b", text)
+        if key == "event_area":
+            return _mentions(_AREA_WORDS.get(value, r"(?!)"), text)
+        if key in ("weather", "rush_hour"):
+            return any(_mentions(p, text) for p in _EVIDENCE[key])
     if name == "simulate":
-        episode = result.get("result", {})
-        outcome = "Delivery succeeded" if result.get("delivery_success") else "Delivery did not complete"
-        first_stop = result.get("first_stop")
-        priority = f"; P{first_stop} was prioritized first" if first_stop else ""
-        return (
-            f"{outcome}: simulator status {episode.get('status')} "
-            f"({episode.get('reason')}); {episode.get('steps')} steps, seed {result.get('seed')}{priority}."
-        )
+        if key == "configuration":
+            return (_mentions(rf"\b{value.lower()}\b", text)
+                    or (value == "C0" and _mentions(r"planner only|without (?:the )?(?:csp|schedul)", text))
+                    or (value == "C1" and _mentions(r"\bcsp\b|with schedul", text))
+                    or (value == "C2" and _mentions(r"risk[- ]aware|full system", text)))
+        if key == "days":
+            return value in numbers and _mentions(r"\bdays?\b", text) or (
+                value == 1 and _mentions(r"\b(a|one|today'?s?|single) day\b|\btoday\b", text)) or (
+                value == 7 and _mentions(r"\bweek\b", text))
+        if key == "seed":
+            return _mentions(r"\bseed\b", text) and value in numbers
+        if key == "rival":
+            return _mentions(r"\b(rival|intercept\w*)\b", text)
     if name == "reschedule":
-        if result.get("success"):
-            return (
-                f"Generated a schedule for {result.get('assignment_count')} of "
-                f"{result.get('expected_parcel_count')} parcels using {result.get('algorithm')}."
-            )
-        return f"No complete schedule was found using {result.get('algorithm')}."
-    if result.get("success"):
-        return (
-            f"Estimated probability of {result['variable']} being true given "
-            f"{result.get('evidence', {})}: {result['percentage']:.2f}% "
-            f"(model trained on {result['model_sample_count']} simulator episodes)."
-        )
-    return f"Risk query failed: {result.get('error', 'unknown error')}"
+        if key == "algorithm":
+            return _mentions(r"min[- ]?conflicts?|local search" if value == "min_conflicts"
+                             else r"backtrack\w*|mrv|forward[- ]check\w*", text)
+        if key == "event":
+            return value == "none" or _mentions(_EVENT_WORDS[value], text)
+        if key == "slot":
+            return value in numbers and _mentions(r"\b(slot|hour|at|from)\b", text)
+        if key == "vehicle":
+            return _mentions(rf"\b(?:vehicle|truck|van|v)\s*#?\s*{value}\b", text)
+        if key in ("seed", "max_steps"):
+            return value in numbers
+    if name == "query_risk":
+        if key == "variable":
+            return value == "delivery_delay" or any(_mentions(p, text) for p in _EVIDENCE.get(value, ()))
+        if key == "area":
+            return _mentions(_AREA_WORDS.get(value, r"(?!)"), text)
+    return False
 
 
-def dispatch_request(user_request, max_tool_calls=5, *, defaults=None):
-    """Classify a request, extract arguments, validate, and execute one project tool."""
+def ground_arguments(name, arguments, request):
+    """Split arguments into (kept, invented). Evidence is checked per variable."""
+    kept, invented = {}, {}
+    for key, value in arguments.items():
+        if name == "query_risk" and key == "evidence" and isinstance(value, dict):
+            # True needs a "yes" phrase, False a "no" phrase for that variable.
+            good = {var: val for var, val in value.items()
+                    if var in _EVIDENCE and type(val) is bool
+                    and _mentions(_EVIDENCE[var][0 if val else 1], request)}
+            for var, val in value.items():
+                if var not in good:
+                    invented[f"evidence.{var}"] = val
+            kept["evidence"] = good
+        elif _stated(name, key, value, request):
+            kept[key] = value
+        else:
+            invented[key] = value
+    return kept, invented
+
+
+# --------------------------------------------------- rule-based second view
+def rule_tool(request):
+    text = request.lower()
+    if _mentions(r"\b(reschedul\w*|re-?plan the (?:day|schedule)|schedule|reassign|assign)\b", text) or (
+            _mentions(r"\b(break ?down|broke(?:n)? down|depot)\b", text)
+            and _mentions(r"\b(fix|redo|replan|plan|adjust)\b", text)):
+        return "reschedule"
+    if _mentions(r"\b(probability|chance|likely|likelihood|risk\w*|safe)\b", text) and not _mentions(
+            r"\broute\b", text):
+        return "query_risk"
+    if _mentions(r"\b(simulat\w*|c[0-2]|run (?:the |today'?s? |a )?(?:day|deliveries|week)|"
+                 r"how many .* (?:late|on time)|on[- ]time rate)\b|\b\d+\s*days?\b", text):
+        return "simulate"
+    if _mentions(r"\b(route|path|way|deliver|visit|drive|go)\b", text):
+        return "plan_route"
+    return None
+
+
+def rule_arguments(name, request):
+    """Offline reading of the arguments (only used without Ollama)."""
+    text = request.lower()
+    args = {}
+    if name == "plan_route":
+        stops = sorted(n for n in _stop_numbers(text) if n in STOP_IDS)
+        first = re.search(rf"{_STOP}.{{0,30}}\b(first|before|priorit)", text) or re.search(
+            rf"\b(first|before|priorit\w*)\b.{{0,30}}{_STOP}", text)
+        if first:
+            number = int(next(g for g in first.groups() if g and g.isdigit()))
+            args["first_stop"] = number
+        if stops and (not first or len(stops) > 1):
+            args["stops"] = stops
+        for area, pattern in _AREA_WORDS.items():
+            if _mentions(pattern, text):
+                args["event_area"] = area
+        for key in ("weather", "rush_hour"):
+            if _mentions(_EVIDENCE[key][0], text):
+                args[key] = True
+    elif name == "simulate":
+        config = re.search(r"\bc([0-2])\b", text)
+        if config:
+            args["configuration"] = f"C{config.group(1)}"
+        days = re.search(r"\b(\d+)\s*days?\b", text)
+        if days and 1 <= int(days.group(1)) <= 10:
+            args["days"] = int(days.group(1))
+        if _mentions(r"\bwithout (?:the )?rival|\bno rival|rival off\b", text):
+            args["rival"] = False
+    elif name == "reschedule":
+        if _mentions(r"min[- ]?conflicts?|local search", text):
+            args["algorithm"] = "min_conflicts"
+        for event, pattern in _EVENT_WORDS.items():
+            if _mentions(pattern, text):
+                args["event"] = event
+                break
+        slot = re.search(r"\bslot\s*(\d+)", text)
+        if slot and int(slot.group(1)) < SLOTS:
+            args["slot"] = int(slot.group(1))
+        vehicle = re.search(r"\b(?:vehicle|truck|van|v)\s*#?\s*(\d)\b", text)
+        if vehicle and int(vehicle.group(1)) < VEHICLES:
+            args["vehicle"] = int(vehicle.group(1))
+    else:
+        # "How likely is X given Y and Z?": X before the condition word, Y/Z after.
+        split = re.search(r"\b(given|if|when|with|after|assuming|on an?|during)\b", text)
+        question, conditions = (text[:split.start()], text[split.start():]) if split else ("", text)
+        variable = next((var for var in RISK_VARIABLES if var != "delivery_delay"
+                         and _mentions(_EVIDENCE[var][0], question)), "delivery_delay")
+        if variable != "delivery_delay":
+            args["variable"] = variable
+        evidence = {}
+        for var, (positive, negative) in _EVIDENCE.items():
+            if var not in RISK_VARIABLES or var == variable:
+                continue
+            if _mentions(negative, conditions):
+                evidence[var] = False
+            elif _mentions(positive, conditions):
+                evidence[var] = True
+        args["evidence"] = evidence
+        for area, pattern in _AREA_WORDS.items():
+            if _mentions(pattern, text):
+                args["area"] = area
+    return args
+
+
+# ----------------------------------------------------------------- answers
+def format_response(name, result):
+    if not isinstance(result, dict) or not result.get("success") and "error" in result:
+        return f"The tool could not answer: {result.get('error', 'unknown error')}"
+    if name == "plan_route":
+        if not result["success"]:
+            return f"No route was found (planner status {result['status']})."
+        changed = " The risk-aware costs changed the route." if result["route_changed_by_risk"] else ""
+        return (f"Route from the depot visiting stops {result['visit_order']} "
+                f"({result['moves']} moves, travel cost {result['travel_cost']:.0f}; "
+                f"planner cost {result['planner_cost']:.1f}).{changed}")
+    if name == "simulate":
+        return (f"{result['configuration']} over {result['days']} day(s): "
+                f"{result['parcels_on_time']}/{result['parcels_total']} parcels on time "
+                f"({result['on_time_rate']:.1%}), route cost {result['route_cost']:.0f}, "
+                f"{result['rival_interceptions']} rival interception(s), "
+                f"{result['reschedules']} reschedule(s).")
+    if name == "reschedule":
+        event = "" if result["event"] == "none" else f" after {result['event'].replace('_', ' ')}"
+        if not result["success"]:
+            return (f"No complete schedule{event} from slot {result['from_slot']} "
+                    f"({result['algorithm']}).")
+        late = result.get("deferred") or []
+        late_text = (f" {len(late)} parcel(s) cannot go on time (their window has no open slot "
+                     f"left) and wait until the end of the day." if late else "")
+        return (f"Schedule{event} from slot {result['from_slot']} with {result['algorithm']}: "
+                f"{result['assignment_count']}/{result['expected_parcel_count']} schedulable parcels in "
+                f"{result['trips']} trips, {result['violations']} violations, "
+                f"{result['assignments_tried']} assignments tried.{late_text}")
+    text = (f"P({result['variable']} = true | {result['evidence'] or 'no evidence'}) = "
+            f"{result['percentage']:.1f}% (network learned from {result['model_sample_count']} "
+            f"simulator runs).")
+    if result.get("area"):
+        risk = result["area_risk"]
+        text += (f" {result['area'].title()} area: {risk['without_event']:.1%} delay risk with "
+                 f"no public event there, {risk['with_public_event']:.1%} if there is one.")
+    return text
+
+
+# ----------------------------------------------------------------- dispatch
+def dispatch_request(user_request, **_ignored):
+    """Choose, validate, ground and execute one tool for a plain-language request."""
     if not isinstance(user_request, str) or not user_request.strip():
-        return {"success": False, "error": "Please provide a nonempty request."}
-    if type(max_tool_calls) is not int or not 1 <= max_tool_calls <= 10:
-        return {"success": False, "error": "max_tool_calls must be from 1 to 10."}
-
-    tool_log = []
+        return {"success": False, "error": "Please provide a nonempty request.", "tool_log": []}
+    entry = {"request": user_request, "llm_mode": f"ollama:{MODEL}"}
     try:
-        name = _classify_request(user_request)
-        arguments = _extract_arguments(name, user_request, defaults=defaults)
-        if name == "simulate" and isinstance(defaults, dict):
-            arguments = {**defaults, **arguments}
-        valid, validation_error = validate_tool_arguments(name, arguments)
-        retried = False
+        try:
+            payload = _chat_json(_prompt(user_request))
+            entry["llm_raw"] = payload
+            name = payload.get("tool", payload.get("name", payload.get("function")))
+            arguments = payload.get("arguments", payload.get("args", {}))
+            entry["llm_tool"], entry["llm_arguments"] = name, arguments
+            valid, error = validate_tool_arguments(name, arguments)
+            entry["first_attempt_error"] = error
+            if not valid:
+                payload = _chat_json(_prompt(user_request, correction=error))
+                name = payload.get("tool", payload.get("name", payload.get("function")))
+                arguments = payload.get("arguments", payload.get("args", {}))
+                entry["llm_retry"] = payload
+                valid, error = validate_tool_arguments(name, arguments)
+        except LLMUnavailable as exc:
+            entry["llm_mode"] = "rule_based_fallback"
+            entry["fallback_reason"] = str(exc)
+            name = rule_tool(user_request) or "query_risk"
+            arguments = rule_arguments(name, user_request)
+            entry["llm_tool"], entry["llm_arguments"] = None, None
+            valid, error = validate_tool_arguments(name, arguments)
+        entry["tool"] = name
+        entry["valid"] = valid
         if not valid:
-            fields = sorted(
-                TOOL_ARGUMENT_RULES[name]["required"]
-                | TOOL_ARGUMENT_RULES[name]["optional"]
-            ) if name in TOOL_ARGUMENT_RULES else []
-            arguments = _extract_arguments(
-                name,
-                user_request,
-                correction=(
-                    f"Previous arguments were rejected: {validation_error}. "
-                    f"Allowed fields: {fields}. Correct the arguments."
-                ),
-                defaults=defaults,
-            )
-            if name == "simulate" and isinstance(defaults, dict):
-                arguments = {**defaults, **arguments}
-            valid, validation_error = validate_tool_arguments(name, arguments)
-            retried = True
-        log_entry = {
-            "tool": name,
-            "arguments": arguments,
-            "valid": valid,
-            "selection_retried": retried,
-        }
-        if not valid:
-            log_entry["validation_error"] = validation_error
-            return {
-                "success": False,
-                "error": f"Tool request rejected: {validation_error}",
-                "tool_calls": 0,
-                "tool_log": [log_entry],
-            }
+            entry["validation_error"] = error
+            entry["arguments"] = arguments
+            return {"success": False, "error": f"Tool call rejected: {error}",
+                    "llm_mode": entry["llm_mode"], "tool_log": [entry]}
+        kept, invented = ground_arguments(name, arguments, user_request)
+        entry["arguments"] = kept
+        entry["ungrounded_values_removed"] = invented
+        second = rule_tool(user_request)
+        entry["rule_tool"] = second
+        entry["tool_disagreement"] = bool(second and second != name)
+        result = TOOL_FUNCTIONS[name](**kept)
+        entry["result"] = result
+        response = format_response(name, result)
+        notes = []
+        if invented:
+            notes.append("Removed value(s) the request did not state: "
+                         + ", ".join(f"{k}={v}" for k, v in invented.items()) + ".")
+        if entry["tool_disagreement"]:
+            notes.append(f"Check: the request reads like a {second} request, but the LLM chose {name}.")
+        if notes:
+            response += "\n" + " ".join(notes)
+        if entry["llm_mode"] == "rule_based_fallback":
+            response = "[Offline rule-based mode: Ollama not reachable] " + response
+        return {"success": bool(result.get("success")), "response": response,
+                "llm_mode": entry["llm_mode"], "tool_calls": 1, "tool_log": [entry]}
+    except Exception as exc:                      # never crash the dashboard
+        entry["error"] = f"{type(exc).__name__}: {exc}"
+        return {"success": False, "error": f"Dispatcher error: {entry['error']}",
+                "llm_mode": entry["llm_mode"], "tool_log": [entry]}
 
-        result = TOOL_FUNCTIONS[name](**arguments)
-        log_entry["result"] = result
-        tool_log.append(log_entry)
-        return {
-            "success": _result_is_valid(name, result),
-            "response": _format_response(name, result),
-            "tool_calls": 1,
-            "tool_log": tool_log,
-        }
-    except Exception as exc:
-        return {
-            "success": False,
-            "error": f"LLM dispatcher error: {type(exc).__name__}: {exc}",
-            "tool_calls": len(tool_log),
-            "tool_log": tool_log,
-        }
+
+def explain_failure(algorithm=None, episode=None, settings=None, *, short=False):
+    """Short reason for a failed run (used by the dashboard)."""
+    reason = str((episode or {}).get("reason", "unknown")).replace("_", " ")
+    return f"the run ended with '{reason}'."

@@ -1,545 +1,233 @@
+"""The four control-tower tools the LLM dispatcher may call.
 
-"""Local LLM tools for the Autonomous Delivery semester project."""
+plan_route   route from the depot through chosen stops with the OEL A*
+             planner; risk-aware costs (Task 3) on by default
+simulate     run whole control-tower days (Task 4 loop) for C0, C1 or C2
+reschedule   solve today's parcel schedule with the CSP (Task 2), optionally
+             after a disruption from a given slot
+query_risk   exact Bayesian query (Task 3), optionally for a named area
+
+Each tool checks its own arguments again and returns a dict with
+``success``; the dispatcher validates arguments before calling.
+"""
+
+from __future__ import annotations
 
 import json
-import math
-from dataclasses import replace
 from functools import lru_cache
 
-from src.config import load_rules, make_problem
-from src.demo import prepare_demo_plan, run_demo
 from src.project_instance import PROJECT_SETTINGS_PATH
-from src.search import ALGORITHMS, plan_route as _plan_route
-from src.slip_tactics import POLICIES
+
+with PROJECT_SETTINGS_PATH.open(encoding="utf-8") as _settings_file:
+    _SETTINGS = json.load(_settings_file)
+RISK_CAUSES = tuple(_SETTINGS["project"]["risk"]["additional_causes"])
+STOP_IDS = (1, 2, 3, 4, 5)
+CONFIGURATIONS = ("C0", "C1", "C2")
+EVENTS = ("none", "rival_swarm", "depot_outage", "vehicle_breakdown")
+SLOTS = _SETTINGS["project"]["schedule"]["time_slots"]
+VEHICLES = _SETTINGS["project"]["fleet"]["vehicle_count"]
+DEFAULT_SEED = 458060
 
 
-@lru_cache(maxsize=1)
-def _project_schedule_problem():
-    """Cache the deterministic UCS costs and generated project CSP."""
-    from src.city_scheduler import (
-        build_project_problem,
-        calculate_city_route_costs,
-        load_project_settings,
-    )
-    from src.world import load_instance
-
-    instance, grid, terrain_costs = load_instance()
-    settings = load_project_settings(instance)
-    project = dict(settings["project"])
-    project["_delivery_stops"] = instance["delivery_stops"]
-    route_costs, _ = calculate_city_route_costs(instance, grid, terrain_costs)
-    return build_project_problem(project, route_costs, settings["generation_seed"])
+@lru_cache(maxsize=2)
+def _tower(rival_enabled=True):
+    from src.project_control import ControlTower
+    return ControlTower(rival_enabled)
 
 
-def plan_route_tool(algorithm="astar", heuristic="custom", weight=1.7):
-    """Plan a fog-safe route using an existing search algorithm."""
-
-    if algorithm not in ALGORITHMS:
-        return {
-            "success": False,
-            "error": f"Invalid algorithm. Choose from: {', '.join(ALGORITHMS)}"
-        }
-    if not isinstance(weight, (int, float)) or isinstance(weight, bool) \
-            or not math.isfinite(weight) or weight <= 1:
-        return {"success": False, "error": "weight must be finite and greater than 1."}
-
-    try:
-        problem, rules, belief, limits = prepare_demo_plan()
-
-        result = _plan_route(
-            belief,
-            algorithm=algorithm,
-            heuristic=heuristic,
-            weight=weight,
-            limits=limits,
-            measure_memory=False
-        )
-
-        return {
-            "success": result.status == "success",
-            "result": result.to_dict(include_route=True)
-        }
-
-    except (ValueError, TypeError) as exc:
-        return {"success": False, "error": str(exc)}
+def _areas():
+    from src.risk_map import AREAS
+    return tuple(AREAS)
 
 
-
-def simulate_tool(
-    algorithm="astar",
-    heuristic="custom",
-    seed=None,
-    max_steps=None,
-    first_stop=None,
-    slip=None,
-    rival_period=None,
-    stop_change=None,
-    planning_max_expansions=None,
-    planning_max_seconds=None,
-    fog=None,
-    tolls=None,
-    fragile=None,
-    fragile_stop_id=None,
-    rival=None,
-    policy=None,
-):
-    """Run the live dashboard simulation with any prompt-selected settings."""
-
-    if algorithm not in ALGORITHMS:
-        return {
-            "tool_execution_success": False,
-            "delivery_success": False,
-            "error": f"Invalid algorithm. Choose from: {', '.join(ALGORITHMS)}"
-        }
-
-    if seed is not None and (type(seed) is not int or seed < 0):
-        return {
-            "tool_execution_success": False,
-            "delivery_success": False,
-            "error": "Seed must be a nonnegative integer."
-        }
-
-    if max_steps is not None and (
-        type(max_steps) is not int or not 1 <= max_steps <= 500
-    ):
-        return {
-            "tool_execution_success": False,
-            "delivery_success": False,
-            "error": "max_steps must be between 1 and 500."
-        }
-
-    if first_stop is not None and (type(first_stop) is not int or not 1 <= first_stop <= 5):
-        return {
-            "tool_execution_success": False,
-            "delivery_success": False,
-            "error": "first_stop must be a parcel ID from 1 to 5."
-        }
-
-    try:
-        if policy is not None and policy not in POLICIES:
-            raise ValueError(f"Unknown rival policy: {policy}")
-        policy_options = None if policy is None else POLICIES[policy]
-        horizon, detours = policy_options if policy_options is not None else (None, None)
-        problem, rules, plan, episode = run_demo(
-            algorithm=algorithm,
-            slip=slip,
-            stop_change=None if stop_change is None else tuple(stop_change),
-            fog=fog,
-            tolls=tolls,
-            fragile=fragile,
-            fragile_stop_id=fragile_stop_id,
-            rival=rival,
-            rival_period=rival_period,
-            seed=seed,
-            max_steps=max_steps,
-            tactical_horizon=horizon,
-            threat_detours=detours,
-            heuristic=heuristic,
-            planning_max_expansions=planning_max_expansions,
-            planning_max_seconds=planning_max_seconds,
-            first_stop=first_stop,
-        )
-
-        fields = (
-            "status", "reason", "slips", "planning_calls", "blocked_moves",
-            "movement_cost", "toll_used", "steps", "delivered_stops",
-            "planning_statuses", "runtime_seconds", "trace", "initial_rival_position",
-            "final_state", "replans_caused_by_slip", "threat_detours", "game_nodes",
-            "initial_delay_steps"
-        )
-
-        summary = {
-            key: episode[key]
-            for key in fields
-            if key in episode
-        }
-
-        # Delivery success means the episode reached its goal.
-        delivery_success = episode.get("status") == "win"
-
-        return {
-            "tool_execution_success": True,
-            "delivery_success": delivery_success,
-            "seed": episode["seed"],
-            "first_stop": first_stop,
-            "settings": {
-                "algorithm": algorithm,
-                "heuristic": heuristic,
-                "slip": rules["slip"]["probability"],
-                "seed": episode["seed"],
-                "rival_period": rules["rival"]["move_period"],
-                "stop_change": stop_change,
-                "planning_max_expansions": rules["simulation"]["planning_max_expansions"],
-                "planning_max_seconds": rules["simulation"]["planning_max_seconds"],
-                "fog": rules["fog"]["enabled"],
-                "tolls": rules["tolls"]["enabled"],
-                "fragile": rules["fragile"]["enabled"],
-                "fragile_stop_id": rules["fragile"]["stop_id"],
-                "rival": rules["rival"]["enabled"],
-                "policy": policy,
-            },
-            "result": summary
-        }
-
-    except (ValueError, TypeError) as exc:
-        return {
-            "tool_execution_success": False,
-            "delivery_success": False,
-            "error": str(exc)
-        }
+def _conditions(weather=False, rush_hour=False, event_area=None, vehicle_issue=False):
+    return {"weather": bool(weather), "rush_hour": bool(rush_hour),
+            "vehicle_issue": bool(vehicle_issue), "event_area": event_area}
 
 
-def fragile_parcel_tool(terrain_code, carrying_fragile, current_health):
-    """
-    Check whether normal movement risks damaging the fragile parcel.
-    Recommend careful movement when necessary.
-    """
+# ---------------------------------------------------------------- plan_route
+def plan_route(stops=None, first_stop=None, risk_aware=True, event_area=None,
+               weather=False, rush_hour=False):
+    """Plan depot -> stops with A* (custom heuristic)."""
+    from src.delivery import DeliveryProblem
+    from src.risk_map import risk_multiplier
+    from src.search import plan_route as search
 
-    if type(terrain_code) is not int or terrain_code not in range(4):
-        return {
-            "success": False,
-            "error": "terrain_code must be an integer from 0 to 3."
-        }
+    stops = list(STOP_IDS) if stops is None else sorted(set(stops))
+    if not stops or any(stop not in STOP_IDS for stop in stops):
+        return {"success": False, "error": "stops must be stop IDs from 1 to 5."}
+    if first_stop is not None and first_stop not in stops:
+        stops = sorted(set(stops) | {first_stop})
+    tower = _tower()
+    cells = tuple(tower.stops[stop - 1] for stop in stops)
+    local_first = None if first_stop is None else stops.index(first_stop) + 1
+    conditions = _conditions(weather, rush_hour, event_area)
+    multiplier = (risk_multiplier(tower.model, tower.grid.shape, tower.evidence(conditions),
+                                  tower.risk_factor, event_area) if risk_aware else None)
+    problem = DeliveryProblem(tower.grid, tower.terrain, tower.depot, cells,
+                              first_stop=local_first, cell_multiplier=multiplier)
+    plain = DeliveryProblem(tower.grid, tower.terrain, tower.depot, cells, first_stop=local_first)
+    route = search(problem, algorithm="astar", heuristic="custom")
+    baseline = search(plain, algorithm="astar", heuristic="custom")
+    positions = [state.position for state in route.states]
+    order = []
+    for state in route.states:
+        for local in state.delivered_stops:
+            stop = stops[local - 1]
+            if stop not in order:
+                order.append(stop)
+    return {
+        "success": route.status == "success",
+        "status": route.status,
+        "stops": stops, "first_stop": first_stop, "visit_order": order,
+        "risk_aware": bool(risk_aware), "conditions": conditions,
+        "planner_cost": route.total_cost,
+        "travel_cost": float(sum(plain.entry_costs[cell] for cell in positions[1:])),
+        "plain_route_cost": baseline.total_cost,
+        "route_changed_by_risk": positions != [state.position for state in baseline.states],
+        "moves": len(positions) - 1, "nodes_expanded": route.nodes_expanded,
+        "positions": [list(cell) for cell in positions],
+    }
 
-    if type(carrying_fragile) is not bool:
-        return {
-            "success": False,
-            "error": "carrying_fragile must be true or false."
-        }
 
-    if type(current_health) is not int or current_health < 0:
-        return {
-            "success": False,
-            "error": "current_health must be a nonnegative integer."
-        }
+# ------------------------------------------------------------------ simulate
+def simulate(configuration="C2", days=1, seed=DEFAULT_SEED, rival=True):
+    """Run ``days`` simulated control-tower days for one configuration."""
+    from src.project_control import run_day
+
+    if configuration not in CONFIGURATIONS:
+        return {"success": False, "error": "configuration must be C0, C1 or C2."}
+    if type(days) is not int or not 1 <= days <= 10:
+        return {"success": False, "error": "days must be from 1 to 10."}
+    tower = _tower(bool(rival))
+    rows = [run_day(configuration, seed + day, tower) for day in range(days)]
+    total = sum(row["parcels_total"] for row in rows)
+    on_time = sum(row["parcels_on_time"] for row in rows)
+    return {
+        "success": True,
+        "configuration": configuration, "days": days, "seed": seed, "rival": bool(rival),
+        "parcels_total": total, "parcels_on_time": on_time,
+        "on_time_rate": on_time / total if total else 0.0,
+        "route_cost": sum(row["route_cost"] for row in rows),
+        "rival_interceptions": sum(row["rival_interceptions"] for row in rows),
+        "reschedules": sum(row["reschedules"] for row in rows),
+        "days_detail": [{key: row[key] for key in (
+            "day", "weather", "rush_hour", "event_area", "vehicle_issue", "parcels_on_time",
+            "parcels_total", "route_cost", "rival_interceptions", "reschedules", "repairs",
+            "disruptions")} for row in rows],
+    }
+
+
+# ---------------------------------------------------------------- reschedule
+def reschedule(algorithm="backtracking", event="none", slot=0, vehicle=0,
+               seed=DEFAULT_SEED, max_steps=5000):
+    """Schedule today's undelivered parcels from ``slot`` after ``event``."""
+    from src.scheduling import count_violations, solve_backtracking, solve_min_conflicts
+
+    if algorithm not in ("backtracking", "min_conflicts"):
+        return {"success": False, "error": "algorithm must be backtracking or min_conflicts."}
+    if event not in EVENTS:
+        return {"success": False, "error": f"event must be one of {', '.join(EVENTS)}."}
+    if type(slot) is not int or not 0 <= slot < SLOTS:
+        return {"success": False, "error": f"slot must be from 0 to {SLOTS - 1}."}
+    if type(vehicle) is not int or not 0 <= vehicle < VEHICLES:
+        return {"success": False, "error": f"vehicle must be from 0 to {VEHICLES - 1}."}
+    tower = _tower()
+    closed, unavailable = set(), set()
+    outage = next((int(e["target"]) for e in tower.project["disruptions"]
+                   if e["type"] == "depot_outage"), 1)
+    if event == "depot_outage":
+        closed = set(range(slot, min(SLOTS, slot + outage)))
+    elif event == "vehicle_breakdown":
+        unavailable = {(f"V{vehicle}", later) for later in range(slot, SLOTS)}
+    # Parcels whose window closed before ``slot`` are treated as delivered.
+    parcels = [parcel for parcel in tower.day_parcels(seed) if parcel.latest_slot >= slot]
+    from dataclasses import replace
+    parcels = [replace(p, earliest_slot=max(p.earliest_slot, slot)) for p in parcels]
+    problem = tower.csp(parcels, first_slot=slot, closed=closed, unavailable=unavailable)
+    # Parcels left with no legal value (e.g. their window lies only in the
+    # closed slot) cannot go on time; schedule the rest and report them.
+    deferred = [p.parcel_id for p in parcels if not problem.domain(p)]
+    parcels = [p for p in parcels if p.parcel_id not in deferred]
+    problem = tower.csp(parcels, first_slot=slot, closed=closed, unavailable=unavailable)
+    if algorithm == "backtracking":
+        result = solve_backtracking(problem, time_limit=30)
+    else:
+        result = solve_min_conflicts(problem, max_steps=max_steps, seed=seed)
+    trips = {}
+    for key, (vehicle_id, assigned) in result.get("assignment", {}).items():
+        trips.setdefault((assigned, vehicle_id), 0)
+        trips[(assigned, vehicle_id)] += 1
+    return {
+        "success": result["success"], "algorithm": algorithm, "event": event, "from_slot": slot,
+        "vehicle": f"V{vehicle}" if event == "vehicle_breakdown" else None,
+        "parcels": len(parcels) + len(deferred),
+        "assignment_count": len(result.get("assignment", {})),
+        "expected_parcel_count": len(parcels),
+        "deferred": deferred,
+        "trips": len(trips), "assignments_tried": result.get("assignments_tried"),
+        "runtime_seconds": result.get("runtime_seconds"),
+        "violations": count_violations(problem, result["assignment"]) if result["success"]
+        else result.get("violations"),
+        "trips_by_slot": [{"slot": s, "vehicle_id": v, "parcels": n}
+                          for (s, v), n in sorted(trips.items())],
+    }
+
+
+# ---------------------------------------------------------------- query_risk
+def query_risk(variable="delivery_delay", evidence=None, area=None, event_value=True):
+    """Exact P(variable | evidence) from the trained network; with ``area``,
+    the delay risk of that area with and without a public event there."""
+    from src.bayesian_network import exact_probability, load_fitted_model
+    from src.risk_map import AREAS, delay_probability, event_cause
 
     try:
-        rules = load_rules()
-        problem = make_problem(rules=rules)
-        fragile = problem.fragile_rules
-
-        if fragile is None:
-            return {
-                "success": False,
-                "error": "Fragile-parcel rules are disabled."
+        model = load_fitted_model()
+        evidence = dict(evidence or {})
+        if variable not in model.variables:
+            return {"success": False, "error": f"Unknown risk variable: {variable}"}
+        if area is not None and area not in AREAS:
+            return {"success": False, "error": f"Unknown area: {area}"}
+        probability = exact_probability(model, variable, evidence, event_value)
+        result = {"success": True, "variable": variable, "evidence": evidence,
+                  "probability": probability, "percentage": round(probability * 100, 2),
+                  "model_sample_count": model.sample_count, "area": area}
+        if area is not None:
+            cause = event_cause(model)
+            base = {key: value for key, value in evidence.items() if key != cause}
+            result["area_risk"] = {
+                "without_event": delay_probability(model, {**base, cause: False}),
+                "with_public_event": delay_probability(model, {**base, cause: True}),
+                "cells": AREAS[area],
             }
-
-        if current_health > fragile.initial_health:
-            return {
-                "success": False,
-                "error": "Current health exceeds the configured initial health."
-            }
-
-        if not carrying_fragile:
-            return {
-                "success": True,
-                "recommendation": "normal",
-                "reason": "The fragile parcel is not being carried."
-            }
-
-        if current_health == 0:
-            return {
-                "success": True,
-                "recommendation": "no_movement",
-                "reason": "The parcel is already broken."
-            }
-
-        is_rough = terrain_code in fragile.rough_terrain_codes
-
-        if is_rough:
-            normal_health = max(
-                0,
-                current_health - fragile.damage_per_entry
-            )
-
-            return {
-                "success": True,
-                "recommendation": "careful",
-                "terrain_code": terrain_code,
-                "normal_health_after_move": normal_health,
-                "careful_health_after_move": current_health,
-                "careful_extra_cost": fragile.careful_extra_cost,
-                "reason": "Normal entry damages the fragile parcel."
-            }
-
-        return {
-            "success": True,
-            "recommendation": "normal",
-            "terrain_code": terrain_code,
-            "health_after_move": current_health,
-            "reason": "This terrain does not damage the fragile parcel."
-        }
-
-    except (ValueError, TypeError) as exc:
-        return {"success": False, "error": str(exc)}
-
-
-def plan_route(algorithm="astar", heuristic="custom", weight=1.7):
-    """Project-facing route-planning tool."""
-    return plan_route_tool(
-        algorithm=algorithm,
-        heuristic=heuristic,
-        weight=weight,
-    )
-
-
-def simulate(algorithm="astar", heuristic="custom", seed=None, max_steps=None, first_stop=None,
-            slip=None, rival_period=None, stop_change=None, planning_max_expansions=None,
-            planning_max_seconds=None, fog=None, tolls=None, fragile=None,
-            fragile_stop_id=None, rival=None, policy=None):
-    """Project-facing simulator tool."""
-    return simulate_tool(
-        algorithm=algorithm,
-        heuristic=heuristic,
-        seed=seed,
-        max_steps=max_steps,
-        first_stop=first_stop,
-        slip=slip,
-        rival_period=rival_period,
-        stop_change=stop_change,
-        planning_max_expansions=planning_max_expansions,
-        planning_max_seconds=planning_max_seconds,
-        fog=fog,
-        tolls=tolls,
-        fragile=fragile,
-        fragile_stop_id=fragile_stop_id,
-        rival=rival,
-        policy=policy,
-    )
-
-
-def reschedule(algorithm="backtracking", seed=42, max_steps=10000):
-    """Build and solve a schedule from the current city and project settings."""
-    if algorithm not in {"backtracking", "min_conflicts"}:
-        return {
-            "success": False,
-            "error": "algorithm must be backtracking or min_conflicts.",
-        }
-    if type(seed) is not int or seed < 0:
-        return {"success": False, "error": "seed must be a nonnegative integer."}
-    if type(max_steps) is not int or not 1 <= max_steps <= 100000:
-        return {"success": False, "error": "max_steps must be from 1 to 100000."}
-
-    try:
-        from src.scheduling import solve_backtracking, solve_min_conflicts
-
-        problem = _project_schedule_problem()
-        if algorithm == "backtracking":
-            result = solve_backtracking(problem)
-        else:
-            result = solve_min_conflicts(
-                problem,
-                max_steps=max_steps,
-                seed=seed,
-            )
-        parcels = {parcel.parcel_id: parcel for parcel in problem.parcels}
-        assignments = [
-            {
-                "parcel_id": parcel_id,
-                "destination": parcels[parcel_id].destination,
-                "vehicle_id": vehicle_id,
-                "time_slot": slot,
-            }
-            for parcel_id, (vehicle_id, slot) in sorted(
-                result.get("assignment", {}).items()
-            )
-        ]
-        return {
-            "success": result["success"],
-            "algorithm": algorithm,
-            "assignment_count": len(assignments),
-            "expected_parcel_count": len(problem.parcels),
-            "assignments": assignments,
-            "nodes_expanded": result.get("nodes_expanded"),
-            "runtime_seconds": result.get("runtime_seconds"),
-            "max_route_cost": problem.max_route_cost,
-        }
-    except (ValueError, TypeError, KeyError, RuntimeError) as exc:
-        return {"success": False, "error": str(exc)}
-
-
-def query_risk(variable="delivery_delay", evidence=None, event_value=True):
-    """Query the trained delivery-delay Bayesian network using exact inference."""
-    try:
-        from src.bayesian_network import (
-            DELIVERY_DELAY,
-            exact_probability,
-            load_fitted_model,
-        )
-
-        fitted = load_fitted_model()
-        if variable not in fitted.variables:
-            return {
-                "success": False,
-                "error": f"Unknown risk variable: {variable}",
-            }
-        probability = exact_probability(
-            fitted,
-            variable,
-            evidence=evidence,
-            event_value=event_value,
-        )
-        return {
-            "success": True,
-            "variable": variable,
-            "event_value": event_value,
-            "evidence": evidence or {},
-            "probability": probability,
-            "percentage": round(probability * 100, 2),
-            "model_sample_count": fitted.sample_count,
-            "interpretation": (
-                "Probability of delivery delay under the supplied evidence."
-                if variable == DELIVERY_DELAY
-                else "Exact probability computed from the trained Bayesian network."
-            ),
-        }
+        return result
     except (ValueError, TypeError, KeyError, RuntimeError, OSError) as exc:
         return {"success": False, "error": str(exc)}
 
 
-# Function definitions exposed to the Ollama model.
+TOOL_FUNCTIONS = {"plan_route": plan_route, "simulate": simulate,
+                  "reschedule": reschedule, "query_risk": query_risk}
 
-with PROJECT_SETTINGS_PATH.open(encoding="utf-8") as _settings_file:
-    RISK_CAUSES = tuple(
-        json.load(_settings_file)["project"]["risk"]["additional_causes"]
-    )
+# Short descriptions given to the LLM (also the dispatcher's tool list).
+TOOL_DESCRIPTIONS = {
+    "plan_route": ("Plan one vehicle's route from the depot through delivery stops. "
+                   "Arguments: stops (list of stop IDs 1-5, default all), first_stop (stop ID to "
+                   "visit first), risk_aware (bool, default true), event_area (area with a public "
+                   "event), weather (bool, bad weather), rush_hour (bool)."),
+    "simulate": ("Run whole simulated delivery days of the control tower and report on-time "
+                 "deliveries, route cost and rival interceptions. Arguments: configuration "
+                 "(C0 planner only, C1 with CSP scheduling, C2 with risk-aware costs; default C2), "
+                 "days (1-10, default 1), seed (int), rival (bool, default true)."),
+    "reschedule": ("Recompute today's parcel schedule (vehicle and time slot for every parcel), "
+                   "for example after a disruption. Arguments: algorithm (backtracking or "
+                   "min_conflicts), event (none, rival_swarm, depot_outage, vehicle_breakdown), "
+                   "slot (0-11, when it happens), vehicle (0-4, the broken vehicle), seed, max_steps."),
+    "query_risk": ("Probability from the Bayesian delay network. Arguments: variable (default "
+                   "delivery_delay; or weather, rush_hour, congestion, "
+                   + ", ".join(RISK_CAUSES) + "), evidence (object of observed true/false "
+                   "variables), area (north, east, centre, south, west) for the risk of an area."),
+}
 
-TOOLS = [
-    {
-        "type": "function",
-        "function": {
-            "name": "plan_route",
-            "description": (
-                "Plan a delivery route using an existing search algorithm. "
-                "The planner uses the current fog-safe observation."
-            ),
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "algorithm": {
-                        "type": "string",
-                        "enum": list(ALGORITHMS),
-                        "description": "Search algorithm to use."
-                    },
-                    "heuristic": {
-                        "type": "string",
-                        "description": "Heuristic name. Default is custom."
-                    },
-                    "weight": {
-                        "type": "number",
-                        "description": "Weighted A-star weight greater than 1; default 1.7."
-                    }
-                },
-                "required": ["algorithm"],
-            }
-        }
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "simulate",
-            "description": (
-                "Execute a complete delivery episode using the existing "
-                "simulator, including uncertainty and replanning."
-            ),
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "algorithm": {
-                        "type": "string",
-                        "enum": list(ALGORITHMS)
-                    },
-                    "heuristic": {
-                        "type": "string"
-                    },
-                    "seed": {
-                        "type": "integer",
-                        "description": "Optional nonnegative random seed."
-                    },
-                    "max_steps": {
-                        "type": "integer",
-                        "description": "Optional limit from 1 to 500."
-                    },
-                    "first_stop": {
-                        "type": "integer",
-                        "description": "Optional parcel ID to deliver before the other stops."
-                    },
-                    "slip": {"type": "number", "description": "Movement slip probability from 0 to 1."},
-                    "rival_period": {"type": "integer", "description": "Turns between interceptor moves."},
-                    "stop_change": {"type": "array", "items": {"type": "integer"},
-                                    "description": "Stop ID, row, and column."},
-                    "planning_max_expansions": {"type": "integer"},
-                    "planning_max_seconds": {"type": "number"},
-                    "fog": {"type": "boolean"},
-                    "tolls": {"type": "boolean"},
-                    "fragile": {"type": "boolean"},
-                    "fragile_stop_id": {"type": "integer"},
-                    "rival": {"type": "boolean"},
-                    "policy": {"type": "string", "enum": list(POLICIES)},
-                },
-                "required": []
-            }
-        }
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "reschedule",
-            "description": (
-                "Generate a feasible fleet schedule for the project parcels. "
-                "Choose backtracking or min_conflicts. This suggests an "
-                "assignment and does not change a saved schedule."
-            ),
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "algorithm": {
-                        "type": "string",
-                        "enum": ["backtracking", "min_conflicts"]
-                    },
-                    "seed": {
-                        "type": "integer",
-                        "description": "Nonnegative seed for min-conflicts."
-                    },
-                    "max_steps": {
-                        "type": "integer",
-                        "description": "Min-conflicts step limit (1 to 100000)."
-                    }
-                },
-                "required": []
-            }
-        }
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "query_risk",
-            "description": (
-                "Query the trained Bayesian network for an exact probability. "
-                "Use delivery_delay for delivery-delay risk and pass observed "
-                "evidence as true/false values. For chance of delay use "
-                "event_value=true; use false only for the probability of no delay."
-            ),
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "variable": {
-                        "type": "string",
-                        "enum": ["weather", "rush_hour", "congestion", *RISK_CAUSES,
-                                 "delivery_delay"],
-                    },
-                    "evidence": {
-                        "type": "object",
-                        "properties": {
-                            key: {"type": "boolean"}
-                            for key in ["weather", "rush_hour", "congestion",
-                                        *RISK_CAUSES, "delivery_delay"]
-                        },
-                    },
-                    "event_value": {"type": "boolean"},
-                },
-                "required": []
-            }
-        }
-    }
-]
+# Kept for the tests and the report: one entry per tool.
+TOOLS = [{"type": "function", "function": {"name": name, "description": text}}
+         for name, text in TOOL_DESCRIPTIONS.items()]

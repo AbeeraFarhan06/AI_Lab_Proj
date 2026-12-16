@@ -63,12 +63,42 @@ Prototype conventions to review together with those parameters:
 - Once delivered intact, the parcel is no longer carried and cannot take further
   damage. Careful mode is then unavailable.
 
-## Group-proposed CSP twist
+## Semester-project instance and design assumptions
 
-To reduce the chance of damage or contamination, a fragile parcel and a hazmat
-parcel cannot share the same vehicle and time slot. The constraint is checked
-during backtracking/forward checking and by min-conflicts. This is the group's
-proposed third twist; attach the instructor approval record to the submission.
+The project settings come from the instructor's `oel_instance.py --project`
+for our three CMS IDs (`python -m src.project_instance` writes
+`config/project_settings.json`). From the instance: 5 vehicles, capacity 6,
+the capabilities of each vehicle, special classes hazmat and cold_chain,
+57 parcels per day, a 147-parcel stress test, 12 slots, windows of 4 slots,
+1 charging bay, risk causes public_event and sensor_outage, lambda 1.91 and
+the disruptions rival_swarm (slot 3, 3 extra rival moves), depot_outage
+(slot 5, 1 slot) and vehicle_breakdown (slot 9, vehicle V0).
+
+Our own design choices (the instance does not give them):
+
+| Choice | Value | Why |
+| --- | --- | --- |
+| Depot departures per slot, rule (e) | 3 | With 1 (the charging bays) at most 1 x 12 x 6 = 72 parcels fit, so the 147-parcel stress test would be infeasible; ceil(147 / 72) = 3. |
+| Slot travel budget, rule (d) | 150 OEL cost units | A trip's closed depot tour (OEL `cost(a, b)`) must fit one slot: up to about three nearby stops. |
+| Toll budget per vehicle per day, rule (f) | 32 | From our toll_gates_budget twist: gates at (3, 3) fee 3 and (5, 3) fee 2 lie on the paths out of the depot. 32 is the smallest round value at which min-conflicts solves the stress test reliably while the rule still binds. |
+| Parcels | 1 capacity unit each; 60% standard, 20% per special class; random stop; window start 0-8 | Reproducible from the CMS-ID seed. |
+| Simulator steps per slot | 80 | A delivery reached after more steps falls in a later slot. |
+| Day conditions | rain 0.25, rush hour 0.35, sensor outage 0.12, public event in one area 0.5 | Drawn per day; the same for C0, C1 and C2. |
+| Areas | north, east, centre, south, west (rows/cols in `src/risk_map.py`) | Let the dispatcher answer "is the east corridor risky?". |
+
+The fragile-parcel twist stays in the OEL simulator; the project CSP uses
+the instance's classes (standard, hazmat, cold_chain).
+
+## Bayesian network (Task 3)
+
+- public_event raises P(congestion) by 0.40; sensor_outage switches fog on
+  (2 cells) and adds 4 recalibration steps; rain adds 0.08 to the slip
+  probability; congestion makes the vehicle wait with probability 0.20.
+- Training runs have the rival off, so delay means lateness: a run is delayed
+  when it needs more than ceil(1.5 x 47) + 12 = 83 steps (about the 90th
+  percentile of clear, off-peak runs).
+- Risk-aware cost of a cell: c x (1 + lambda x P(delay | day evidence, public
+  event in this cell's area or not)), congestion unobserved.
 
 ## Fog, slips, and rival
 

@@ -1,0 +1,305 @@
+{
+  "team_stamp": "Abeera Farhan (458060) | Maryam Fatima (486678) | Syeda Hania Batool (462945)",
+  "model": "rule-based parser (offline)",
+  "evaluation": "10 plain-language control-tower requests",
+  "summary": {
+    "cases": 10,
+    "wrong_tool": [],
+    "invented_values": [],
+    "wrong_values": [],
+    "first_attempt_invalid": [],
+    "rejected_by_validation": [
+      10
+    ],
+    "correct_after_safeguards": 10,
+    "mean_response_time_seconds": 3.04
+  },
+  "cases": [
+    {
+      "id": 1,
+      "prompt": "Deliver stop 3 first.",
+      "expected_tool": "plan_route",
+      "llm_tool": "plan_route",
+      "wrong_tool": false,
+      "llm_arguments": {
+        "first_stop": 3
+      },
+      "invented_values": {},
+      "wrong_values": {},
+      "first_attempt_error": null,
+      "retried": false,
+      "rejected_by_validation": false,
+      "validation_error": null,
+      "executed_tool": "plan_route",
+      "executed_arguments": {
+        "first_stop": 3
+      },
+      "rule_tool": "plan_route",
+      "expect_rejected": false,
+      "correct_after_safeguards": true,
+      "response": "[Offline rule-based mode: Ollama not reachable] Route from the depot visiting stops [3, 2, 4, 5, 1] (52 moves, travel cost 218; planner cost 283.8).",
+      "llm_mode": "rule_based_fallback",
+      "response_time_seconds": 3.65
+    },
+    {
+      "id": 2,
+      "prompt": "Is the east corridor risky now?",
+      "expected_tool": "query_risk",
+      "llm_tool": "query_risk",
+      "wrong_tool": false,
+      "llm_arguments": {
+        "evidence": {},
+        "area": "east"
+      },
+      "invented_values": {},
+      "wrong_values": {},
+      "first_attempt_error": null,
+      "retried": false,
+      "rejected_by_validation": false,
+      "validation_error": null,
+      "executed_tool": "query_risk",
+      "executed_arguments": {
+        "evidence": {},
+        "area": "east"
+      },
+      "rule_tool": "query_risk",
+      "expect_rejected": false,
+      "correct_after_safeguards": true,
+      "response": "[Offline rule-based mode: Ollama not reachable] P(delivery_delay = true | no evidence) = 43.2% (network learned from 2000 simulator runs). East area: 41.2% delay risk with no public event there, 54.9% if there is one.",
+      "llm_mode": "rule_based_fallback",
+      "response_time_seconds": 0.01
+    },
+    {
+      "id": 3,
+      "prompt": "What is the probability of a delay on a rainy rush-hour day?",
+      "expected_tool": "query_risk",
+      "llm_tool": "query_risk",
+      "wrong_tool": false,
+      "llm_arguments": {
+        "evidence": {
+          "weather": true,
+          "rush_hour": true
+        }
+      },
+      "invented_values": {},
+      "wrong_values": {},
+      "first_attempt_error": null,
+      "retried": false,
+      "rejected_by_validation": false,
+      "validation_error": null,
+      "executed_tool": "query_risk",
+      "executed_arguments": {
+        "evidence": {
+          "weather": true,
+          "rush_hour": true
+        }
+      },
+      "rule_tool": "query_risk",
+      "expect_rejected": false,
+      "correct_after_safeguards": true,
+      "response": "[Offline rule-based mode: Ollama not reachable] P(delivery_delay = true | {'weather': True, 'rush_hour': True}) = 84.2% (network learned from 2000 simulator runs).",
+      "llm_mode": "rule_based_fallback",
+      "response_time_seconds": 0.0
+    },
+    {
+      "id": 4,
+      "prompt": "Vehicle 0 broke down at slot 9. Fix the rest of today's schedule.",
+      "expected_tool": "reschedule",
+      "llm_tool": "reschedule",
+      "wrong_tool": false,
+      "llm_arguments": {
+        "event": "vehicle_breakdown",
+        "slot": 9,
+        "vehicle": 0
+      },
+      "invented_values": {},
+      "wrong_values": {},
+      "first_attempt_error": null,
+      "retried": false,
+      "rejected_by_validation": false,
+      "validation_error": null,
+      "executed_tool": "reschedule",
+      "executed_arguments": {
+        "event": "vehicle_breakdown",
+        "slot": 9,
+        "vehicle": 0
+      },
+      "rule_tool": "reschedule",
+      "expect_rejected": false,
+      "correct_after_safeguards": true,
+      "response": "[Offline rule-based mode: Ollama not reachable] Schedule after vehicle breakdown from slot 9 with backtracking: 15/15 parcels in 4 trips, 0 violations, 15 assignments tried.",
+      "llm_mode": "rule_based_fallback",
+      "response_time_seconds": 0.0
+    },
+    {
+      "id": 5,
+      "prompt": "The depot has a power cut in slot 5, replan the parcels from there.",
+      "expected_tool": "reschedule",
+      "llm_tool": "reschedule",
+      "wrong_tool": false,
+      "llm_arguments": {
+        "event": "depot_outage",
+        "slot": 5
+      },
+      "invented_values": {},
+      "wrong_values": {},
+      "first_attempt_error": null,
+      "retried": false,
+      "rejected_by_validation": false,
+      "validation_error": null,
+      "executed_tool": "reschedule",
+      "executed_arguments": {
+        "event": "depot_outage",
+        "slot": 5
+      },
+      "rule_tool": "reschedule",
+      "expect_rejected": false,
+      "correct_after_safeguards": true,
+      "response": "[Offline rule-based mode: Ollama not reachable] No complete schedule after depot outage from slot 5 (backtracking).",
+      "llm_mode": "rule_based_fallback",
+      "response_time_seconds": 0.0
+    },
+    {
+      "id": 6,
+      "prompt": "Run today's deliveries and tell me how many parcels were on time.",
+      "expected_tool": "simulate",
+      "llm_tool": "simulate",
+      "wrong_tool": false,
+      "llm_arguments": {},
+      "invented_values": {},
+      "wrong_values": {},
+      "first_attempt_error": null,
+      "retried": false,
+      "rejected_by_validation": false,
+      "validation_error": null,
+      "executed_tool": "simulate",
+      "executed_arguments": {},
+      "rule_tool": "simulate",
+      "expect_rejected": false,
+      "correct_after_safeguards": true,
+      "response": "[Offline rule-based mode: Ollama not reachable] C2 over 1 day(s): 56/57 parcels on time (98.2%), route cost 3537, 4 rival interception(s), 3 reschedule(s).",
+      "llm_mode": "rule_based_fallback",
+      "response_time_seconds": 3.59
+    },
+    {
+      "id": 7,
+      "prompt": "How does the planner-only setup C0 do over 3 days?",
+      "expected_tool": "simulate",
+      "llm_tool": "simulate",
+      "wrong_tool": false,
+      "llm_arguments": {
+        "configuration": "C0",
+        "days": 3
+      },
+      "invented_values": {},
+      "wrong_values": {},
+      "first_attempt_error": null,
+      "retried": false,
+      "rejected_by_validation": false,
+      "validation_error": null,
+      "executed_tool": "simulate",
+      "executed_arguments": {
+        "configuration": "C0",
+        "days": 3
+      },
+      "rule_tool": "simulate",
+      "expect_rejected": false,
+      "correct_after_safeguards": true,
+      "response": "[Offline rule-based mode: Ollama not reachable] C0 over 3 day(s): 160/171 parcels on time (93.6%), route cost 23727, 31 rival interception(s), 0 reschedule(s).",
+      "llm_mode": "rule_based_fallback",
+      "response_time_seconds": 23.14
+    },
+    {
+      "id": 8,
+      "prompt": "There is a concert in the north today. Plan a safe route to stops 2 and 3.",
+      "expected_tool": "plan_route",
+      "llm_tool": "plan_route",
+      "wrong_tool": false,
+      "llm_arguments": {
+        "stops": [
+          2,
+          3
+        ],
+        "event_area": "north"
+      },
+      "invented_values": {},
+      "wrong_values": {},
+      "first_attempt_error": null,
+      "retried": false,
+      "rejected_by_validation": false,
+      "validation_error": null,
+      "executed_tool": "plan_route",
+      "executed_arguments": {
+        "stops": [
+          2,
+          3
+        ],
+        "event_area": "north"
+      },
+      "rule_tool": "plan_route",
+      "expect_rejected": false,
+      "correct_after_safeguards": true,
+      "response": "[Offline rule-based mode: Ollama not reachable] Route from the depot visiting stops [3, 2] (18 moves, travel cost 75; planner cost 122.6). The risk-aware costs changed the route.",
+      "llm_mode": "rule_based_fallback",
+      "response_time_seconds": 0.03
+    },
+    {
+      "id": 9,
+      "prompt": "How likely is a sensor outage given a delay and congestion?",
+      "expected_tool": "query_risk",
+      "llm_tool": "query_risk",
+      "wrong_tool": false,
+      "llm_arguments": {
+        "variable": "sensor_outage",
+        "evidence": {
+          "congestion": true,
+          "delivery_delay": true
+        }
+      },
+      "invented_values": {},
+      "wrong_values": {},
+      "first_attempt_error": null,
+      "retried": false,
+      "rejected_by_validation": false,
+      "validation_error": null,
+      "executed_tool": "query_risk",
+      "executed_arguments": {
+        "variable": "sensor_outage",
+        "evidence": {
+          "congestion": true,
+          "delivery_delay": true
+        }
+      },
+      "rule_tool": "query_risk",
+      "expect_rejected": false,
+      "correct_after_safeguards": true,
+      "response": "[Offline rule-based mode: Ollama not reachable] P(sensor_outage = true | {'congestion': True, 'delivery_delay': True}) = 14.4% (network learned from 2000 simulator runs).",
+      "llm_mode": "rule_based_fallback",
+      "response_time_seconds": 0.0
+    },
+    {
+      "id": 10,
+      "prompt": "Deliver stop 9 first.",
+      "expected_tool": "plan_route",
+      "llm_tool": "plan_route",
+      "wrong_tool": false,
+      "llm_arguments": {
+        "first_stop": 9
+      },
+      "invented_values": {},
+      "wrong_values": {},
+      "first_attempt_error": null,
+      "retried": false,
+      "rejected_by_validation": true,
+      "validation_error": "first_stop must be a stop ID from 1 to 5.",
+      "executed_tool": null,
+      "executed_arguments": null,
+      "rule_tool": null,
+      "expect_rejected": true,
+      "correct_after_safeguards": true,
+      "response": "Tool call rejected: first_stop must be a stop ID from 1 to 5.",
+      "llm_mode": "rule_based_fallback",
+      "response_time_seconds": 0.0
+    }
+  ]
+}

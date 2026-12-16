@@ -32,7 +32,7 @@ def observe(true_grid, position, previous=None, radius=2, geometry="manhattan"):
 
 
 def planning_problem(observation, terrain_costs, position, stops, toll_rules, fragile_rules,
-                     first_stop=None, avoid_terrain=frozenset()):
+                     first_stop=None, avoid_terrain=frozenset(), cell_multiplier=None):
     """Optimistically replace unknown cells; only observations enter this function.
 
     Unknown cells are assumed to be the cheapest allowed non-rough terrain.
@@ -48,4 +48,4 @@ def planning_problem(observation, terrain_costs, position, stops, toll_rules, fr
     optimistic_code = min(candidates, key=lambda code: terrain_costs[code])
     grid = np.where(observation.known_grid == UNKNOWN, optimistic_code, observation.known_grid)
     return DeliveryProblem(grid, terrain_costs, position, stops, toll_rules, fragile_rules,
-                           first_stop, avoid_terrain)
+                           first_stop, avoid_terrain, cell_multiplier)

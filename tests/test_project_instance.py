@@ -93,3 +93,20 @@ def test_missing_risk_cause_is_rejected(instance, members):
 
     with pytest.raises(ValueError, match="two additional risk"):
         validate_project_settings(settings, instance)
+
+
+def test_settings_copy_the_instructor_project_extension(instance, members):
+    from oel_instance import make_project_extension
+
+    settings = generate_project_settings(instance, members)
+    official = make_project_extension([cms for _, cms in members])
+    project = settings["project"]
+    assert project["fleet"]["vehicle_capacity"] == official["vehicle_capacity"]
+    assert project["fleet"]["vehicle_capabilities"] == official["vehicle_capabilities"]
+    assert project["parcels"]["parcels_per_day"] == official["parcels_per_day"]
+    assert project["parcels"]["stress_test_size"] == official["stress_test_parcels"]
+    assert project["schedule"]["time_slots"] == official["horizon_slots"]
+    assert project["risk"]["additional_causes"] == official["bn_extra_causes"]
+    assert project["risk"]["risk_factor"] == official["risk_lambda"]
+    assert [(e["slot"], e["type"], e["target"]) for e in project["disruptions"]] == [
+        (e["slot"], e["type"], e["target"]) for e in official["disruptions"]]

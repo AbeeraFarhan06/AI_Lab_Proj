@@ -23,8 +23,14 @@ def _read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+_CELL = ParagraphStyle(name="Cell", fontName="Helvetica", fontSize=8, leading=10)
+_HEAD = ParagraphStyle(name="Head", parent=_CELL, fontName="Helvetica-Bold")
+
+
 def _table(headers, rows, widths):
-    data = [[str(x) for x in headers]] + [[str(x) for x in row] for row in rows]
+    # Paragraph cells wrap long text inside the column width.
+    data = ([[Paragraph(str(x), _HEAD) for x in headers]]
+            + [[Paragraph(str(x), _CELL) for x in row] for row in rows])
     table = Table(data, colWidths=widths, repeatRows=1, hAlign="LEFT")
     table.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), BLUE), ("TEXTCOLOR", (0, 0), (-1, 0), INK),
@@ -51,11 +57,25 @@ def _metric(record, pct=False):
     return f"{mean*scale:.1f}"
 
 
+def _llm_results():
+    """The LLM evaluation if it has been run with Ollama, else the offline run."""
+    online = RESULTS / "experiments/llm_project_evaluation.json"
+    offline = RESULTS / "experiments/llm_project_evaluation_offline.json"
+    for path, label in ((online, "Qwen 3 4B (Ollama)"), (offline, "offline rule-based parser")):
+        if path.exists():
+            data = _read(path)
+            if data.get("evaluation") == "10 plain-language control-tower requests":
+                return data, label
+    return None, None
+
+
 def build_report(output=OUT):
     project = _read(RESULTS / "experiments/project_comparison.json")
     risk = _read(RESULTS / "experiments/bayesian_inference.json")
-    llm = _read(RESULTS / "experiments/llm_project_evaluation.json")
     game = _read(RESULTS / "logs/game_summary.json")
+    settings = _read(ROOT / "config/project_settings.json")
+    llm, llm_label = _llm_results()
+    extension = settings["project"]
     out = Path(output)
     out.parent.mkdir(parents=True, exist_ok=True)
     styles = getSampleStyleSheet()
@@ -76,110 +96,149 @@ def build_report(output=OUT):
     def sub(text): story.append(Paragraph(text, styles["Sub"]))
     def page(): story.append(PageBreak())
 
+    fleet, parcels = extension["fleet"], extension["parcels"]
     story += [Spacer(1, 1.05*inch), Paragraph("Smart City Delivery<br/>Control Tower", styles["Cover"]),
               Paragraph(team_stamp(), styles["Body2"]), Spacer(1, .25*inch),
               Paragraph("CS-370 Artificial Intelligence | Semester Project", styles["Heading2"]),
-              Paragraph("Instance ba0a4959 | Fall 2026", styles["Body2"]), Spacer(1, .25*inch)]
-    h("Abstract")
-    p("This report documents a reusable weighted-grid delivery agent extended with adversarial planning, fleet constraint solving, Bayesian delay estimation, risk-aware route costs, and a validated natural-language dispatcher. A seeded 10-day comparison evaluates planner-only C0, scheduled C1, and scheduled plus risk-aware C2. All parcel records and operational dynamics are generated classroom assumptions; results are simulations and do not describe real delivery performance.")
-    sub("Project status")
-    p("The repository contains the main algorithms, a runnable control tower UI, saved OEL experiments, a Bayesian network trained from simulator episodes, a four-tool local dispatcher, and this project-level runner/report. The instance provides fleet and risk settings, but does not specify the larger stress-test size; this report uses twice the generated daily parcel count as an explicit stress-test assumption.")
-    story.append(_table(("Configuration", "Definition"), [
-        ("C0", "OEL route planner only; all city stops in one route."),
-        ("C1", "C0 plus CSP assignment of parcels to vehicles and slots."),
-        ("C2", "C1 plus Bayesian delay probability and risk-adjusted terrain costs."),
-    ], (1.15*inch, 5.9*inch)))
+              Paragraph(f"Instance {settings['instance_id']} | Fall 2026", styles["Body2"]),
+              Spacer(1, .25*inch)]
+    h("Instance")
+    p("All project settings come from the instructor's generator, <b>oel_instance.py --project</b>, "
+      "for our three CMS IDs. Values the instance does not give are listed as design assumptions.")
+    events = ", ".join(f"slot {e['slot']}: {e['type'].replace('_', ' ')} (target {e['target']})"
+                       for e in extension["disruptions"])
+    caps = "; ".join(f"V{i}: {', '.join(c)}" for i, c in enumerate(fleet["vehicle_capabilities"]))
+    story.append(_table(("Setting", "Value"), [
+        ("Fleet, capacity", f"{fleet['vehicle_count']} vehicles, capacity {fleet['vehicle_capacity']}"),
+        ("Vehicle capabilities", caps),
+        ("Special parcel classes", ", ".join(parcels["special_classes"])),
+        ("Parcels per day / stress test", f"{parcels['parcels_per_day']} / {parcels['stress_test_size']}"),
+        ("Time slots, window width", f"{extension['schedule']['time_slots']}, {parcels['time_window_width_slots']} slots"),
+        ("Charging bays", fleet["charging_bays"]),
+        ("Extra risk causes, lambda", f"{', '.join(extension['risk']['additional_causes'])}; {extension['risk']['risk_factor']}"),
+        ("Disruptions", events),
+        ("Design: depot departures/slot", f"{fleet['depot_departures_per_slot']} (1 bay would make 147 parcels infeasible: 1 x 12 x 6 = 72)"),
+        ("Design: slot travel budget", f"{extension['schedule']['slot_travel_budget']:g} cost units"),
+        ("Design: toll budget/vehicle/day", extension["tolls"]["vehicle_daily_budget"]),
+    ], (2.1*inch, 4.95*inch)))
     page()
 
     h("1. Rival Agent")
-    p("The interceptor uses alternating robot and rival turns in a local 7 by 7 window. Minimax and Alpha-Beta are implemented from scratch. The position utility combines deliveries, distance to the next target, interceptor distance, remaining toll budget, fragile health, mobility, and travel cost. Slip-aware tactical selection evaluates possible redirected moves, and execution replans after slips.")
-    sub("Evaluation")
+    p("Our vehicle and the interceptor move in turns inside a 7 x 7 window (radius 3) around the vehicle. "
+      "Minimax and Alpha-Beta are our own code; the evaluation function has seven features (deliveries, "
+      "distance to the next target, margin to the interceptor, mobility, toll budget, parcel health, travel "
+      "cost) with weights tuned on seeded games. The vehicle slips with probability 0.22 and replans after every slip.")
     summary = game.get("selected_weights", {})
-    p(f"The saved selected-weight game batch contains {summary.get('n', 0)} seeded games: {summary.get('wins', 0)} wins, {summary.get('draws', 0)} draws, and {summary.get('losses', 0)} losses. Mean deliveries were {summary.get('mean_deliveries', 0):.2f}. Separate saved trials compare Minimax and Alpha-Beta node counts by depth and report Wilson intervals for outcomes.")
-    p("The tactical policy uses fixed weights selected in a seeded experiment. This is a designed evaluation set, not a statistically representative population of rival behaviors. Rival interception is counted by the integrated simulation as an explicit outcome.")
+    win = summary.get("win_rate_wilson95", {})
+    p(f"Held-out batch of {summary.get('n', 0)} games: {summary.get('wins', 0)} wins, {summary.get('draws', 0)} "
+      f"draws, {summary.get('losses', 0)} losses (win rate {win.get('rate', 0):.0%}, Wilson 95% "
+      f"[{win.get('low', 0):.0%}, {win.get('high', 0):.0%}]).")
+    rows = []
+    for key, value in sorted(game.get("pruning", {}).items(),
+                             key=lambda item: (int(item[0].split("/")[0].split("_")[1]), item[0])):
+        depth, ordered = key.split("/")
+        rows.append((depth.replace("depth_", ""), ordered.replace("ordered_", ""),
+                     _metric(value["minimax_nodes"]), _metric(value["alphabeta_nodes"]),
+                     _metric(value["pruning_pct"])))
+    story.append(_table(("Depth", "Move ordering", "Minimax nodes", "Alpha-Beta nodes", "Pruned %"), rows,
+                        (.6*inch, 1.1*inch, 1.75*inch, 1.75*inch, 1.6*inch)))
     page()
 
     h("2. Fleet Scheduling")
-    p("Each parcel is a variable with (vehicle, time slot) domain values. The solver applies parcel windows, class compatibility, aggregate vehicle capacity, closed-tour route feasibility, depot departures per slot, and the group twist that separates fragile and hazmat parcels on a vehicle/slot. Backtracking uses MRV and forward checking; min-conflicts is handwritten and counts candidate assignments evaluated.")
-    story.append(_table(("Constraint", "Enforcement"), [
-        ("Time window", "Slot stays between parcel earliest and latest."),
-        ("Parcel class", "Vehicle must support the parcel class."),
-        ("Capacity", "Total assigned weight in a vehicle/slot is within capacity."),
-        ("Travel feasibility", "Directed UCS closed-tour cost stays within configured limit."),
-        ("Depot throughput", "Distinct vehicles departing in a slot do not exceed bay limit."),
-        ("Fragile separation", "Fragile and hazmat parcels cannot share a vehicle/slot."),
+    p("Variables: one per parcel; value (vehicle, slot). Backtracking with MRV and forward checking solves "
+      "the daily instance; min-conflicts solves the stress instance. Both are our own code.")
+    story.append(_table(("Rule", "Constraint"), [
+        ("(a) Time window", "earliest(p) <= slot(p) <= latest(p)"),
+        ("(b) Compatibility", "class(p) is in the capabilities of vehicle(p)"),
+        ("(c) Capacity", f"parcels on one vehicle in one slot <= {fleet['vehicle_capacity']}"),
+        ("(d) Travel time", f"closed depot tour of that trip, costed with the OEL cost(a, b), <= {extension['schedule']['slot_travel_budget']:g}"),
+        ("(e) Depot", f"vehicles leaving in one slot <= {fleet['depot_departures_per_slot']} (0 during a depot outage)"),
+        ("(f) Toll budget (twist)", f"tolls a vehicle pays in a day <= {extension['tolls']['vehicle_daily_budget']}"),
     ], (1.55*inch, 5.5*inch)))
-    p(f"For the larger local-search case, the project generator now supplies a {project.get('stress_test_size')} parcel stress-test size; the runner repeats the generated destination and class patterns to form that instance.")
-    p("The project runner records assignments tried and runtime for both methods on both instances. Min-conflicts uses randomized constrained-greedy cold starts followed by local conflict repair; it does not use the backtracking assignment as a seed. The selected final schedule feeds route grouping by assigned vehicle.")
-    scheduling_rows = [(r["instance"], r["method"].replace("_", " "), r["success"],
-                        r["assignments_tried"], f"{r['runtime_seconds']:.3f}")
-                       for r in project.get("scheduling_trials", [])]
-    story.append(_table(("Instance", "Method", "Solved", "Tried", "Runtime s"),
-                        scheduling_rows, (1.15*inch, 2.35*inch, .7*inch, 1.1*inch, 1.4*inch)))
+    rows = []
+    for r in project.get("scheduling_trials", []):
+        solved = f"{r['success_runs']}/{r['runs']}"
+        rows.append((r["instance"], r["method"].replace("_", " "), solved,
+                     f"{r['assignments_tried']:.0f}", f"{r['runtime_seconds']:.3f}",
+                     "-" if r.get("violations") is None else f"{r['violations']:.1f}"))
+    story.append(_table(("Instance", "Method", "Solved", "Assignments tried", "Runtime s", "Violations left"),
+                        rows, (1.0*inch, 2.3*inch, .65*inch, 1.15*inch, .9*inch, 1.0*inch)))
+    p("Min-conflicts rows are means over 10 seeds. Backtracking succeeds quickly here because value "
+      "ordering puts a parcel on a vehicle that already leaves in that slot, so forward checking rarely "
+      "wipes out a domain. Min-conflicts with a greedy start solves the 147-parcel stress test in every "
+      "seed (with an occasional restart); from a uniformly random start it stalls on the toll and depot "
+      "rules, because emptying a trip needs several moves that each look no better.")
     page()
 
     h("3. Delivery Risk")
-    p("The Bayesian network contains weather, rush hour, congestion, vehicle breakdown, road closure, and delivery delay. Its CPTs are estimated from 2,000 seeded simulator episodes. pgmpy variable elimination answers exact queries; handwritten rejection sampling is evaluated at 1,000 and 100,000 samples. Conditioning on the other observed cause lowers the posterior for the target cause, demonstrating explaining away.")
-    queries = risk["exact_queries"]["queries"]
-    story.append(_table(("Query", "Exact P(delay)"), [
-        (name.replace("_", " "), f"{item['probability']:.3f}") for name, item in queries.items()
-    ], (5.5*inch, 1.55*inch)))
     exp = risk["exact_queries"]["explaining_away"]
-    p(f"Explaining away: P({exp['target_cause']} | delay, context) = {exp['probability_target_given_delay']:.3f}; after observing {exp['explaining_cause']} as well, it falls to {exp['probability_target_given_delay_and_other_cause']:.3f}.")
-    slot_budget = project.get("assumptions", {}).get("slot_travel_budget_cost", 150.0)
-    p(f"For C2, the planner multiplies each terrain entry cost by (1 + lambda times P(delay) times a terrain exposure coefficient). The exposure values [4.00, 0.80, 1.10, 1.20] are explicit design assumptions for road, grass, mud, and ford. They are not measured city statistics. Fleet feasibility treats weighted route-cost units as a slot-duration proxy; each closed tour must fit the configured {slot_budget:g}-unit per-slot travel budget.")
+    p("Nodes: weather, rush hour, congestion, the instance's public_event (acts on congestion) and "
+      "sensor_outage (acts on the vehicle), and delivery delay. The tables are counted from 2,000 simulator "
+      "runs (rival off; a run is delayed when it needs more than 83 steps, about the 90th percentile of "
+      "clear off-peak runs). Exact inference uses pgmpy; rejection sampling is our own.")
+    queries = risk["exact_queries"]["queries"]
+    story.append(_table(("Query", "Exact probability"), [
+        (f"P(delay | {', '.join(f'{k}={v}' for k, v in item['evidence'].items()) or 'nothing'})",
+         f"{item['probability']:.3f}") for item in queries.values()], (5.5*inch, 1.55*inch)))
+    for item in exp:
+        p("Explaining away: " + item["interpretation"])
+    rows = []
+    for name, item in risk["exact_vs_rejection_sampling"].items():
+        for n, est in item["sampling"].items():
+            rows.append((name.replace("_", " "), f"{item['exact_probability']:.4f}", n,
+                         est["accepted_samples"], f"{est['probability']:.4f}", f"{est['absolute_error']:.4f}"))
+    story.append(_table(("Query", "Exact", "Samples", "Accepted", "Estimate", "Error"), rows,
+                        (2.6*inch, .8*inch, .8*inch, .8*inch, .8*inch, .8*inch)))
+    route = project.get("risk_route_comparison", {})
+    p(f"Risk-aware costs: every cell's cost c becomes c(1 + {route.get('risk_factor')} x P(delay | cell)), "
+      "with the day's observations as evidence and congestion left unobserved. Example (rush hour, public "
+      f"event in the east corridor): P(delay) = {route.get('delay_probability', 0):.3f} inside the area and "
+      f"{route.get('delay_probability_outside_area', 0):.3f} outside. The A* route "
+      f"{'changes' if route.get('route_changed') else 'does not change'}: real cost "
+      f"{route.get('baseline_cost')} for the plain route and {route.get('risk_route_real_cost')} for the "
+      "risk-aware route, which spends fewer moves inside the event area.")
     page()
 
-    h("4. Sampling and Risk-Aware Routes")
-    p("The exact inference and rejection-sampling comparison is saved with the report artifacts for 1,000 and 100,000 proposals, including effective accepted samples and estimation error. Higher sample counts generally reduce Monte Carlo variation, while rare evidence may still produce few accepted draws.")
-    p("C2 recomputes route costs using Bayesian delay evidence and the instance risk factor (lambda = 0.53). Risk-aware costs are applied to route planning; the CSP keeps its base UCS feasibility matrix so that a risk premium does not incorrectly turn the configured hard travel constraint into a different constraint.")
-    route_cmp = project.get("risk_route_comparison", {})
-    p(f"Rain, rush-hour, and congestion evidence gives P(delay) = {route_cmp.get('delay_probability', 0):.3f}. In this seeded city the route {'changes' if route_cmp.get('route_changed') else 'does not change'} under risk-adjusted costs; baseline cost is {route_cmp.get('baseline_cost')} and risk-aware cost is {route_cmp.get('risk_cost')}. The actual coordinates are stored in results/experiments/project_comparison.json.")
-    p("CPT probabilities are learned from a simulator whose delay label includes route failure or a large step overrun. They are useful for demonstrating inference and planning integration, not calibrated forecasts.")
-    page()
-
-    h("5. Integrated Dispatcher")
-    p("The desktop UI exposes four project tools: plan_route, simulate, reschedule, and query_risk. The local Qwen 3 4B model selects a tool and extracts arguments. Python validates the tool name, value ranges, and argument types before execution; returned answers are derived from tool results.")
-    result = llm.get("summary", {})
-    story.append(_table(("Measure", "Saved evaluation"), [
-        ("Prompts completed", f"{result.get('completed_cases', 0)} / {result.get('total_cases', 0)}"),
-        ("Tool selection accuracy", f"{result.get('tool_selection_accuracy', 0):.0%}"),
-        ("Argument accuracy", f"{result.get('argument_accuracy', 0):.0%}"),
-        ("Execution rate", f"{result.get('tool_execution_rate', 0):.0%}"),
-        ("Result consistency", f"{result.get('result_consistency_rate', 0):.0%}"),
-    ], (3.7*inch, 3.35*inch)))
-    p("The saved evaluation covers 20 designed requests, five in each tool category. It records wrong tool choices, invented or incorrect values, execution failures, result consistency, and latency. This small set does not establish open-ended reliability.")
-    p("The UI combines the map, current route and movement, rival marker, run metrics, and dispatcher. Its project snapshot panel reads the saved schedule/risk comparison and labels stale or missing results.")
-    page()
-
-    h("6. Integrated System and Experiments")
-    p(f"The seeded comparison contains {project['days']} days for each configuration, with the rival {'enabled' if project.get('rival_enabled', True) else 'disabled'} throughout the trips. Each day is initialized from the project settings, and C1/C2 schedule parcels before grouping destinations by assigned vehicle. Configured disruptions trigger operational changes and fresh CSP solves between delivery waves. Vehicle breakdown removes a vehicle; power outage shifts departure windows; weather change raises route estimates.")
+    h("4. Integrated System and Dispatcher")
+    p("Daily loop (12 slots): the CSP schedules the day; at slot 3 the rival swarm gives the rival 3 extra "
+      "moves, at slot 5 the depot closes for one slot, at slot 9 vehicle V0 breaks down, and each event "
+      "triggers a reschedule of all undelivered parcels. Every trip is simulated with slips, fog, local "
+      "traffic and the interceptor; parcels on a failed trip are rescheduled straight away.")
     summaries = project["configurations"]
     rows = []
     for name in ("C0", "C1", "C2"):
         s = summaries[name]
-        rows.append((name, _metric(s["on_time_rate"], True),
-                     _metric(s["total_route_cost"]), _metric(s["rival_interceptions"]),
-                     _metric(s["schedule_success_rate"], True)))
-    story.append(_table(("Config", "On time %, Wilson 95%", "Route cost, mean [CI]",
-                         "Interceptions, mean [CI]", "Schedules %, Wilson 95%"), rows,
-                        (0.65*inch, 1.45*inch, 1.65*inch, 1.55*inch, 1.55*inch)))
-    p("Route cost is the total measured movement cost over the day's executed vehicle routes, including incomplete runs. Interceptions are counted from simulator outcomes. Generated parcels have varied slot windows enforced by CSP scheduling. On-time requires all planned routes to complete and the final schedule to remain feasible. The 150-unit weighted-cost budget is a planning proxy, not simulator clock time. Confidence intervals are Wilson score intervals for rates and Student-t intervals for means.")
-    p("The daily runner saves raw per-day trials and aggregate summaries. `python -m src.project_control --days 10` regenerates this comparison; `python -m src.project_report` rebuilds this report after measurements are saved.")
+        rows.append((name, _metric(s["parcel_on_time_rate"], True), _metric(s["total_route_cost"]),
+                     _metric(s["rival_interceptions"]), _metric(s["constraint_violations"])))
+    story.append(_table(("Config", "On-time parcels %, Wilson 95%", "Route cost, mean [95% CI]",
+                         "Interceptions, mean [95% CI]", "Rules broken"), rows,
+                        (.55*inch, 1.75*inch, 1.6*inch, 1.6*inch, 1.55*inch)))
+    p(f"{project['days']} seeded days per configuration, the same parcels, conditions and trip seeds for each.")
+    if llm:
+        s = llm["summary"]
+        p(f"Dispatcher test ({llm_label}): {s['cases']} plain-language requests. Wrong tool: "
+          f"{s['wrong_tool'] or 'none'}; invented values: {s['invented_values'] or 'none'}; wrong values: "
+          f"{s['wrong_values'] or 'none'}; stopped by validation: {s['rejected_by_validation'] or 'none'}; "
+          f"correct after the safeguards: {s['correct_after_safeguards']}/{s['cases']}.")
+        rows = [(c["id"], c["prompt"], c["llm_tool"] or "-", "yes" if c["wrong_tool"] else "no",
+                 ", ".join(c["invented_values"]) or "-",
+                 "rejected" if c["rejected_by_validation"] else "ran")
+                for c in llm["cases"]]
+        story.append(_table(("#", "Request", "LLM tool", "Wrong", "Invented", "Result"), rows,
+                            (.3*inch, 3.0*inch, .95*inch, .55*inch, 1.25*inch, .75*inch)))
+        if llm_label != "Qwen 3 4B (Ollama)":
+            p("<b>Note:</b> these are the offline parser's results. Run python -m src.llm.run_evaluation "
+              "with Ollama to measure the LLM itself.")
     page()
 
-    h("7. Dashboard, Reproduction, and Limits")
-    p("The existing Tkinter dashboard shows the city map, planned and travelled routes, delivered stops, interceptor, resource metrics, seeded replay, and dispatcher. The project snapshot panel shows saved schedule success, risk probability, disruption count, and C0/C1/C2 outcomes. Every saved table, figure, and report page includes the full team stamp.")
-    p("Source modules implement search, Minimax/Alpha-Beta, scheduling, Bayesian inference and rejection sampling, simulator transitions, and dispatcher validation. NetworkX and ready-made CSP/game-search solvers are not used for core algorithm implementations. The project comparison is a distinct command so its measurements can be rerun without regenerating the slower OEL study.")
-    p("Known limits: generated parcels and compatibility patterns are classroom assumptions; vehicles run independent depot-launched trips and the rival restarts for each trip, so vehicle and rival state do not transfer continuously across schedule epochs. Instructor approval for the proposed group twist must be recorded externally if not already obtained.")
-    page()
-
-    h("8. Ethics, Safeguards, and Conclusion")
-    p("Automated prioritization can delay deliveries to some neighborhoods when risk costs or time windows encode uneven data. A confident but incorrect dispatcher response could divert a vehicle, expose a parcel to damage, or spend limited resources. Recipients, drivers, dispatchers, and people sharing the roads are affected.")
-    p("Safeguards in this prototype include evidence-labeled risk queries, explicit simulator assumptions, validation of tool arguments before execution, tool-derived results, hard route and resource constraints, and logs of simulated outcomes. A real deployment would need representative data audits across neighborhoods, uncertainty reporting, human override for high-impact choices, monitoring for disparate delay rates, and incident review before operational use.")
-    p("The implementation now connects the project algorithms and produces seeded C0/C1/C2 results, while retaining visible limits around within-day rescheduling and real-world calibration. Final submission still requires the team to verify the instructor's third-twist approval and practice the live demonstration and viva.")
-    sub("Reproducibility files")
-    p("Raw daily trials: results/tables/project_daily_trials.csv. Project metrics: results/experiments/project_comparison.json. Bayesian data and inference: results/data and results/experiments. Dispatcher cases: results/experiments/llm_project_evaluation.json. Route, map, risk, and team details are recorded by the source runners.")
+    h("5. Ethics and Safeguards")
+    p("If the risk model learns that some areas are often delayed, the risk-aware planner sends vehicles "
+      "around them and the CSP may push their parcels to later slots, so the same neighbourhoods wait longer "
+      "every day. A dispatcher that answers confidently but wrongly (for example, the wrong vehicle marked as "
+      "broken) could leave parcels undelivered. Safeguards: arguments are validated before any tool runs; "
+      "values the request did not state are removed and shown; the answer text is built from the tool's own "
+      "numbers; the rule-based reading flags a tool choice that looks wrong; on-time rates can be compared per "
+      "area; a human confirms any action that changes the real schedule.")
 
     def footer(canvas, document):
         canvas.saveState()
@@ -194,9 +253,6 @@ def build_report(output=OUT):
     return out
 
 
-def main():
-    print("Saved", build_report())
-
-
 if __name__ == "__main__":
-    main()
+    print(team_stamp())
+    print("Saved", build_report())

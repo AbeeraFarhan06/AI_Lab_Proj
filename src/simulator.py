@@ -55,7 +55,8 @@ def simulate_step(problem, state, action, rng, slip_probability=0.22, blocked_at
 def simulate_episode(problem, rules, seed, *, algorithm="astar", heuristic="custom",
                      game_method="alphabeta", weights=None, max_steps=None,
                      rival_position=None, keep_trace=True,
-                     traffic_wait_probability=0.0, initial_delay_steps=0):
+                     traffic_wait_probability=0.0, initial_delay_steps=0,
+                     traffic_wait_map=None, rival_head_start_moves=0):
     started = perf_counter()
     if not np.isfinite(traffic_wait_probability) or not 0 <= traffic_wait_probability <= 1:
         raise ValueError("traffic_wait_probability must be between 0 and 1.")
@@ -103,7 +104,8 @@ def simulate_episode(problem, rules, seed, *, algorithm="astar", heuristic="cust
         if known_snapshot is None or not np.array_equal(known_snapshot, knowledge.known_grid):
             cached_belief = planning_problem(knowledge, problem.terrain_costs, problem.start,
                                              problem.delivery_stops, problem.toll_rules, problem.fragile_rules,
-                                             problem.first_stop, problem.avoid_terrain)
+                                             problem.first_stop, problem.avoid_terrain,
+                                             problem.cell_multiplier)
             known_snapshot, cached_heuristic = knowledge.known_grid, None
         return cached_belief
 
@@ -131,6 +133,14 @@ def simulate_episode(problem, rules, seed, *, algorithm="astar", heuristic="cust
 
     status, reason = "draw", "step_limit"
     current_plan_status = replan("initial")
+    if rival_enabled and type(rival_head_start_moves) is int and rival_head_start_moves > 0:
+        # Disruption "rival_swarm": the rival gets extra moves toward the
+        # vehicle's route before the vehicle starts.
+        for _ in range(rival_head_start_moves):
+            ahead = [s.position for s in cached_states] or [state.position]
+            rival_position = interceptor_move(
+                problem, rival_position, ahead[min(rules["rival"]["lookahead"] - 1, len(ahead) - 1)])
+        metrics["rival_head_start_moves"] = rival_head_start_moves
     for step_number in range(maximum):
         if rival_enabled and state.position == rival_position:
             status, reason = "loss", "intercepted"
@@ -203,10 +213,12 @@ def simulate_episode(problem, rules, seed, *, algorithm="astar", heuristic="cust
                     break
         executed = simulate_step(problem, state, intended, movement_rng,
                                  rules["slip"]["probability"], rules["slip"]["blocked_attempt_cost"])
-        traffic_waited = (
-            traffic_wait_probability > 0
-            and movement_rng.random() < traffic_wait_probability
-        )
+        wait_probability = traffic_wait_probability
+        if traffic_wait_map is not None:
+            # Local traffic (e.g. a public event in one area) on the cell entered.
+            wait_probability = max(wait_probability,
+                                   float(traffic_wait_map[executed.state.position]))
+        traffic_waited = wait_probability > 0 and movement_rng.random() < wait_probability
         state = executed.state
         recent_positions.append(state.position)
         metrics["steps"] = step_number + 1
@@ -240,7 +252,8 @@ def simulate_episode(problem, rules, seed, *, algorithm="astar", heuristic="cust
         if replan_reason:
             current_plan_status = replan(replan_reason)
         if keep_trace:
-            traces.append({"step": step_number + 1, "state": state_record(state),
+            traces.append({"step": step_number + 1, "elapsed_steps": metrics["elapsed_steps"],
+                           "state": state_record(state),
                            "intended": None if intended is None else asdict(intended),
                            "actual": None if executed.actual_action is None else asdict(executed.actual_action),
                            "slipped": executed.slipped, "blocked": executed.blocked,
