@@ -53,3 +53,14 @@ def test_risk_tool_uses_saved_model():
     assert result["success"]
     assert result["model_sample_count"] == 2000
     assert 0 <= result["probability"] <= 1
+
+
+def test_null_arguments_count_as_not_given(monkeypatch):
+    from src.llm import dispatcher
+    reply = {"tool": "plan_route", "arguments": {"stops": [1, 2, 3, 4, 5], "first_stop": None,
+             "risk_aware": True, "event_area": None, "weather": True, "rush_hour": True}}
+    monkeypatch.setattr(dispatcher, "_chat_json", lambda prompt: reply)
+    result = dispatcher.dispatch_request("It is raining and it is rush hour. Plan a route to all stops")
+    assert result["success"], result
+    entry = result["tool_log"][0]
+    assert "first_stop" not in entry["arguments"] and entry["first_attempt_error"] is None

@@ -398,6 +398,17 @@ def format_response(name, result):
 
 
 # ----------------------------------------------------------------- dispatch
+def _read_call(payload):
+    """Tool name and arguments from the LLM's JSON. A null argument means
+    "not given" (small models often write "first_stop": null), so it is
+    dropped and the tool's default applies."""
+    name = payload.get("tool", payload.get("name", payload.get("function")))
+    arguments = payload.get("arguments", payload.get("args", {}))
+    if isinstance(arguments, dict):
+        arguments = {key: value for key, value in arguments.items() if value is not None}
+    return name, arguments
+
+
 def dispatch_request(user_request, **_ignored):
     """Choose, validate, ground and execute one tool for a plain-language request."""
     if not isinstance(user_request, str) or not user_request.strip():
@@ -407,15 +418,13 @@ def dispatch_request(user_request, **_ignored):
         try:
             payload = _chat_json(_prompt(user_request))
             entry["llm_raw"] = payload
-            name = payload.get("tool", payload.get("name", payload.get("function")))
-            arguments = payload.get("arguments", payload.get("args", {}))
+            name, arguments = _read_call(payload)
             entry["llm_tool"], entry["llm_arguments"] = name, arguments
             valid, error = validate_tool_arguments(name, arguments)
             entry["first_attempt_error"] = error
             if not valid:
                 payload = _chat_json(_prompt(user_request, correction=error))
-                name = payload.get("tool", payload.get("name", payload.get("function")))
-                arguments = payload.get("arguments", payload.get("args", {}))
+                name, arguments = _read_call(payload)
                 entry["llm_retry"] = payload
                 valid, error = validate_tool_arguments(name, arguments)
         except LLMUnavailable as exc:
