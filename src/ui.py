@@ -772,15 +772,38 @@ class DeliveryUI:
             states=[SimpleNamespace(position=tuple(cell)) for cell in route_result["positions"]],
             nodes_expanded=route_result.get("nodes_expanded") or 0,
             total_cost=route_result.get("travel_cost"))
-        self.episode = None
+        # A planned route has no simulated run (no slips, no rival), so the
+        # replay simply drives the van along the plan, one cell per frame.
+        self.stop_replay()
+        stop_ids = {tuple(cell): stop_id
+                    for stop_id, cell in enumerate(problem.delivery_stops, 1)}
+        wanted = set(route_result.get("visit_order") or [])
+        health = problem.fragile_rules.initial_health if problem.fragile_rules else None
+        delivered, trace = [], []
+        for cell in route_result["positions"][1:]:
+            cell = tuple(cell)
+            stop_id = stop_ids.get(cell)
+            if stop_id in wanted and stop_id not in delivered:
+                delivered.append(stop_id)
+            cost = float(problem.entry_costs[cell])
+            trace.append({"state": {"position": cell, "delivered_stops": list(delivered),
+                                    "fragile_health": health,
+                                    "remaining_budget": problem.toll_rules.initial_budget},
+                          "rival_position": None, "slipped": False,
+                          "movement_cost": cost if cost == cost and cost != float("inf") else 0,
+                          "replan_reason": None})
+        self.episode = {"trace": trace, "initial_rival_position": None,
+                        "delivered_stops": delivered, "status": "planned route"}
         self.frame_index.set(0)
-        self.slider.configure(to=0, state="disabled")
-        self.play_button.configure(state="disabled")
+        self.slider.configure(to=len(trace), state="normal" if trace else "disabled")
+        self.slider.set(0)
+        self.play_button.configure(state="normal" if trace else "disabled")
         risk = "risk-aware" if route_result.get("risk_aware") else "plain costs"
         self.run_status.configure(text=f"ROUTE · {route_result.get('status', 'unknown').upper()}")
         self.run_details.configure(text=(f"Planned by Ask Delivery AI · A* ({risk})\n"
                                          f"Stops {route_result.get('visit_order')} · travel cost "
-                                         f"{route_result.get('travel_cost', 0):.0f}"))
+                                         f"{route_result.get('travel_cost', 0):.0f}\n"
+                                         f"Press Play to drive the planned route (no slips, no rival)"))
         self.draw()
 
     def show_assistant_episode(self, arguments, tool_result):
